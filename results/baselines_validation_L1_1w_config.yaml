@@ -1,0 +1,22 @@
+level: L1
+n_weeks: 1
+split: validation
+eval_set: 'validation_L1_1w: 10000 episodes x 1 weeks (seed 200001); pattern share
+  0:34.7%, 1:24.7%, 2:14.6%, 3:26.0%'
+eval_set_seed: 200001
+thresholds:
+- 1.0
+- 1.5
+- 1.75
+- 2.0
+- 2.25
+- 2.5
+- 3.0
+best_theta_on_split: null
+assumptions:
+- 'Stationary environment: the transition matrix and the price formulas do not change
+  over time.'
+- The generator follows the decoded game code (Ninji/Treeki); it is a modelling assumption,
+  not a guarantee that matches every retail copy of the game.
+- The in-game rule 'the first ever purchase forces pattern 3' is not simulated.
+- No inventory limit, no fees, and a single player (no selling to other players).

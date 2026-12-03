@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Heavy artefacts (regenerable from seeds; see README)
+results/eval/*.npz
+results/*_rows.csv
+results/*_threshold_sweep.csv
+results/models/
+results/plots/
+runs/
+*.pt
+*.zip
+*.ckpt
+tensorboard/
+
+# macOS
+.DS_Store
