@@ -29,7 +29,7 @@ Then:
 
 ```bash
 make install            # uv venv --python 3.12 .venv && pip install -e ".[dev]"
-make test               # pytest (117 tests, ~15 s)
+make test               # pytest (117 tests, ~8 s)
 make reference          # Gate 1: reproduce the spec's reference values (~6 s)
 make baselines LEVEL=L1 SPLIT=validation      # baseline table, ~1 min
 make sweep    LEVEL=L1 SPLIT=validation       # + threshold grid search
@@ -302,4 +302,4 @@ and paired comparison on synthetic data, baseline behaviour, and the Gate-1 scri
 * State the modelling assumptions (stationary rules, generator as reverse-engineered, no
   first-purchase rule, no inventory limits) — they are listed in `turnip.config.ASSUMPTIONS`.
 * Runtime on a laptop, CPU only: `make reference` ≈ 6 s, `make baselines LEVEL=L1` ≈ 1 min,
-  full test suite ≈ 15 s.
+  full test suite ≈ 8 s.

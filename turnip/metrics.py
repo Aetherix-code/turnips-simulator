@@ -18,6 +18,11 @@ Definitions used everywhere:
     Share of weeks with ``profit < 0``.
 ``cvar5``
     Mean of the worst 5% of weekly profits (a signed number, in bells).
+
+Note on weeks without a purchase (possible for the random baseline, whose
+Sunday action may be "buy nothing"): ``profit_ratio`` and ``roi`` are
+undefined there, so they are ``NaN`` and skipped by ``np.nanmean``, while the
+bells-based metrics (``profit``, ``cvar5``, ...) still count those weeks.
 """
 
 from __future__ import annotations
