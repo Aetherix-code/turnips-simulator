@@ -1,0 +1,64 @@
+{
+  "requested_timesteps": 200000,
+  "actual_timesteps": 200064,
+  "rollout_remainder_past_request": 64,
+  "rollout_length": 128,
+  "completed_training_episodes": 3847,
+  "mean_training_episode_reward": -0.0033724876527164017,
+  "mean_last_100_training_episode_reward": 0.0,
+  "train_sunday_actions": [
+    15164,
+    45,
+    85,
+    35,
+    61
+  ],
+  "train_sunday_actions_by_week": [
+    [
+      3801,
+      6,
+      20,
+      9,
+      12
+    ],
+    [
+      3794,
+      12,
+      20,
+      11,
+      11
+    ],
+    [
+      3782,
+      10,
+      28,
+      9,
+      18
+    ],
+    [
+      3787,
+      17,
+      17,
+      6,
+      20
+    ]
+  ],
+  "n_updates": 15630,
+  "logged_metrics": {
+    "train/entropy_loss": -0.24039678126573563,
+    "train/policy_gradient_loss": -0.006561006256379187,
+    "train/value_loss": 1.4768232780681956e-06,
+    "train/approx_kl": 0.00348415644839406,
+    "train/clip_fraction": 0.03359375,
+    "train/loss": -0.01649254932999611,
+    "train/explained_variance": 0.14746659994125366,
+    "train/n_updates": 15630.0
+  },
+  "entropy": 0.24039678126573563,
+  "entropy_note": "SB3 logs train/entropy_loss as the negation of the categorical entropy because the loss term is -entropy. entropy above is the negation of that log entry, from the last update.",
+  "learn_wall_seconds_including_checkpoints": 212.66254969999977,
+  "validation_eval_seconds": 7.238703099999611,
+  "training_seconds_excluding_checkpoints": 205.42384660000016,
+  "checkpoint_timing": "Step 0 is evaluated at the first rollout start, before any collection or gradient update. Later checkpoints are evaluated at the first rollout boundary at or beyond the requested step, after train() has consumed that rollout.",
+  "final_no_purchase": true
+}

@@ -1,0 +1,96 @@
+{
+  "steps": 50048,
+  "requested_milestone": [
+    50000
+  ],
+  "after_gradient_update": true,
+  "n_updates": 3910,
+  "untrained": false,
+  "eval_seconds": 1.5455274999999347,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 115000.0,
+    "median_terminal_wealth": 115000.0,
+    "sd_terminal_wealth": 0.0,
+    "mean_trading_profit": 0.0,
+    "median_trading_profit": 0.0,
+    "sd_trading_profit": 0.0,
+    "losing_episode_share": 0.0,
+    "cvar5_trading_profit": 0.0,
+    "cvar5_terminal_wealth": 115000.0,
+    "mean_purchase_frequency": 0.0,
+    "mean_purchase_fraction": 0.0,
+    "mean_spoiled": 0.0
+  },
+  "sunday_actions": [
+    400,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sunday_actions_by_week": [
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "mean_sunday_action_probabilities_by_week": [
+    [
+      0.9991668462753296,
+      3.863341044052504e-05,
+      1.883050390460994e-05,
+      2.1540208763326518e-05,
+      0.0007542987004853785
+    ],
+    [
+      0.9990816712379456,
+      4.143294790992513e-05,
+      1.9720035197678953e-05,
+      2.2733011064701714e-05,
+      0.0008345767273567617
+    ],
+    [
+      0.9989385008811951,
+      4.649908805731684e-05,
+      2.154905814677477e-05,
+      2.4994533305289224e-05,
+      0.0009683753596618772
+    ],
+    [
+      0.9987074136734009,
+      5.4685115173924714e-05,
+      2.4591112378402613e-05,
+      2.875535938073881e-05,
+      0.0011842917883768678
+    ]
+  ],
+  "probability_note": "Mean categorical probabilities of the memoryless policy on the Sunday observation. Deterministic actions are the mode.",
+  "n_validation_episodes": 100,
+  "rollout_buffer_unchanged": true,
+  "no_purchase": true
+}

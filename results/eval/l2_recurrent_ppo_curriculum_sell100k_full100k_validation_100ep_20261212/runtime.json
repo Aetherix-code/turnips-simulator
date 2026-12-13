@@ -1,0 +1,17 @@
+{
+  "wall_seconds": 1969.5732267000012,
+  "stage1_training_seconds": 957.1442304000011,
+  "stage1_eval_seconds": 14.044836000000032,
+  "pre_finetune_unrestricted_eval_seconds": 5.49817030000122,
+  "stage2_training_seconds": 974.0485359000013,
+  "stage2_eval_seconds": 10.312762100000327,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.15.0",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2"
+  },
+  "test_split_accessed": false,
+  "rl_models_loaded_before_training": false
+}

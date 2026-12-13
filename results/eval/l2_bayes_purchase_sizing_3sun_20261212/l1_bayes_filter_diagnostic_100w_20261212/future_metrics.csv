@@ -1,0 +1,4 @@
+observation_count,n_weeks,n_forecasts,n_skipped_zero_posterior,mean_predicted_future_maximum,mean_actual_future_maximum,mean_absolute_error,root_mean_squared_error,mean_signed_error,central_90_coverage
+2,100,100,0,188.6096484375,198.0,64.4194921875,97.99821794135232,-9.3903515625,0.88
+6,100,100,0,152.98298828125,157.4,37.03435546875,70.64416554570164,-4.41701171875,0.95
+10,100,100,0,86.66583984375,86.49,7.02302734375,10.823897059329617,0.17583984375,0.98

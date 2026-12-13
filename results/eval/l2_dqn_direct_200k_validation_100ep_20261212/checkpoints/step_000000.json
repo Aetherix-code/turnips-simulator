@@ -1,0 +1,59 @@
+{
+  "steps": 0,
+  "untrained": true,
+  "eval_seconds": 1.202272799999946,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 79601.2,
+    "median_terminal_wealth": 82016.0,
+    "sd_terminal_wealth": 23400.440739611735,
+    "mean_trading_profit": -35398.8,
+    "median_trading_profit": -32984.0,
+    "sd_trading_profit": 23400.440739611735,
+    "losing_episode_share": 0.96,
+    "cvar5_trading_profit": -83864.2,
+    "cvar5_terminal_wealth": 31135.8,
+    "mean_purchase_frequency": 0.8925,
+    "mean_purchase_fraction": 0.6688479418182898,
+    "mean_spoiled": 123.46
+  },
+  "sunday_actions": [
+    43,
+    0,
+    0,
+    357,
+    0
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    [
+      15,
+      0,
+      0,
+      85,
+      0
+    ],
+    [
+      18,
+      0,
+      0,
+      82,
+      0
+    ],
+    [
+      10,
+      0,
+      0,
+      90,
+      0
+    ]
+  ],
+  "n_validation_episodes": 100,
+  "note": "Deterministic validation scores. Not a claim about unfinished training."
+}

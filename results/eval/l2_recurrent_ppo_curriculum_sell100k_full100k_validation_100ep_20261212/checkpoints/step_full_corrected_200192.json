@@ -1,0 +1,94 @@
+{
+  "steps": 200192,
+  "stage": "full_corrected",
+  "requested_milestone": [
+    200000
+  ],
+  "after_gradient_update": true,
+  "eval_seconds": 4.562348099998417,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 115000.0,
+    "median_terminal_wealth": 115000.0,
+    "sd_terminal_wealth": 0.0,
+    "mean_trading_profit": 0.0,
+    "median_trading_profit": 0.0,
+    "sd_trading_profit": 0.0,
+    "losing_episode_share": 0.0,
+    "cvar5_trading_profit": 0.0,
+    "cvar5_terminal_wealth": 115000.0,
+    "mean_purchase_frequency": 0.0,
+    "mean_purchase_fraction": 0.0,
+    "mean_spoiled": 0.0
+  },
+  "sunday_actions": [
+    400,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sunday_actions_by_week": [
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "sunday_purchases_are_automatic": false,
+  "mean_sunday_action_probabilities_by_week": [
+    [
+      0.9982878315448761,
+      0.000254185420635622,
+      1.5464650027752213e-06,
+      0.0008961980370804667,
+      0.000560215978184715
+    ],
+    [
+      0.9995878887176514,
+      0.0002836668019881472,
+      9.243383431112306e-08,
+      0.00010215125235845335,
+      2.6187938383372968e-05
+    ],
+    [
+      0.9995822763442993,
+      0.0002636700680886861,
+      1.0018771860131893e-07,
+      0.00011338482523569838,
+      4.054951579746557e-05
+    ],
+    [
+      0.9954921460151672,
+      0.00011403626314859138,
+      2.0695432414896688e-06,
+      0.0011871605827764142,
+      0.0032045914123955297
+    ]
+  ],
+  "n_validation_episodes": 100,
+  "probability_note": "Probabilities use the evaluation adapter's own actor state. Week 0 starts from a reset state. Later weeks keep the state. This state is not the training LSTM."
+}

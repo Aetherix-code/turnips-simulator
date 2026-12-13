@@ -1,0 +1,72 @@
+{
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 200004,
+  "reference_retrained": false,
+  "trials": [
+    {
+      "learning_rate": 0.0001,
+      "mean_terminal_wealth": 115000.0,
+      "paired_terminal_wealth": {
+        "ppo_ent005_lr3e-4": {
+          "ci95_hi": -280431.007,
+          "ci95_lo": -491864.428,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -382155.1,
+          "n_pairs": 100,
+          "share_a_better": 0.29
+        },
+        "threshold": {
+          "ci95_hi": -168591.3285000001,
+          "ci95_lo": -424266.09575000004,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -283522.77,
+          "n_pairs": 100,
+          "share_a_better": 0.46
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "ppo": 115000.0,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "lr-1e-4"
+    },
+    {
+      "learning_rate": 5e-05,
+      "mean_terminal_wealth": 115000.0,
+      "paired_terminal_wealth": {
+        "ppo_ent005_lr3e-4": {
+          "ci95_hi": -280431.007,
+          "ci95_lo": -491864.428,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -382155.1,
+          "n_pairs": 100,
+          "share_a_better": 0.29
+        },
+        "threshold": {
+          "ci95_hi": -168591.3285000001,
+          "ci95_lo": -424266.09575000004,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -283522.77,
+          "n_pairs": 100,
+          "share_a_better": 0.46
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "ppo": 115000.0,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "lr-5e-5"
+    }
+  ],
+  "validation": "validation_L2_4w episodes 0-99, scenario seed 200004"
+}

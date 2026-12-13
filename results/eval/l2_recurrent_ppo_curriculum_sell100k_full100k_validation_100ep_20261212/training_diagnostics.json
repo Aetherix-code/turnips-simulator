@@ -1,0 +1,139 @@
+{
+  "stage1": {
+    "stage": "selling_only",
+    "requested_agent_decisions": 100000,
+    "actual_agent_decisions": 100096,
+    "rollout_remainder_past_request": 96,
+    "underlying_environment_steps": 108438,
+    "gradient_epochs": 7820,
+    "n_updates_end": 7820,
+    "completed_training_episodes": 2085,
+    "mean_training_episode_reward": -0.28636554436450834,
+    "mean_last_100_training_episode_reward": -0.23509229999999998,
+    "sampled_phase1_actions": [
+      0,
+      0,
+      0,
+      0,
+      6256
+    ],
+    "sampled_phase1_actions_by_week": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2086
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2085
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2085
+      ]
+    ],
+    "sampled_phase1_note": "Phase-1 counts in selling-only training are automatic wrapper purchases seen when a Saturday step returns the next Monday. They are not agent Sunday choices.",
+    "logged_metrics": {
+      "train/entropy_loss": -0.16798429526388645,
+      "train/policy_gradient_loss": -0.006287861708551645,
+      "train/value_loss": 0.02195415776222944,
+      "train/approx_kl": 0.0016345749609172344,
+      "train/clip_fraction": 0.01484375,
+      "train/loss": 0.0029342053458094597,
+      "train/explained_variance": 0.47467470169067383,
+      "train/n_updates": 7820.0
+    },
+    "entropy": 0.16798429526388645,
+    "training_seconds_excluding_checkpoints": 957.1442304000011,
+    "validation_eval_seconds": 14.044836000000032
+  },
+  "stage2": {
+    "stage": "unrestricted_finetune",
+    "requested_agent_decisions": 100000,
+    "actual_agent_decisions": 100096,
+    "rollout_remainder_past_request": 96,
+    "underlying_environment_steps": 100096,
+    "gradient_epochs": 7820,
+    "n_updates_end": 15640,
+    "completed_training_episodes": 1924,
+    "mean_training_episode_reward": -0.06253706340956341,
+    "mean_last_100_training_episode_reward": 0.0,
+    "sampled_phase1_actions": [
+      3273,
+      2520,
+      1684,
+      176,
+      47
+    ],
+    "sampled_phase1_actions_by_week": [
+      [
+        658,
+        12,
+        1238,
+        13,
+        4
+      ],
+      [
+        883,
+        937,
+        54,
+        36,
+        15
+      ],
+      [
+        908,
+        862,
+        105,
+        37,
+        13
+      ],
+      [
+        824,
+        709,
+        287,
+        90,
+        15
+      ]
+    ],
+    "sampled_phase1_note": "These are Sunday actions sampled by the unrestricted policy during fine-tuning.",
+    "logged_metrics": {
+      "train/entropy_loss": -0.28808492720127105,
+      "train/policy_gradient_loss": -0.012510177912190557,
+      "train/value_loss": 1.8139390817850654e-06,
+      "train/approx_kl": 0.04960131645202637,
+      "train/clip_fraction": 0.11484375,
+      "train/loss": -0.02116040699183941,
+      "train/explained_variance": -20.529054641723633,
+      "train/n_updates": 15640.0
+    },
+    "entropy": 0.28808492720127105,
+    "training_seconds_excluding_checkpoints": 974.0485359000013,
+    "validation_eval_seconds": 10.312762100000327
+  },
+  "budgets": {
+    "stage1_agent_decisions": 100096,
+    "stage1_underlying_environment_steps": 108438,
+    "stage1_gradient_epochs": 7820,
+    "stage2_agent_decisions": 100096,
+    "stage2_underlying_environment_steps": 100096,
+    "stage2_gradient_epochs": 7820,
+    "total_agent_decisions": 200192,
+    "total_underlying_environment_steps": 208534,
+    "total_gradient_epochs": 15640
+  }
+}

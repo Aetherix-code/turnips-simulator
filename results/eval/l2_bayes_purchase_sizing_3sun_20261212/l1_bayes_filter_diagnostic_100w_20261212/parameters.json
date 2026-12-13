@@ -1,0 +1,31 @@
+{
+  "dataset": "validation_L1_1w",
+  "split": "validation",
+  "scenario_seed": 200001,
+  "n_episodes": 100,
+  "episodes": "first 100 of validation_L1_1w",
+  "grid_spacing": 0.0005,
+  "n_trajectories": 512,
+  "prediction_seed": 0,
+  "prediction_seed_note": "Each forecast is drawn from numpy Generator seeded with 0.",
+  "tie_break": "When total posterior mass is positive, the predicted pattern is the smallest pattern id among those whose probability equals the maximum. numpy.argmax implements that rule. A zero-mass posterior has no predicted pattern.",
+  "brier_score": "Mean over weeks of the sum over the four patterns of (probability minus one-hot indicator) squared.",
+  "accuracy": "Share of weeks with positive posterior mass whose tie-broken mode equals the true pattern. Zero-mass weeks are excluded from this rate and counted separately.",
+  "mean_true_pattern_probability": "Mean over all scored weeks. A zero posterior contributes zero.",
+  "signed_error": "predicted expected future maximum minus the realized future maximum",
+  "predictive_interval": "Central 90 percent interval is the 0.05 and 0.95 linear quantiles of the 512 per-trajectory maxima. Coverage counts a realized maximum inside the closed interval.",
+  "calibration_bins": "five equal-width bins [0,0.2), [0.2,0.4), [0.4,0.6), [0.6,0.8), [0.8,1]",
+  "calibration_scope": "Each observation count is tabulated separately. A row's sample count is the number of week-and-pattern probability assignments in that bin. The four pattern probabilities from one week are dependent, and snapshots from the same week are dependent. No confidence interval is reported.",
+  "pattern_ids": {
+    "0": "fluctuating",
+    "1": "large_spike",
+    "2": "decreasing",
+    "3": "small_spike"
+  },
+  "true_pattern_passed_to_filter": false,
+  "future_prices_passed_to_sampler": false,
+  "scoring_runtime_seconds": 14.111593199995696,
+  "total_runtime_seconds": 14.14935730000434,
+  "zero_posterior_events": 0,
+  "forecasts_skipped_for_zero_posterior": 0
+}

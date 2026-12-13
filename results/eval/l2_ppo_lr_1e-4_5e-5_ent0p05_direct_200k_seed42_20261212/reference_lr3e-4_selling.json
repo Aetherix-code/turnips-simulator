@@ -1,0 +1,236 @@
+{
+  "mean_terminal_wealth": 497155.1,
+  "n_episodes": 100,
+  "retrained": false,
+  "scenario_name": "validation_L2_4w_offset0_n100",
+  "scenario_seed": 200004,
+  "selling": {
+    "auto_liquidate_last_slot": false,
+    "denominator": "100 episodes x 4 weeks",
+    "mean_spoiled": 328.1,
+    "positive_inventory_action_counts": [
+      2576,
+      497,
+      651,
+      0,
+      231
+    ],
+    "positive_inventory_decisions": 3955,
+    "saturday_pm_decisions": 400,
+    "saturday_pm_not_liquidated": 169,
+    "saturday_pm_not_liquidated_given_inventory": 0.66015625,
+    "saturday_pm_not_liquidated_share": 0.4225,
+    "saturday_pm_positive_inventory": 256,
+    "saturday_pm_positive_inventory_share": 0.64,
+    "selling_rules_modified": false,
+    "slots": [
+      {
+        "action_counts": [
+          341,
+          59,
+          0,
+          0,
+          0
+        ],
+        "name": "monday_am",
+        "slot": 0
+      },
+      {
+        "action_counts": [
+          346,
+          26,
+          0,
+          0,
+          28
+        ],
+        "name": "monday_pm",
+        "slot": 1
+      },
+      {
+        "action_counts": [
+          317,
+          45,
+          38,
+          0,
+          0
+        ],
+        "name": "tuesday_am",
+        "slot": 2
+      },
+      {
+        "action_counts": [
+          287,
+          33,
+          70,
+          0,
+          10
+        ],
+        "name": "tuesday_pm",
+        "slot": 3
+      },
+      {
+        "action_counts": [
+          287,
+          28,
+          54,
+          0,
+          31
+        ],
+        "name": "wednesday_am",
+        "slot": 4
+      },
+      {
+        "action_counts": [
+          293,
+          20,
+          70,
+          0,
+          17
+        ],
+        "name": "wednesday_pm",
+        "slot": 5
+      },
+      {
+        "action_counts": [
+          265,
+          40,
+          74,
+          0,
+          21
+        ],
+        "name": "thursday_am",
+        "slot": 6
+      },
+      {
+        "action_counts": [
+          268,
+          31,
+          88,
+          0,
+          13
+        ],
+        "name": "thursday_pm",
+        "slot": 7
+      },
+      {
+        "action_counts": [
+          139,
+          64,
+          181,
+          0,
+          16
+        ],
+        "name": "friday_am",
+        "slot": 8
+      },
+      {
+        "action_counts": [
+          28,
+          87,
+          273,
+          0,
+          12
+        ],
+        "name": "friday_pm",
+        "slot": 9
+      },
+      {
+        "action_counts": [
+          29,
+          0,
+          362,
+          0,
+          9
+        ],
+        "name": "saturday_am",
+        "slot": 10
+      },
+      {
+        "action_counts": [
+          8,
+          71,
+          190,
+          0,
+          131
+        ],
+        "name": "saturday_pm",
+        "slot": 11
+      }
+    ]
+  },
+  "source_model": "results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p05\\model.zip",
+  "sunday_by_week": [
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_action_probabilities": [
+        1.962700707736076e-06,
+        0.002946799388155341,
+        0.04213040694594383,
+        0.06189252436161041,
+        0.8930282592773438
+      ],
+      "n_sundays": 100,
+      "week_index": 0
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_action_probabilities": [
+        3.1456779652216937e-06,
+        0.0037744215223938227,
+        0.04876525327563286,
+        0.060965824872255325,
+        0.8864912390708923
+      ],
+      "n_sundays": 100,
+      "week_index": 1
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_action_probabilities": [
+        5.024548045184929e-06,
+        0.004827864933758974,
+        0.05624883994460106,
+        0.06026648357510567,
+        0.8786518573760986
+      ],
+      "n_sundays": 100,
+      "week_index": 2
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_action_probabilities": [
+        8.806262485450134e-06,
+        0.006427587941288948,
+        0.06759756803512573,
+        0.06165570765733719,
+        0.8643103241920471
+      ],
+      "n_sundays": 100,
+      "week_index": 3
+    }
+  ]
+}

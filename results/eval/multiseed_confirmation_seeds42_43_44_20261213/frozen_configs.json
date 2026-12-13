@@ -1,0 +1,186 @@
+{
+  "candidates": {
+    "L1": {
+      "dqn": {
+        "finetune_steps_requested": 100000,
+        "hyperparams": {
+          "algorithm": "dqn",
+          "batch_size": 64,
+          "buffer_size": 50000,
+          "exploration_final_eps": 0.05,
+          "exploration_fraction": 0.3,
+          "exploration_initial_eps": 1.0,
+          "gamma": 1.0,
+          "gradient_steps": 1,
+          "learning_rate": 0.0001,
+          "learning_starts": 1000,
+          "net_arch": [
+            128,
+            128
+          ],
+          "target_update_interval": 1000,
+          "train_freq": 4
+        },
+        "observation": "hist",
+        "observation_dimension": 41,
+        "selling_steps_requested": 100000,
+        "training_mode": "curriculum",
+        "transfer": "DQN.load restores the online network, target network, and Adam state. The replay buffer starts empty. finetune_unrestricted clears it again and calls learn(reset_num_timesteps=True)."
+      },
+      "ppo": {
+        "finetune_steps_requested": 100000,
+        "hyperparams": {
+          "algorithm": "ppo",
+          "batch_size": 64,
+          "clip_range": 0.2,
+          "ent_coef": 0.0,
+          "gae_lambda": 0.95,
+          "gamma": 1.0,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "n_epochs": 10,
+          "n_steps": 128,
+          "net_arch": [
+            64,
+            64
+          ],
+          "vf_coef": 0.5
+        },
+        "observation": "min",
+        "observation_dimension": 17,
+        "selling_steps_requested": 100000,
+        "training_mode": "curriculum",
+        "transfer": "PPO.load restores the policy and Adam state. Fine-tuning calls learn(reset_num_timesteps=False)."
+      },
+      "ppo_recurrent": {
+        "finetune_steps_requested": 100000,
+        "hyperparams": {
+          "algorithm": "ppo_recurrent",
+          "batch_size": 64,
+          "clip_range": 0.2,
+          "enable_critic_lstm": true,
+          "ent_coef": 0.0,
+          "gae_lambda": 0.95,
+          "gamma": 1.0,
+          "learning_rate": 0.0003,
+          "lstm_hidden_size": 64,
+          "max_grad_norm": 0.5,
+          "n_epochs": 10,
+          "n_lstm_layers": 1,
+          "n_steps": 128,
+          "net_arch": [
+            64,
+            64
+          ],
+          "shared_lstm": false,
+          "vf_coef": 0.5
+        },
+        "observation": "min",
+        "observation_dimension": 17,
+        "selling_steps_requested": 100000,
+        "training_mode": "curriculum",
+        "transfer": "load_recurrent_ppo restores both LSTMs, the MLPs, Adam, num_timesteps, and n_updates. prepare_continuation zeros the LSTM and sets episode_start. Fine-tuning calls learn(reset_num_timesteps=False)."
+      }
+    },
+    "L2": {
+      "dqn": {
+        "hyperparams": {
+          "algorithm": "dqn",
+          "batch_size": 64,
+          "buffer_size": 50000,
+          "exploration_final_eps": 0.05,
+          "exploration_fraction": 0.3,
+          "exploration_initial_eps": 1.0,
+          "gamma": 1.0,
+          "gradient_steps": 1,
+          "learning_rate": 0.0003,
+          "learning_starts": 1000,
+          "net_arch": [
+            128,
+            128
+          ],
+          "target_update_interval": 1000,
+          "train_freq": 4
+        },
+        "learn_calls": 1,
+        "observation": "hist",
+        "observation_dimension": 54,
+        "requested_timesteps": 200000,
+        "training_mode": "direct"
+      },
+      "ppo": {
+        "hyperparams": {
+          "algorithm": "ppo",
+          "batch_size": 64,
+          "clip_range": 0.2,
+          "ent_coef": 0.05,
+          "gae_lambda": 0.95,
+          "gamma": 1.0,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "n_epochs": 10,
+          "n_steps": 128,
+          "net_arch": [
+            64,
+            64
+          ],
+          "vf_coef": 0.5
+        },
+        "learn_calls": 1,
+        "observation": "min",
+        "observation_dimension": 18,
+        "requested_timesteps": 200000,
+        "training_mode": "direct"
+      },
+      "ppo_recurrent": {
+        "hyperparams": {
+          "algorithm": "ppo_recurrent",
+          "batch_size": 64,
+          "clip_range": 0.2,
+          "enable_critic_lstm": true,
+          "ent_coef": 0.0,
+          "gae_lambda": 0.95,
+          "gamma": 1.0,
+          "learning_rate": 0.0003,
+          "lstm_hidden_size": 64,
+          "max_grad_norm": 0.5,
+          "n_epochs": 10,
+          "n_lstm_layers": 1,
+          "n_steps": 128,
+          "net_arch": [
+            64,
+            64
+          ],
+          "shared_lstm": false,
+          "vf_coef": 0.5
+        },
+        "learn_calls": 1,
+        "observation": "min",
+        "observation_dimension": 18,
+        "requested_timesteps": 200000,
+        "training_mode": "direct"
+      }
+    }
+  },
+  "device": "cpu",
+  "excluded": "The direct L2 Recurrent PPO trial with ent_coef=0.05 is not a candidate. The frozen L2 recurrent candidate keeps ent_coef=0.",
+  "gamma": 1.0,
+  "n_envs": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation": {
+    "L1": {
+      "dataset": "validation_L1_1w",
+      "episodes": "0-499",
+      "scenario_seed": 200001
+    },
+    "L2": {
+      "dataset": "validation_L2_4w",
+      "episodes": "0-99",
+      "scenario_seed": 200004
+    }
+  }
+}

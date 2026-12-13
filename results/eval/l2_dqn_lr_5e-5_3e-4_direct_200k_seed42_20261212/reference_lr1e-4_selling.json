@@ -1,0 +1,235 @@
+{
+  "mean_terminal_wealth": 333701.9,
+  "n_episodes": 100,
+  "retrained": false,
+  "scenario_name": "validation_L2_4w_offset0_n100",
+  "scenario_seed": 200004,
+  "selling": {
+    "auto_liquidate_last_slot": false,
+    "complete_liquidation_given_inventory": 0.1111111111111111,
+    "denominator_weeks": 400,
+    "forced_purchase": false,
+    "mean_spoiled": 22.52,
+    "positive_inventory_action_counts": [
+      1548,
+      719,
+      133,
+      358,
+      344
+    ],
+    "positive_inventory_decisions": 3102,
+    "saturday_pm_complete_liquidation": 7,
+    "saturday_pm_unsold": 56,
+    "saturday_pm_with_inventory": 63,
+    "selling_rules_modified": false,
+    "slots": [
+      {
+        "action_counts": [
+          312,
+          63,
+          0,
+          2,
+          23
+        ],
+        "name": "monday_am",
+        "slot": 0
+      },
+      {
+        "action_counts": [
+          276,
+          100,
+          1,
+          19,
+          4
+        ],
+        "name": "monday_pm",
+        "slot": 1
+      },
+      {
+        "action_counts": [
+          253,
+          127,
+          0,
+          15,
+          5
+        ],
+        "name": "tuesday_am",
+        "slot": 2
+      },
+      {
+        "action_counts": [
+          228,
+          126,
+          11,
+          23,
+          12
+        ],
+        "name": "tuesday_pm",
+        "slot": 3
+      },
+      {
+        "action_counts": [
+          198,
+          129,
+          5,
+          37,
+          31
+        ],
+        "name": "wednesday_am",
+        "slot": 4
+      },
+      {
+        "action_counts": [
+          151,
+          92,
+          47,
+          62,
+          48
+        ],
+        "name": "wednesday_pm",
+        "slot": 5
+      },
+      {
+        "action_counts": [
+          118,
+          41,
+          46,
+          106,
+          89
+        ],
+        "name": "thursday_am",
+        "slot": 6
+      },
+      {
+        "action_counts": [
+          48,
+          28,
+          35,
+          134,
+          155
+        ],
+        "name": "thursday_pm",
+        "slot": 7
+      },
+      {
+        "action_counts": [
+          54,
+          28,
+          52,
+          162,
+          104
+        ],
+        "name": "friday_am",
+        "slot": 8
+      },
+      {
+        "action_counts": [
+          29,
+          11,
+          10,
+          179,
+          171
+        ],
+        "name": "friday_pm",
+        "slot": 9
+      },
+      {
+        "action_counts": [
+          61,
+          25,
+          22,
+          171,
+          121
+        ],
+        "name": "saturday_am",
+        "slot": 10
+      },
+      {
+        "action_counts": [
+          37,
+          23,
+          33,
+          175,
+          132
+        ],
+        "name": "saturday_pm",
+        "slot": 11
+      }
+    ]
+  },
+  "source_model": "results\\eval\\l2_dqn_direct_200k_validation_100ep_20261212\\dqn_l2_hist_direct_200k_seed42.zip",
+  "sunday_by_week": [
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_q": [
+        1.067492961883545,
+        1.163902759552002,
+        1.1856801509857178,
+        1.2866568565368652,
+        1.3303947448730469
+      ],
+      "n_sundays": 100,
+      "week_index": 0
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_q": [
+        0.9075327515602112,
+        1.0217610597610474,
+        1.0597847700119019,
+        1.1476621627807617,
+        1.2342005968093872
+      ],
+      "n_sundays": 100,
+      "week_index": 1
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_q": [
+        0.6214150190353394,
+        0.7565417289733887,
+        0.795924961566925,
+        0.8904685378074646,
+        1.011866807937622
+      ],
+      "n_sundays": 100,
+      "week_index": 2
+    },
+    {
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "mean_q": [
+        0.3411828577518463,
+        0.47747698426246643,
+        0.5137539505958557,
+        0.6104920506477356,
+        0.747368574142456
+      ],
+      "n_sundays": 100,
+      "week_index": 3
+    }
+  ]
+}

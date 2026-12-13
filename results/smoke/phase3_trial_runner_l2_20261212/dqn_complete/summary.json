@@ -1,0 +1,35 @@
+{
+  "actual_timesteps": 2048,
+  "checkpoints": [
+    {
+      "milestone": 512,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\dqn_complete\\checkpoints\\step_000512_milestone_512.json",
+      "timing": "no_gradient_update"
+    },
+    {
+      "milestone": 1024,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\dqn_complete\\checkpoints\\step_001024_milestone_1024.json",
+      "timing": "after_gradient_update"
+    },
+    {
+      "milestone": 2048,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\dqn_complete\\checkpoints\\step_002048_milestone_2048.json",
+      "timing": "after_gradient_update"
+    }
+  ],
+  "declared_horizon": 2048,
+  "eval_seconds": 0.5465709000000061,
+  "final_metrics": {
+    "milestone": 2048,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\dqn_complete\\checkpoints\\step_002048_milestone_2048.json",
+    "timing": "after_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\dqn_complete\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 2048,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 10.093570399998498,
+  "status": "completed",
+  "trial_id": "dqn_complete"
+}

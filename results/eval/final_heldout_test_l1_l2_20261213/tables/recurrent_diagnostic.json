@@ -1,0 +1,46 @@
+{
+  "comparisons": [
+    {
+      "ci95_hi": -100084.68987500003,
+      "ci95_lo": -204928.819,
+      "column": "terminal_wealth",
+      "comparison": "carried_state_minus_weekly_reset",
+      "interpretation": "scenario-level variation for these fixed policies on the held-out episodes; not uncertainty across training seeds",
+      "mean_diff": -150139.635,
+      "n_pairs": 200,
+      "seed": 42,
+      "share_a_better": 0.255
+    },
+    {
+      "ci95_hi": 0.0,
+      "ci95_lo": 0.0,
+      "column": "terminal_wealth",
+      "comparison": "carried_state_minus_weekly_reset",
+      "interpretation": "scenario-level variation for these fixed policies on the held-out episodes; not uncertainty across training seeds",
+      "mean_diff": 0.0,
+      "n_pairs": 200,
+      "seed": 43,
+      "share_a_better": 0.0
+    },
+    {
+      "ci95_hi": 39.220124999999975,
+      "ci95_lo": -1211.013625,
+      "column": "terminal_wealth",
+      "comparison": "carried_state_minus_weekly_reset",
+      "interpretation": "scenario-level variation for these fixed policies on the held-out episodes; not uncertainty across training seeds",
+      "mean_diff": -601.805,
+      "n_pairs": 200,
+      "seed": 44,
+      "share_a_better": 0.14
+    },
+    {
+      "ci95_hi": -33514.72454166667,
+      "ci95_lo": -68314.78095833333,
+      "comparison": "equal_weight_carried_minus_equal_weight_reset",
+      "interpretation": "scenario-level difference for these three fixed models; resetting state is an inference-time intervention, not a comparison of separately trained architectures",
+      "mean_diff": -50247.14666666667,
+      "n_pairs": 200,
+      "share_a_better": 0.27
+    }
+  ]
+}

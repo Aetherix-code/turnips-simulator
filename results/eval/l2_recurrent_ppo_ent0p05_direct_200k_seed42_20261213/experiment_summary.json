@@ -1,0 +1,16 @@
+{
+  "actual_timesteps": 200064,
+  "ent_coef": 0.05,
+  "eval_seconds": 46.363573900000574,
+  "final_cvar5": 115000.0,
+  "final_losing_share": 0.0,
+  "final_mean_spoiled": 0.0,
+  "final_mean_terminal_wealth": 115000.0,
+  "final_mean_trading_profit": 0.0,
+  "final_median_terminal_wealth": 115000.0,
+  "gradient_epochs": 15630,
+  "optimizer_steps": 31260,
+  "reference_retrained": false,
+  "requested_timesteps": 200000,
+  "wall_seconds": 2502.481792
+}

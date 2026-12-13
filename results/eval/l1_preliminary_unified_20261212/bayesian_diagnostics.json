@@ -1,0 +1,12 @@
+{
+  "policy": "bayesian_b1",
+  "kappa": 0.9,
+  "n_monte_carlo_trajectories": 512,
+  "prediction_seed": 0,
+  "prediction_seed_note": "Reseeded from this seed at the start of every week.",
+  "zero_posterior_events": 0,
+  "prediction_calls": 2983,
+  "n_weeks": 500,
+  "evaluation_runtime_seconds": 108.61050249999971,
+  "mean_runtime_seconds_per_week": 0.2172210049999994
+}

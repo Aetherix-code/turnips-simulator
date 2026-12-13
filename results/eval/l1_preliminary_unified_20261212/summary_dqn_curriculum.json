@@ -1,0 +1,33 @@
+{
+  "policy": "dqn_curriculum",
+  "role": "playable",
+  "n_weeks": 500,
+  "mean_profit_bells": 68061.542,
+  "median_profit_bells": 40397.0,
+  "sd_profit_bells": 95865.64700412382,
+  "mean_profit_ratio": 0.6809529599565086,
+  "n_profit_ratio_defined": 500,
+  "losing_week_share": 0.204,
+  "cvar5_bells": -47409.16,
+  "purchase_frequency": 1.0,
+  "average_purchase_fraction": 1.0,
+  "mean_spent_bells": 99949.472,
+  "mean_spent_over_wealth_start": 0.9994947200000001,
+  "mean_sold": 1008.15,
+  "mean_spoiled": 0.0,
+  "n_sunday_actions": 500,
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "never_purchased": false,
+  "evaluation_runtime_seconds": 1.5273320999986026,
+  "mean_runtime_seconds_per_week": 0.0030546641999972053,
+  "observation_mode": "hist",
+  "artifact_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\dqn_l1_hist_curriculum_100k.zip",
+  "saved_num_timesteps": 100000,
+  "training_seed": 42
+}

@@ -1,0 +1,89 @@
+{
+  "steps": 100000,
+  "stage": "full",
+  "eval_seconds": 1.217285300000185,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 349364.85,
+    "median_terminal_wealth": 292017.5,
+    "sd_terminal_wealth": 239967.2483733694,
+    "mean_trading_profit": 234364.85,
+    "median_trading_profit": 177017.5,
+    "sd_trading_profit": 239967.2483733694,
+    "losing_episode_share": 0.11,
+    "cvar5_trading_profit": -62821.0,
+    "cvar5_terminal_wealth": 52179.0,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.9989454490123147,
+    "mean_spoiled": 21.42
+  },
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    1,
+    399
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      99
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ],
+  "sunday_purchases_are_automatic": false,
+  "mean_sunday_q_values_by_week": [
+    [
+      1.6698975563049316,
+      1.7824445962905884,
+      1.8173657655715942,
+      2.01643705368042,
+      2.059457778930664
+    ],
+    [
+      1.3625855445861816,
+      1.4934380054473877,
+      1.524233341217041,
+      1.6451246738433838,
+      1.6899646520614624
+    ],
+    [
+      0.8775686621665955,
+      1.000069260597229,
+      1.0635912418365479,
+      1.1529632806777954,
+      1.2569737434387207
+    ],
+    [
+      0.36592650413513184,
+      0.4865289032459259,
+      0.5549187660217285,
+      0.6212010383605957,
+      0.764331042766571
+    ]
+  ],
+  "n_validation_episodes": 100
+}

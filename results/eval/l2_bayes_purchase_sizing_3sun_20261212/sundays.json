@@ -1,0 +1,104 @@
+[
+  {
+    "episode": 0,
+    "week_index": 0,
+    "available_cash": 100000,
+    "base_price": 108,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.3462773276257452,
+      0.24736278856443977,
+      0.1476073994802018,
+      0.25875248432961323
+    ],
+    "expected_profit": [
+      0.0,
+      7189.875,
+      14379.75,
+      21600.75,
+      28790.625
+    ],
+    "quantity": [
+      0,
+      231,
+      462,
+      694,
+      925
+    ],
+    "selected_action": 4,
+    "seconds": 1.6157957000000351
+  },
+  {
+    "episode": 0,
+    "week_index": 1,
+    "available_cash": 163275,
+    "base_price": 107,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.4499999999999999,
+      0.24999999999999994,
+      0.15,
+      0.15
+    ],
+    "expected_profit": [
+      0.0,
+      35718.75,
+      71437.5,
+      107250.0,
+      142968.75
+    ],
+    "quantity": [
+      0,
+      381,
+      762,
+      1144,
+      1525
+    ],
+    "selected_action": 4,
+    "seconds": 1.3366154000000279
+  },
+  {
+    "episode": 0,
+    "week_index": 2,
+    "available_cash": 278075,
+    "base_price": 98,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.4499999999999999,
+      0.24999999999999994,
+      0.15,
+      0.15
+    ],
+    "expected_profit": [
+      0.0,
+      60841.0625,
+      121682.125,
+      182609.0,
+      243450.0625
+    ],
+    "quantity": [
+      0,
+      709,
+      1418,
+      2128,
+      2837
+    ],
+    "selected_action": 4,
+    "seconds": 1.5804641000000856
+  }
+]

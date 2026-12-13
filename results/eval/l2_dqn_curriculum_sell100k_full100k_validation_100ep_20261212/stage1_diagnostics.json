@@ -1,0 +1,81 @@
+{
+  "stage": "selling_only",
+  "requested_agent_decisions": 100000,
+  "actual_agent_decisions": 100000,
+  "underlying_environment_steps": 108334,
+  "gradient_updates": 24750,
+  "n_updates_end": 24750,
+  "n_calls_end": 100000,
+  "num_timesteps_end": 100000,
+  "exploration_rate": 0.05,
+  "scheduled_epsilon_at_0": 1.0,
+  "scheduled_epsilon_at_50000": 0.05,
+  "scheduled_epsilon_at_100000": 0.05,
+  "replay_size": 50000,
+  "completed_training_episodes": 2083,
+  "mean_training_episode_reward": 0.1081181373019683,
+  "mean_last_100_training_episode_reward": 0.6844076000000001,
+  "sampled_phase1_actions": [
+    0,
+    0,
+    0,
+    0,
+    6250
+  ],
+  "sampled_phase1_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2084
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2083
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2083
+    ]
+  ],
+  "sampled_phase1_warmup_actions": [
+    0,
+    0,
+    0,
+    0,
+    63
+  ],
+  "sampled_phase1_note": "These phase-1 counts are automatic wrapper purchases seen when a Saturday step returns the next Monday. They are not agent Sunday choices. The reset purchase is not included, because reset is not an agent step.",
+  "warmup": {
+    "updates_at_start": 0,
+    "updates_at_1000_before_store_and_train": 0,
+    "replay_size_at_1000_before_store": 999,
+    "updates_at_1004_before_store_and_train": 0,
+    "replay_size_at_1004_before_store": 1003,
+    "updates_after_first_train": 1,
+    "replay_size_after_first_train": 1004,
+    "first_update_follows_1004_stored_transitions": true
+  },
+  "logged_metrics": {
+    "train/loss": 0.004033358301967382,
+    "train/n_updates": 24750.0,
+    "train/learning_rate": 0.0001,
+    "rollout/exploration_rate": 0.05
+  },
+  "training_seconds_excluding_checkpoints": 84.56923059999917,
+  "validation_eval_seconds": 3.301027200000135
+}

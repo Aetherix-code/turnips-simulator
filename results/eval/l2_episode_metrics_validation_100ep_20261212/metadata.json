@@ -1,0 +1,46 @@
+{
+  "dataset": "validation_L2_4w",
+  "split": "validation",
+  "scenario_seed": 200004,
+  "n_episodes": 100,
+  "n_weeks": 4,
+  "env": "L2_4",
+  "previous_diagnostic": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_log_norm_diagnostic_validation_100ep_20261212\\episode_wealth.csv",
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 200004,
+  "resample_unit": "complete paired episode",
+  "policies": [
+    {
+      "name": "threshold",
+      "theta": 2.0,
+      "role": "playable"
+    },
+    {
+      "name": "hindsight_full_buy",
+      "role": "privileged reference",
+      "deployable": false,
+      "note": "Sees the current week's prices. Not a deployable trading policy."
+    }
+  ],
+  "initial_wealth_values": [
+    100000
+  ],
+  "external_income_values": [
+    15000
+  ],
+  "consistency": {
+    "terminal_wealth_matches_previous": true,
+    "trading_profit_matches_previous": true,
+    "external_income_matches_previous": true,
+    "n_rows": 200
+  },
+  "rollout_seconds": 0.496664200007217,
+  "total_runtime_seconds": 0.5768828000000212,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "gymnasium": "1.4.0"
+  },
+  "rl_models_loaded": false,
+  "test_split_accessed": false
+}

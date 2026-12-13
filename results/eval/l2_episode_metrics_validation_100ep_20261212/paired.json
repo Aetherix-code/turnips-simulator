@@ -1,0 +1,13 @@
+{
+  "comparison": "hindsight_full_buy minus threshold",
+  "column": "terminal_wealth",
+  "unit": "complete episode",
+  "n_boot": 2000,
+  "seed": 200004,
+  "hindsight_role": "privileged reference, not a deployable trading policy",
+  "n_pairs": 100,
+  "mean_diff": 1143628.41,
+  "ci95_lo": 942309.0555,
+  "ci95_hi": 1373710.5989999997,
+  "share_a_better": 1.0
+}

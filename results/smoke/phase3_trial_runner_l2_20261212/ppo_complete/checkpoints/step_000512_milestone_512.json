@@ -1,0 +1,53 @@
+{
+  "actual_timesteps": 512,
+  "checkpoint_timing": "after_rollout_gradient_update",
+  "declared_horizon": 512,
+  "gradient_update_applied": true,
+  "metrics": {
+    "algorithm": "ppo",
+    "cvar5": 115000.0,
+    "diagnostics": {
+      "mean_sunday_probabilities": [
+        0.2549293041229248,
+        0.1476670205593109,
+        0.219220370054245,
+        0.16047073900699615,
+        0.2177126109600067
+      ],
+      "n_sunday_decisions": 4,
+      "sunday_actions": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "episode_ids": [
+      0
+    ],
+    "level": "L2",
+    "losing_share": 0.0,
+    "mean": 115000.0,
+    "mean_spoiled": 0.0,
+    "mean_trading_profit": 0.0,
+    "median": 115000.0,
+    "n_episodes": 1,
+    "n_weeks": 4,
+    "objective": 115000.0,
+    "objective_name": "mean_terminal_wealth",
+    "purchase_fraction": 0.0,
+    "purchase_frequency": 0.0,
+    "scenario_name": "validation_L2_4w_offset0_n1",
+    "scenario_seed": 200004,
+    "sd": null,
+    "split": "validation",
+    "validation_offset": 0
+  },
+  "milestone": 512,
+  "milestones": [
+    512
+  ],
+  "on_policy_checkpoint_note": "Scored after model.train consumed the rollout that crossed the milestone. The next rollout has not started.",
+  "trial_id": "ppo_complete"
+}

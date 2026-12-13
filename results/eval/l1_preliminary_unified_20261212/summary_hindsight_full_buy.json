@@ -1,0 +1,33 @@
+{
+  "policy": "hindsight_full_buy",
+  "role": "privileged_reference",
+  "n_weeks": 500,
+  "mean_profit_bells": 107268.26,
+  "median_profit_bells": 47637.5,
+  "sd_profit_bells": 131977.9599765489,
+  "mean_profit_ratio": 1.0732013721743268,
+  "n_profit_ratio_defined": 500,
+  "losing_week_share": 0.148,
+  "cvar5_bells": -13679.92,
+  "purchase_frequency": 1.0,
+  "average_purchase_fraction": 1.0,
+  "mean_spent_bells": 99949.472,
+  "mean_spent_over_wealth_start": 0.9994947200000001,
+  "mean_sold": 1008.15,
+  "mean_spoiled": 0.0,
+  "n_sunday_actions": 500,
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "never_purchased": false,
+  "evaluation_runtime_seconds": 0.3790131999994628,
+  "mean_runtime_seconds_per_week": 0.0007580263999989257,
+  "observation_mode": "privileged_future_prices",
+  "deployable": false,
+  "global_profit_upper_bound": false,
+  "note": "Buys the full Sunday quantity and sells at the best future price. It sees future prices. It is not a deployable policy and it is not a global profit upper bound when skipping a purchase is allowed."
+}

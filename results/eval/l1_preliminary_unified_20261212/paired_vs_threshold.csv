@@ -1,0 +1,9 @@
+n_pairs,mean_diff,ci95_lo,ci95_hi,share_a_better,policy,reference,role,column,difference,bootstrap_seed,n_boot,resample
+500,47478.754,43273.0975,51897.26995,0.71,hindsight_full_buy,threshold,privileged_reference,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,3800.432,-3656.01805,11394.717949999987,0.622,dqn_direct,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,8272.036,1054.4848,15459.794349999998,0.62,dqn_curriculum,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,-59789.506,-73148.44660000001,-46570.60085,0.528,ppo_direct,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,12185.402,4959.763,19299.835,0.562,ppo_curriculum,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,-59789.506,-73148.44660000001,-46570.60085,0.528,recurrent_ppo_direct,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,24781.732,20117.3312,29629.4565,0.592,recurrent_ppo_curriculum,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences
+500,39558.818,35594.99465,43865.617399999996,0.676,bayesian_b1,threshold,playable,profit,policy_minus_threshold,200001,2000,paired_weekly_profit_differences

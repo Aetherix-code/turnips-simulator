@@ -1,0 +1,33 @@
+{
+  "policy": "bayesian_b1",
+  "role": "playable",
+  "n_weeks": 500,
+  "mean_profit_bells": 99348.324,
+  "median_profit_bells": 40394.0,
+  "sd_profit_bells": 137355.78098409445,
+  "mean_profit_ratio": 0.993961837088064,
+  "n_profit_ratio_defined": 500,
+  "losing_week_share": 0.154,
+  "cvar5_bells": -42300.36,
+  "purchase_frequency": 1.0,
+  "average_purchase_fraction": 1.0,
+  "mean_spent_bells": 99949.472,
+  "mean_spent_over_wealth_start": 0.9994947200000001,
+  "mean_sold": 1008.15,
+  "mean_spoiled": 0.0,
+  "n_sunday_actions": 500,
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "never_purchased": false,
+  "evaluation_runtime_seconds": 108.61050249999971,
+  "mean_runtime_seconds_per_week": 0.2172210049999994,
+  "kappa": 0.9,
+  "n_trajectories": 512,
+  "prediction_seed": 0,
+  "observation_mode": "public_price_and_filter"
+}

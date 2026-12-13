@@ -1,0 +1,135 @@
+{
+  "actual_timesteps": 512,
+  "algorithm": "ppo",
+  "checkpoint_files": [
+    {
+      "actual_timesteps": 128,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "declared_horizon": 512,
+      "file": "step_000128_milestone_128.json",
+      "gradient_update_applied": true,
+      "milestone": 128
+    },
+    {
+      "actual_timesteps": 256,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "declared_horizon": 512,
+      "file": "step_000256_milestone_256.json",
+      "gradient_update_applied": true,
+      "milestone": 256
+    },
+    {
+      "actual_timesteps": 512,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "declared_horizon": 512,
+      "file": "step_000512_milestone_512.json",
+      "gradient_update_applied": true,
+      "milestone": 512
+    }
+  ],
+  "counts": {
+    "learn_calls": 1,
+    "learn_kwargs": [
+      {
+        "reset_num_timesteps": true,
+        "total_timesteps": 512
+      }
+    ],
+    "n_updates_after_learn": 40,
+    "num_timesteps_after_learn": 512,
+    "optimizer_steps": 80,
+    "real_rollouts": 4,
+    "stopped_rollouts": 0,
+    "total_timesteps_attribute": 512,
+    "train_calls": 4
+  },
+  "initial_parameter_digest": "e5d7b63cc7b50e0062469385b283024abae81c80be976d092a152ccb590473c9",
+  "live_checkpoints": [
+    {
+      "actual_timesteps": 128,
+      "declared_horizon": 512,
+      "eval_seconds": 0.1357263999998395,
+      "isolation_failures": [],
+      "n_updates": 10,
+      "objective_diagnostic": 46.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 20,
+      "parameter_digest": "565c477d0218e50d3c2d1deef47151ac42d94fecf4f651c230ffded351a643bd",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.75,
+      "real_rollouts": 1,
+      "replay_pos": null,
+      "rollout_pos": 128,
+      "train_calls": 1
+    },
+    {
+      "actual_timesteps": 256,
+      "declared_horizon": 512,
+      "eval_seconds": 0.06749449999915669,
+      "isolation_failures": [],
+      "n_updates": 20,
+      "objective_diagnostic": 2596.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 40,
+      "parameter_digest": "ade063feab8e33a636bee533d31224417e0061eaebdfea423ca4dbebded6f95c",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.5,
+      "real_rollouts": 2,
+      "replay_pos": null,
+      "rollout_pos": 128,
+      "train_calls": 2
+    },
+    {
+      "actual_timesteps": 512,
+      "declared_horizon": 512,
+      "eval_seconds": 0.15561239999988175,
+      "isolation_failures": [],
+      "n_updates": 40,
+      "objective_diagnostic": 115000.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 80,
+      "parameter_digest": "8868a5f5892f91aee3272ce31cc879eaf9d90909e67df823c5322aaae83c678e",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.0,
+      "real_rollouts": 4,
+      "replay_pos": null,
+      "rollout_pos": 128,
+      "train_calls": 4
+    }
+  ],
+  "pre_learn": {
+    "checkpoints_ready": true,
+    "config_declared_horizon": 512,
+    "config_learn_calls": 1,
+    "config_reset_num_timesteps": true,
+    "device": "cpu",
+    "effective_declared_horizon": 512,
+    "effective_total_timesteps": 512,
+    "gamma_built": 1.0,
+    "model_zip_before_learn": false,
+    "n_envs_built": 1,
+    "observation_shape": [
+      18
+    ],
+    "status": "running"
+  },
+  "pruned_at_milestone": null,
+  "requested_timesteps": 512,
+  "runner_eval_seconds": 0.4033932000002096,
+  "runner_runtime_seconds": 3.8875996000006126,
+  "save_load": {
+    "live_num_timesteps": 512,
+    "loaded_num_timesteps": 512,
+    "loaded_validation_actions_are_repeatable": true,
+    "n_validation_actions": 52,
+    "parameters_match": true,
+    "predict_attached_on_live_model": false,
+    "predict_attached_on_loaded_model": false,
+    "timesteps_match": true,
+    "validation_actions_match_live_and_loaded": true
+  },
+  "status": "completed",
+  "summary_status": "completed",
+  "trial": "ppo_complete",
+  "wall_seconds": 3.903555499999129
+}

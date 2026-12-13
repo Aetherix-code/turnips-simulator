@@ -1,0 +1,45 @@
+{
+  "actual_timesteps": 200064,
+  "checkpoints": [
+    {
+      "milestone": 25000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_025088_milestone_25000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 50000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_050048_milestone_50000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 100000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_100096_milestone_100000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 150000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_150016_milestone_150000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 200000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_200064_milestone_200000.json",
+      "timing": "after_rollout_gradient_update"
+    }
+  ],
+  "declared_horizon": 200000,
+  "eval_seconds": 5.994624399994791,
+  "final_metrics": {
+    "milestone": 200000,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\checkpoints\\step_200064_milestone_200000.json",
+    "timing": "after_rollout_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p10\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 220.02273219999915,
+  "status": "completed",
+  "trial_id": "ent-0p10"
+}

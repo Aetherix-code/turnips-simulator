@@ -1,0 +1,40 @@
+{
+  "bayesian_stats": {
+    "prediction_calls": 2941,
+    "prior_propagations": 0,
+    "stationary_recoveries": 0,
+    "zero_posterior_events": 0
+  },
+  "cvar5": -41478.12,
+  "dataset": "test_L1_1w",
+  "deployable": true,
+  "does_not_purchase": false,
+  "kind": "reference",
+  "level": "L1",
+  "losing_episode_share": 0.118,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 194973.028,
+  "mean_trading_profit": 94973.028,
+  "mean_weekly_trading_profit": 94973.028,
+  "median_primary": 41000.0,
+  "median_terminal_wealth": 141000.0,
+  "median_trading_profit": 41000.0,
+  "n_episodes": 500,
+  "policy": "l1_bayesian_b1",
+  "positive_mean_trading_profit": true,
+  "privileged": false,
+  "purchase_fraction": 0.9995136800000001,
+  "purchase_frequency": 1.0,
+  "scenario_seed": 900101,
+  "sd_primary": 130727.18846200885,
+  "sd_terminal_wealth": 130727.18846200885,
+  "sd_trading_profit": 130727.18846200885,
+  "seconds": 186.00892880000174,
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ]
+}

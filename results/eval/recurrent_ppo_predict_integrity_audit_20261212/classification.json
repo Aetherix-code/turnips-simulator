@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_recurrent_smoke.zip",
+      "num_timesteps": 10112,
+      "n_updates": 790,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_recurrent_direct_200k.zip",
+      "num_timesteps": 200064,
+      "n_updates": 15630,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_recurrent_sellonly_100k.zip",
+      "num_timesteps": 100096,
+      "n_updates": 7820,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_direct_200k.zip",
+      "num_timesteps": 200064,
+      "n_updates": 15630,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_sellonly_100k.zip",
+      "num_timesteps": 100096,
+      "n_updates": 7820,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_curriculum_100k.zip",
+      "num_timesteps": 200192,
+      "n_updates": 15640,
+      "predict_in_instance_dict": false,
+      "predict_bound_to_loaded_model": true,
+      "status": "clean"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\ppo_l2_recurrent_direct_200k_seed42.zip",
+      "num_timesteps": 200064,
+      "n_updates": 15630,
+      "predict_in_instance_dict": true,
+      "predict_bound_to_loaded_model": false,
+      "shadow_num_timesteps": 200064,
+      "shadow_n_updates": 15630,
+      "shadow_policy_matches_loaded_policy": true,
+      "status": "shadowed_consistent"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_curriculum_sell100k_full100k_validation_100ep_20261212\\ppo_l2_recurrent_curriculum_seller_100k_seed42.zip",
+      "num_timesteps": 100096,
+      "n_updates": 7820,
+      "predict_in_instance_dict": true,
+      "predict_bound_to_loaded_model": false,
+      "shadow_num_timesteps": 100096,
+      "shadow_n_updates": 7820,
+      "shadow_policy_matches_loaded_policy": true,
+      "status": "shadowed_consistent"
+    },
+    {
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_curriculum_sell100k_full100k_validation_100ep_20261212\\ppo_l2_recurrent_curriculum_full_100k_seed42.zip",
+      "num_timesteps": 200192,
+      "n_updates": 15640,
+      "predict_in_instance_dict": true,
+      "predict_bound_to_loaded_model": false,
+      "shadow_num_timesteps": 100096,
+      "shadow_n_updates": 7820,
+      "shadow_policy_matches_loaded_policy": false,
+      "status": "shadowed_divergent"
+    }
+  ]
+}

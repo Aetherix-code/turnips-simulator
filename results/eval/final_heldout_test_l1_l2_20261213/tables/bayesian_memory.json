@@ -1,0 +1,26 @@
+{
+  "terminal_wealth": {
+    "ci95_hi": 5874.615249999991,
+    "ci95_lo": -11088.389749999998,
+    "column": "terminal_wealth",
+    "interpretation": "scenario-level variation for these fixed policies on the held-out episodes; not uncertainty across training seeds",
+    "kind": "bayesian_memory",
+    "mean_diff": -2205.145,
+    "n_pairs": 200,
+    "policy": "l2_bayesian_b",
+    "reference": "l2_bayesian_a",
+    "share_a_better": 0.05
+  },
+  "trading_profit": {
+    "ci95_hi": 5874.615249999991,
+    "ci95_lo": -11088.389749999998,
+    "column": "trading_profit",
+    "interpretation": "scenario-level variation for these fixed policies on the held-out episodes; not uncertainty across training seeds",
+    "kind": "bayesian_memory",
+    "mean_diff": -2205.145,
+    "n_pairs": 200,
+    "policy": "l2_bayesian_b",
+    "reference": "l2_bayesian_a",
+    "share_a_better": 0.05
+  }
+}

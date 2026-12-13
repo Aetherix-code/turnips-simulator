@@ -1,0 +1,6 @@
+{
+  "match": true,
+  "n_actions": 5200,
+  "fresh_recurrent_state_each_episode": true,
+  "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\ppo_l2_recurrent_direct_200k_seed42"
+}

@@ -1,0 +1,16 @@
+{
+  "seller_bound_predict_matches_seller_policy": true,
+  "final_policy_matches_seller": false,
+  "shadowed_predict_matches_seller": true,
+  "shadowed_predict_matches_final_policy": false,
+  "final_num_timesteps": 200192,
+  "final_n_updates": 15640,
+  "shadowed_num_timesteps": 100096,
+  "shadowed_n_updates": 7820,
+  "cause": "The recurrent-state check assigned the bound predict method onto the instance. Seller save pickled it. Transfer load restored that method bound to a seller-weight copy. Fine-tuning updated model.policy only.",
+  "sunday_probability_argmax_matches_action": true,
+  "sunday_probability_mismatches": 0,
+  "sunday_decisions_checked": 400,
+  "reloaded_actions_match": true,
+  "n_actions": 5200
+}

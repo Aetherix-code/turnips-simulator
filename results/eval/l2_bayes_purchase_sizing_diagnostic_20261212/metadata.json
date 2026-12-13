@@ -1,0 +1,16 @@
+{
+  "n_outer": 16,
+  "n_inner": 32,
+  "kappa": 0.9,
+  "seed": 0,
+  "objective": "expected_trading_profit",
+  "horizon": "one_week",
+  "risk_penalty": false,
+  "total_runtime_seconds": 4.600159700000006,
+  "versions": {
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0"
+  },
+  "rl_models_loaded": false,
+  "test_split_accessed": false
+}

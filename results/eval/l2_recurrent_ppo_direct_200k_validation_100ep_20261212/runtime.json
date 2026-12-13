@@ -1,0 +1,14 @@
+{
+  "wall_seconds": 2527.2128279000003,
+  "training_seconds_excluding_checkpoints": 2489.5618874000006,
+  "validation_eval_seconds": 29.792766599999595,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.15.0",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2"
+  },
+  "test_split_accessed": false,
+  "rl_models_loaded_before_training": false
+}

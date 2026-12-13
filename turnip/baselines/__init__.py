@@ -13,8 +13,10 @@ from turnip.baselines.fixed_slot import FixedSlotPolicy, best_fixed_slot
 from turnip.baselines.hindsight import HindsightPolicy
 from turnip.baselines.random_policy import RandomPolicy
 from turnip.baselines.threshold import ThresholdPolicy
+from turnip.bayes.policy import BayesianPolicy
 
 __all__ = [
+    "BayesianPolicy",
     "FixedSlotPolicy",
     "HindsightPolicy",
     "RandomPolicy",

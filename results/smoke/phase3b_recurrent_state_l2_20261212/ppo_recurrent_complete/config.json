@@ -1,0 +1,44 @@
+{
+  "algorithm": "ppo_recurrent",
+  "declared_horizon": 512,
+  "device": "cpu",
+  "gamma": 1.0,
+  "hyperparams": {
+    "algorithm": "ppo_recurrent",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "enable_critic_lstm": true,
+    "ent_coef": 0.0,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "lstm_hidden_size": 64,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_lstm_layers": 1,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "shared_lstm": false,
+    "vf_coef": 0.5
+  },
+  "learn_calls": 1,
+  "level": "L2",
+  "milestones": [
+    128,
+    256,
+    512
+  ],
+  "n_envs": 1,
+  "n_validation_episodes": 1,
+  "output_dir": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3b_recurrent_state_l2_20261212\\ppo_recurrent_complete",
+  "reset_num_timesteps": true,
+  "seed": 42,
+  "split": "validation",
+  "total_timesteps": 512,
+  "training_mode": "direct",
+  "trial_id": "ppo_recurrent_complete",
+  "validation_offset": 0
+}

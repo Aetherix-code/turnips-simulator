@@ -1,0 +1,9 @@
+{
+  "loaded_num_timesteps": 200064,
+  "n_validation_actions": 5200,
+  "parameters_match": true,
+  "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_recurrent_seed43\\model.zip",
+  "predict_attached_on_loaded_model": false,
+  "timesteps_match": true,
+  "validation_actions_match": true
+}

@@ -1,0 +1,10 @@
+{
+  "updates_at_start": 24750,
+  "updates_at_1000_before_store_and_train": 24750,
+  "replay_size_at_1000_before_store": 999,
+  "updates_at_1004_before_store_and_train": 24750,
+  "replay_size_at_1004_before_store": 1003,
+  "updates_after_first_train": 24751,
+  "replay_size_after_first_train": 1004,
+  "first_update_follows_1004_stored_transitions": true
+}

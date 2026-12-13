@@ -1,0 +1,7 @@
+{
+  "actual_timesteps": 200064,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p01\\model.zip",
+  "pruned_at_milestone": null,
+  "status": "completed",
+  "trial_id": "ent-0p01"
+}

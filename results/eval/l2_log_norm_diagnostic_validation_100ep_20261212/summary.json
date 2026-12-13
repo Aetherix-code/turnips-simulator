@@ -1,0 +1,74 @@
+{
+  "dataset": "validation_L2_4w",
+  "scenario_seed": 200004,
+  "n_episodes": 100,
+  "n_weeks": 4,
+  "previous_diagnostic": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_clip_diagnostic_validation_100ep_20261212\\episode_wealth.csv",
+  "normalization": "log1p(bells / B0) and log1p(held * base / B0) on L2 only",
+  "max_resource_ratio": 2198550159.3,
+  "log_resource_high": 21.511066436767578,
+  "feature_highs": {
+    "inventory_ratio": 21.511066436767578,
+    "wealth_scaled": 21.511066436767578
+  },
+  "examples_float32": {
+    "zero": 0.0,
+    "one_budget": 0.6931471824645996,
+    "old_cap_2000000_bells": 3.044522523880005,
+    "threshold_max_4758179_bells": 3.883248805999756,
+    "hindsight_max_10566055_bells": 4.669651508331299
+  },
+  "policies": [
+    {
+      "name": "threshold",
+      "theta": 2.0,
+      "role": "playable"
+    },
+    {
+      "name": "hindsight_full_buy",
+      "role": "privileged_diagnostic_reference",
+      "deployable": false
+    }
+  ],
+  "comparisons": [
+    {
+      "policy": "threshold",
+      "terminal_wealth_unchanged": true,
+      "max_cash_unchanged": true,
+      "max_inventory_value_unchanged": true,
+      "trading_profit_unchanged": true,
+      "old_cash_states": 36,
+      "old_inventory_states": 48,
+      "old_cash_distinguishable": true,
+      "old_inventory_distinguishable": true,
+      "bound_violations": 0,
+      "clip_activations": 0,
+      "shared_mismatches": 0,
+      "max_terminal_wealth": 4758179,
+      "max_cash": 4758179,
+      "max_inventory_value": 3184020,
+      "runtime_seconds": 0.6008124000072712
+    },
+    {
+      "policy": "hindsight_full_buy",
+      "terminal_wealth_unchanged": true,
+      "max_cash_unchanged": true,
+      "max_inventory_value_unchanged": true,
+      "trading_profit_unchanged": true,
+      "old_cash_states": 181,
+      "old_inventory_states": 50,
+      "old_cash_distinguishable": true,
+      "old_inventory_distinguishable": true,
+      "bound_violations": 0,
+      "clip_activations": 0,
+      "shared_mismatches": 0,
+      "max_terminal_wealth": 10566055,
+      "max_cash": 10566055,
+      "max_inventory_value": 3987826,
+      "runtime_seconds": 0.6396354000025894
+    }
+  ],
+  "total_runtime_seconds": 1.2840783999999985,
+  "rl_models_loaded": false,
+  "test_split_accessed": false
+}

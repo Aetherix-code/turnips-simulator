@@ -1,0 +1,279 @@
+{
+  "actual_training_steps": 768,
+  "declared_training_steps": 1024,
+  "trials": [
+    {
+      "actual_timesteps": 512,
+      "algorithm": "ppo_recurrent",
+      "checkpoint_files": [
+        {
+          "actual_timesteps": 128,
+          "checkpoint_timing": "after_rollout_gradient_update",
+          "declared_horizon": 512,
+          "file": "step_000128_milestone_128.json",
+          "gradient_update_applied": true,
+          "milestone": 128
+        },
+        {
+          "actual_timesteps": 256,
+          "checkpoint_timing": "after_rollout_gradient_update",
+          "declared_horizon": 512,
+          "file": "step_000256_milestone_256.json",
+          "gradient_update_applied": true,
+          "milestone": 256
+        },
+        {
+          "actual_timesteps": 512,
+          "checkpoint_timing": "after_rollout_gradient_update",
+          "declared_horizon": 512,
+          "file": "step_000512_milestone_512.json",
+          "gradient_update_applied": true,
+          "milestone": 512
+        }
+      ],
+      "counts": {
+        "learn_calls": 1,
+        "learn_kwargs": [
+          {
+            "reset_num_timesteps": true,
+            "total_timesteps": 512
+          }
+        ],
+        "n_updates_after_learn": 40,
+        "num_timesteps_after_learn": 512,
+        "optimizer_steps": 80,
+        "real_rollouts": 4,
+        "stopped_rollouts": 0,
+        "total_timesteps_attribute": 512,
+        "train_calls": 4
+      },
+      "initial_parameter_digest": "369d147a3d1c6f9c7bdff0ee3877edaf2095f86d9fb881cc0c34efb9f12a3375",
+      "live_checkpoints": [
+        {
+          "actual_timesteps": 128,
+          "declared_horizon": 512,
+          "eval_seconds": 0.041030399999726797,
+          "isolation_failures": [],
+          "lstm_has_pi": true,
+          "lstm_has_vf": true,
+          "lstm_type": "RNNStates",
+          "n_updates": 10,
+          "objective_diagnostic": 115000.0,
+          "objective_name": "mean_terminal_wealth",
+          "optimizer_steps": 20,
+          "parameter_digest": "d02896ff556c0f0a662af36104747079ce679c98fa9062e6b3756b56bdc65769",
+          "predict_in_instance_dict": false,
+          "progress_remaining": 0.75,
+          "real_rollouts": 1,
+          "replay_pos": null,
+          "rollout_pos": 128,
+          "train_calls": 1
+        },
+        {
+          "actual_timesteps": 256,
+          "declared_horizon": 512,
+          "eval_seconds": 0.040186500000345404,
+          "isolation_failures": [],
+          "lstm_has_pi": true,
+          "lstm_has_vf": true,
+          "lstm_type": "RNNStates",
+          "n_updates": 20,
+          "objective_diagnostic": 140020.0,
+          "objective_name": "mean_terminal_wealth",
+          "optimizer_steps": 40,
+          "parameter_digest": "104530909dd00f47e2ceb548ea414d8273b3ce2a01624dcbb048bb2c6414239f",
+          "predict_in_instance_dict": false,
+          "progress_remaining": 0.5,
+          "real_rollouts": 2,
+          "replay_pos": null,
+          "rollout_pos": 128,
+          "train_calls": 2
+        },
+        {
+          "actual_timesteps": 512,
+          "declared_horizon": 512,
+          "eval_seconds": 0.04050189999907161,
+          "isolation_failures": [],
+          "lstm_has_pi": true,
+          "lstm_has_vf": true,
+          "lstm_type": "RNNStates",
+          "n_updates": 40,
+          "objective_diagnostic": 122398.0,
+          "objective_name": "mean_terminal_wealth",
+          "optimizer_steps": 80,
+          "parameter_digest": "1d351fed434529f4051b402fb9ef991753cf669b504699a0c7361fcc31e003bd",
+          "predict_in_instance_dict": false,
+          "progress_remaining": 0.0,
+          "real_rollouts": 4,
+          "replay_pos": null,
+          "rollout_pos": 128,
+          "train_calls": 4
+        }
+      ],
+      "pre_learn": {
+        "checkpoints_ready": true,
+        "config_declared_horizon": 512,
+        "config_learn_calls": 1,
+        "config_reset_num_timesteps": true,
+        "device": "cpu",
+        "effective_declared_horizon": 512,
+        "effective_total_timesteps": 512,
+        "gamma_built": 1.0,
+        "model_zip_before_learn": false,
+        "n_envs_built": 1,
+        "observation_shape": [
+          18
+        ],
+        "status": "running"
+      },
+      "pruned_at_milestone": null,
+      "requested_timesteps": 512,
+      "runner_eval_seconds": 0.1398125000014261,
+      "runner_runtime_seconds": 5.880707000000257,
+      "save_load": {
+        "live_num_timesteps": 512,
+        "loaded_enable_critic_lstm": true,
+        "loaded_hidden_size": 64,
+        "loaded_num_timesteps": 512,
+        "loaded_shared_lstm": false,
+        "loaded_validation_actions_are_repeatable": true,
+        "n_validation_actions": 52,
+        "parameters_match": true,
+        "predict_attached_on_live_model": false,
+        "predict_attached_on_loaded_model": false,
+        "timesteps_match": true,
+        "two_episode_trace": {
+          "episode_start_indices": [
+            0,
+            52
+          ],
+          "n_decisions": 104,
+          "state_carried_within_episode": true,
+          "state_reset_at_episode_start": true,
+          "week_boundary_is_not_episode_start": true
+        },
+        "validation_actions_match_live_and_loaded": true
+      },
+      "status": "completed",
+      "summary_status": "completed",
+      "trial": "ppo_recurrent_complete",
+      "wall_seconds": 5.892882300000565
+    },
+    {
+      "actual_timesteps": 256,
+      "algorithm": "ppo",
+      "checkpoint_files": [
+        {
+          "actual_timesteps": 128,
+          "checkpoint_timing": "after_rollout_gradient_update",
+          "declared_horizon": 512,
+          "file": "step_000128_milestone_128.json",
+          "gradient_update_applied": true,
+          "milestone": 128
+        },
+        {
+          "actual_timesteps": 256,
+          "checkpoint_timing": "after_rollout_gradient_update",
+          "declared_horizon": 512,
+          "file": "step_000256_milestone_256.json",
+          "gradient_update_applied": true,
+          "milestone": 256
+        }
+      ],
+      "counts": {
+        "learn_calls": 1,
+        "learn_kwargs": [
+          {
+            "reset_num_timesteps": true,
+            "total_timesteps": 512
+          }
+        ],
+        "n_updates_after_learn": 20,
+        "num_timesteps_after_learn": 256,
+        "optimizer_steps": 40,
+        "real_rollouts": 2,
+        "stopped_rollouts": 1,
+        "total_timesteps_attribute": 512,
+        "train_calls": 2
+      },
+      "initial_parameter_digest": "e5d7b63cc7b50e0062469385b283024abae81c80be976d092a152ccb590473c9",
+      "live_checkpoints": [
+        {
+          "actual_timesteps": 128,
+          "declared_horizon": 512,
+          "eval_seconds": 0.01745900000059919,
+          "isolation_failures": [],
+          "lstm_has_pi": false,
+          "lstm_has_vf": false,
+          "lstm_type": null,
+          "n_updates": 10,
+          "objective_diagnostic": 46.0,
+          "objective_name": "mean_terminal_wealth",
+          "optimizer_steps": 20,
+          "parameter_digest": "565c477d0218e50d3c2d1deef47151ac42d94fecf4f651c230ffded351a643bd",
+          "predict_in_instance_dict": false,
+          "progress_remaining": 0.75,
+          "real_rollouts": 1,
+          "replay_pos": null,
+          "rollout_pos": 128,
+          "train_calls": 1
+        },
+        {
+          "actual_timesteps": 256,
+          "declared_horizon": 512,
+          "eval_seconds": 0.019449499999609543,
+          "isolation_failures": [],
+          "lstm_has_pi": false,
+          "lstm_has_vf": false,
+          "lstm_type": null,
+          "n_updates": 20,
+          "objective_diagnostic": 2596.0,
+          "objective_name": "mean_terminal_wealth",
+          "optimizer_steps": 40,
+          "parameter_digest": "ade063feab8e33a636bee533d31224417e0061eaebdfea423ca4dbebded6f95c",
+          "predict_in_instance_dict": false,
+          "progress_remaining": 0.5,
+          "real_rollouts": 2,
+          "replay_pos": null,
+          "rollout_pos": 128,
+          "train_calls": 2
+        }
+      ],
+      "pre_learn": {
+        "checkpoints_ready": true,
+        "config_declared_horizon": 512,
+        "config_learn_calls": 1,
+        "config_reset_num_timesteps": true,
+        "device": "cpu",
+        "effective_declared_horizon": 512,
+        "effective_total_timesteps": 512,
+        "gamma_built": 1.0,
+        "model_zip_before_learn": false,
+        "n_envs_built": 1,
+        "observation_shape": [
+          18
+        ],
+        "status": "running"
+      },
+      "pruned_at_milestone": 256,
+      "requested_timesteps": 512,
+      "runner_eval_seconds": 0.04753030000028957,
+      "runner_runtime_seconds": 0.3353852000000188,
+      "save_load": {
+        "live_num_timesteps": 256,
+        "loaded_num_timesteps": 256,
+        "loaded_validation_actions_are_repeatable": true,
+        "n_validation_actions": 52,
+        "parameters_match": true,
+        "predict_attached_on_live_model": false,
+        "predict_attached_on_loaded_model": false,
+        "timesteps_match": true,
+        "validation_actions_match_live_and_loaded": true
+      },
+      "status": "pruned",
+      "summary_status": "pruned",
+      "trial": "ppo_pruned",
+      "wall_seconds": 0.35402590000012424
+    }
+  ]
+}

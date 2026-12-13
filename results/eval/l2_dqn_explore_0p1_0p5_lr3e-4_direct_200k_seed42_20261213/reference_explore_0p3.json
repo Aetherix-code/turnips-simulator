@@ -1,0 +1,168 @@
+{
+  "exploration_fraction": 0.3,
+  "final_metrics": {
+    "cvar5_terminal_wealth": 78947.4,
+    "losing_episode_share": 0.05,
+    "mean_spoiled": 4.23,
+    "mean_terminal_wealth": 758405.13,
+    "mean_trading_profit": 643405.13,
+    "median_terminal_wealth": 537716.5
+  },
+  "learning_rate": 0.0003,
+  "retrained": false,
+  "selling": {
+    "auto_liquidate_last_slot": false,
+    "complete_liquidation_given_inventory": 0.6585365853658537,
+    "denominator_weeks": 400,
+    "forced_purchase": false,
+    "mean_spoiled": 4.23,
+    "positive_inventory_action_counts": [
+      1749,
+      232,
+      181,
+      138,
+      386
+    ],
+    "positive_inventory_decisions": 2686,
+    "saturday_pm_complete_liquidation": 27,
+    "saturday_pm_unsold": 14,
+    "saturday_pm_with_inventory": 41,
+    "selling_rules_modified": false,
+    "slots": [
+      {
+        "action_counts": [
+          302,
+          25,
+          4,
+          1,
+          68
+        ],
+        "name": "monday_am",
+        "slot": 0
+      },
+      {
+        "action_counts": [
+          337,
+          13,
+          26,
+          18,
+          6
+        ],
+        "name": "monday_pm",
+        "slot": 1
+      },
+      {
+        "action_counts": [
+          289,
+          39,
+          47,
+          17,
+          8
+        ],
+        "name": "tuesday_am",
+        "slot": 2
+      },
+      {
+        "action_counts": [
+          278,
+          37,
+          46,
+          9,
+          30
+        ],
+        "name": "tuesday_pm",
+        "slot": 3
+      },
+      {
+        "action_counts": [
+          238,
+          62,
+          38,
+          6,
+          56
+        ],
+        "name": "wednesday_am",
+        "slot": 4
+      },
+      {
+        "action_counts": [
+          203,
+          32,
+          65,
+          12,
+          88
+        ],
+        "name": "wednesday_pm",
+        "slot": 5
+      },
+      {
+        "action_counts": [
+          191,
+          43,
+          65,
+          12,
+          89
+        ],
+        "name": "thursday_am",
+        "slot": 6
+      },
+      {
+        "action_counts": [
+          103,
+          45,
+          99,
+          40,
+          113
+        ],
+        "name": "thursday_pm",
+        "slot": 7
+      },
+      {
+        "action_counts": [
+          57,
+          31,
+          78,
+          72,
+          162
+        ],
+        "name": "friday_am",
+        "slot": 8
+      },
+      {
+        "action_counts": [
+          63,
+          48,
+          81,
+          51,
+          157
+        ],
+        "name": "friday_pm",
+        "slot": 9
+      },
+      {
+        "action_counts": [
+          88,
+          56,
+          89,
+          65,
+          102
+        ],
+        "name": "saturday_am",
+        "slot": 10
+      },
+      {
+        "action_counts": [
+          22,
+          11,
+          37,
+          118,
+          212
+        ],
+        "name": "saturday_pm",
+        "slot": 11
+      }
+    ]
+  },
+  "source_episodes": "results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\episodes_final.csv",
+  "source_report": "results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\experiment_report.json"
+}

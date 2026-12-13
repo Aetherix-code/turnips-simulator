@@ -1,0 +1,7 @@
+{
+  "actual_timesteps": 200064,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\model.zip",
+  "pruned_at_milestone": null,
+  "status": "completed",
+  "trial_id": "lr-1e-4"
+}

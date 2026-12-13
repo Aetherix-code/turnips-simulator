@@ -1,0 +1,97 @@
+{
+  "steps": 200064,
+  "requested_milestone": [
+    200000
+  ],
+  "after_gradient_update": true,
+  "n_updates": 15630,
+  "untrained": false,
+  "eval_seconds": 5.98771669999951,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 461622.41,
+    "median_terminal_wealth": 444850.0,
+    "sd_terminal_wealth": 302763.7778013202,
+    "mean_trading_profit": 346622.41,
+    "median_trading_profit": 329850.0,
+    "sd_trading_profit": 302763.7778013202,
+    "losing_episode_share": 0.11,
+    "cvar5_trading_profit": -63548.8,
+    "cvar5_terminal_wealth": 51451.2,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.9996058137738173,
+    "mean_spoiled": 0.0
+  },
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    400
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ],
+  "mean_sunday_action_probabilities_by_week": [
+    [
+      2.554908384855281e-09,
+      0.00010136462144146208,
+      1.2603680252141203e-05,
+      5.4134463134687394e-05,
+      0.9998318696022034
+    ],
+    [
+      2.570309398652881e-09,
+      0.0001027601204259554,
+      1.2568109459607513e-05,
+      5.4414728037954776e-05,
+      0.9998302257061005
+    ],
+    [
+      2.5356042554491866e-09,
+      0.00010142534840269946,
+      1.2561724333863822e-05,
+      5.396652817580616e-05,
+      0.999832015633583
+    ],
+    [
+      2.510707588498917e-09,
+      0.0001004597690916853,
+      1.255498858881765e-05,
+      5.364565266063437e-05,
+      0.9998333120346069
+    ]
+  ],
+  "probability_note": "Mean categorical probabilities at each Sunday from the adapter's carried actor state. Week 0 starts from a reset state. Later weeks do not. Deterministic actions are the mode.",
+  "n_validation_episodes": 100,
+  "rollout_buffer_unchanged": true,
+  "training_lstm_unchanged": true,
+  "no_purchase": false
+}

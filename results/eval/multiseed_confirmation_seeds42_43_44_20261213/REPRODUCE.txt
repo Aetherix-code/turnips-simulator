@@ -1,0 +1,8 @@
+Run from the repository root with the project virtual environment.
+The script reuses valid models, trains only missing slots, and stops on a failure.
+
+.\.venv\Scripts\python.exe -u results\eval\multiseed_confirmation_seeds42_43_44_20261213\run_confirmation.py --audit-only
+.\.venv\Scripts\python.exe -u results\eval\multiseed_confirmation_seeds42_43_44_20261213\run_confirmation.py
+
+A confirmation_failure.json file blocks another training attempt.
+Completed slot directories are left in place.

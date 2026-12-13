@@ -1,0 +1,7 @@
+{
+  "match": true,
+  "n_actions": 5200,
+  "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_curriculum_sell100k_full100k_validation_100ep_20261212\\dqn_l2_curriculum_full_100k_seed42",
+  "saved_num_timesteps": 100000,
+  "saved_num_timesteps_note": "The zip stores the restarted stage-2 counter, 100000, not the 200000 agent decisions across both stages."
+}

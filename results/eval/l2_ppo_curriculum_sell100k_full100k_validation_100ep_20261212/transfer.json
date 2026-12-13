@@ -1,0 +1,12 @@
+{
+  "weight_match": true,
+  "optimizer_match": true,
+  "num_timesteps": 100096,
+  "num_timesteps_match": true,
+  "n_updates": 7820,
+  "n_updates_match": true,
+  "rollout_buffer_pos": 0,
+  "rollout_buffer_full": false,
+  "last_obs_is_none": true,
+  "rng_note": "PPO.load calls set_random_seed with the saved seed, so the pretraining random stream is not continued."
+}

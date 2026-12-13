@@ -1,0 +1,36 @@
+{
+  "n_decisions": 52,
+  "first_episode_start": true,
+  "first_in_state_is_none": true,
+  "internal_steps_do_not_reset": true,
+  "boundaries": [
+    {
+      "decision_index": 13,
+      "week_index": 1,
+      "phase": 0,
+      "episode_start": false,
+      "state_matches_previous_output": true,
+      "state_is_nonzero": true
+    },
+    {
+      "decision_index": 26,
+      "week_index": 2,
+      "phase": 0,
+      "episode_start": false,
+      "state_matches_previous_output": true,
+      "state_is_nonzero": true
+    },
+    {
+      "decision_index": 39,
+      "week_index": 3,
+      "phase": 0,
+      "episode_start": false,
+      "state_matches_previous_output": true,
+      "state_is_nonzero": true
+    }
+  ],
+  "next_episode_resets": true,
+  "week0_probability_sums_to_one": true,
+  "adapter": "RecurrentPPOPolicy",
+  "passed": true
+}

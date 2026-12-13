@@ -1,0 +1,25 @@
+{
+  "episode": 0,
+  "source_week": 0,
+  "target_week": 1,
+  "source_base": 108,
+  "target_base": 107,
+  "pattern_names": [
+    "fluctuating",
+    "large_spike",
+    "decreasing",
+    "small_spike"
+  ],
+  "pattern_posterior": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "propagated_prior": [
+    0.4499999999999999,
+    0.24999999999999994,
+    0.15,
+    0.15
+  ]
+}

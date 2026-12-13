@@ -1,0 +1,6 @@
+Run from the repository root after the confirmation artifacts exist.
+The script does not call model.learn().
+A frozen manifest is written before test scenarios are built.
+Completed policy directories are not evaluated again.
+
+.\.venv\Scripts\python.exe -u results\eval\final_heldout_test_l1_l2_20261213\run_heldout.py

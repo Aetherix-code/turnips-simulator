@@ -1,0 +1,5 @@
+{
+  "match": true,
+  "n_actions": 5200,
+  "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_direct_200k_validation_100ep_20261212\\ppo_l2_min_direct_200k_seed42"
+}

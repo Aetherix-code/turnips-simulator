@@ -1,0 +1,25 @@
+{
+  "actual_timesteps": 200000,
+  "checkpoints": [
+    {
+      "milestone": 200000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_dqn_seed43\\trial\\checkpoints\\step_200000_milestone_200000.json",
+      "timing": "after_gradient_update"
+    }
+  ],
+  "declared_horizon": 200000,
+  "eval_seconds": 1.072607500000231,
+  "final_metrics": {
+    "milestone": 200000,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_dqn_seed43\\trial\\checkpoints\\step_200000_milestone_200000.json",
+    "timing": "after_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_dqn_seed43\\trial\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 269.22698780000064,
+  "status": "completed",
+  "trial_id": "l2-dqn-seed43"
+}

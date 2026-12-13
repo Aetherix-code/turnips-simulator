@@ -1,0 +1,25 @@
+{
+  "dataset": "validation_L2_4w",
+  "split": "validation",
+  "scenario_seed": 200004,
+  "episode": 0,
+  "n_sundays": 3,
+  "n_outer": 16,
+  "n_inner": 32,
+  "live_forecast_trajectories": 32,
+  "kappa": 0.9,
+  "purchase_seed": 0,
+  "prediction_seed": 0,
+  "objective": "expected_trading_profit",
+  "horizon": "one_week",
+  "purchase_sizing": true,
+  "total_runtime_seconds": 4.7229818000000705,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "gymnasium": "1.4.0"
+  },
+  "rl_models_loaded": false,
+  "test_split_accessed": false,
+  "full_validation": false
+}

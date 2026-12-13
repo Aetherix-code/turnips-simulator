@@ -1,0 +1,40 @@
+{
+  "algorithm": "ppo",
+  "declared_horizon": 512,
+  "device": "cpu",
+  "gamma": 1.0,
+  "hyperparams": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.5
+  },
+  "learn_calls": 1,
+  "level": "L2",
+  "milestones": [
+    128,
+    256,
+    512
+  ],
+  "n_envs": 1,
+  "n_validation_episodes": 1,
+  "output_dir": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\ppo_complete",
+  "reset_num_timesteps": true,
+  "seed": 42,
+  "split": "validation",
+  "total_timesteps": 512,
+  "training_mode": "direct",
+  "trial_id": "ppo_complete",
+  "validation_offset": 0
+}

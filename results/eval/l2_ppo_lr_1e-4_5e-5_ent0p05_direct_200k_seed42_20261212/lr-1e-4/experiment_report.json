@@ -1,0 +1,972 @@
+{
+  "actual_timesteps": 200064,
+  "checkpoint_training": [
+    {
+      "actual_timesteps": 25088,
+      "declared_horizon": 200000,
+      "gradient_epochs": 1960,
+      "n_episodes": 100,
+      "optimizer_steps": 3920,
+      "scenario_name": "validation_L2_4w_offset0_n100",
+      "scenario_seed": 200004,
+      "sunday_by_week": [
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9294379949569702,
+            0.025277068838477135,
+            0.028222495689988136,
+            0.011580659076571465,
+            0.0054818009957671165
+          ],
+          "n_sundays": 100,
+          "week_index": 0
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.930045485496521,
+            0.02518089860677719,
+            0.027997510507702827,
+            0.01143744308501482,
+            0.0053389547392725945
+          ],
+          "n_sundays": 100,
+          "week_index": 1
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9291700720787048,
+            0.025587381795048714,
+            0.028301429003477097,
+            0.011587142013013363,
+            0.0053539155051112175
+          ],
+          "n_sundays": 100,
+          "week_index": 2
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9269416332244873,
+            0.02646249532699585,
+            0.029095249250531197,
+            0.012000808492302895,
+            0.0054999589920043945
+          ],
+          "n_sundays": 100,
+          "week_index": 3
+        }
+      ],
+      "training": {
+        "entropy": 1.3351868271827698,
+        "train/approx_kl": 0.002158460672944784,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.3351868271827698,
+        "train/explained_variance": 0.949262261390686,
+        "train/loss": -0.07748009264469147,
+        "train/n_updates": 1960.0,
+        "train/policy_gradient_loss": -0.003653580928221345,
+        "train/value_loss": 0.0001813229318941012
+      }
+    },
+    {
+      "actual_timesteps": 50048,
+      "declared_horizon": 200000,
+      "gradient_epochs": 3910,
+      "n_episodes": 100,
+      "optimizer_steps": 7820,
+      "scenario_name": "validation_L2_4w_offset0_n100",
+      "scenario_seed": 200004,
+      "sunday_by_week": [
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9785570502281189,
+            0.005368650425225496,
+            0.007314859423786402,
+            0.0072296964935958385,
+            0.0015294707845896482
+          ],
+          "n_sundays": 100,
+          "week_index": 0
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9776122570037842,
+            0.005633375141769648,
+            0.007653955370187759,
+            0.007479797583073378,
+            0.001620494993403554
+          ],
+          "n_sundays": 100,
+          "week_index": 1
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9758515357971191,
+            0.006114897318184376,
+            0.008260819129645824,
+            0.007982908748090267,
+            0.0017899296944960952
+          ],
+          "n_sundays": 100,
+          "week_index": 2
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9730066657066345,
+            0.006882830988615751,
+            0.009234205819666386,
+            0.008808305487036705,
+            0.0020679282024502754
+          ],
+          "n_sundays": 100,
+          "week_index": 3
+        }
+      ],
+      "training": {
+        "entropy": 1.4129893898963928,
+        "train/approx_kl": 0.0024788607843220234,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.4129893898963928,
+        "train/explained_variance": -23.844406127929688,
+        "train/loss": -0.09889237582683563,
+        "train/n_updates": 3910.0,
+        "train/policy_gradient_loss": -0.00792163962032646,
+        "train/value_loss": 1.529547475911386e-05
+      }
+    },
+    {
+      "actual_timesteps": 100096,
+      "declared_horizon": 200000,
+      "gradient_epochs": 7820,
+      "n_episodes": 100,
+      "optimizer_steps": 15640,
+      "scenario_name": "validation_L2_4w_offset0_n100",
+      "scenario_seed": 200004,
+      "sunday_by_week": [
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9886757731437683,
+            0.004652096424251795,
+            0.00211936398409307,
+            0.002853249665349722,
+            0.0016994909383356571
+          ],
+          "n_sundays": 100,
+          "week_index": 0
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9894225597381592,
+            0.004322636406868696,
+            0.0019812630489468575,
+            0.002693207934498787,
+            0.001580301090143621
+          ],
+          "n_sundays": 100,
+          "week_index": 1
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9898069500923157,
+            0.004139501601457596,
+            0.0019124842947348952,
+            0.0026205778121948242,
+            0.0015207447577267885
+          ],
+          "n_sundays": 100,
+          "week_index": 2
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9898785948753357,
+            0.0040813023224473,
+            0.0019036451121792197,
+            0.002624998800456524,
+            0.001511323731392622
+          ],
+          "n_sundays": 100,
+          "week_index": 3
+        }
+      ],
+      "training": {
+        "entropy": 1.4467922568321228,
+        "train/approx_kl": 0.0005166260525584221,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.4467922568321228,
+        "train/explained_variance": 0.9747808575630188,
+        "train/loss": -0.07721056044101715,
+        "train/n_updates": 7820.0,
+        "train/policy_gradient_loss": -0.005017193546518683,
+        "train/value_loss": 0.0001370206294268428
+      }
+    },
+    {
+      "actual_timesteps": 150016,
+      "declared_horizon": 200000,
+      "gradient_epochs": 11720,
+      "n_episodes": 100,
+      "optimizer_steps": 23440,
+      "scenario_name": "validation_L2_4w_offset0_n100",
+      "scenario_seed": 200004,
+      "sunday_by_week": [
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9887455701828003,
+            0.002759093651548028,
+            0.0020949013996869326,
+            0.003975474275648594,
+            0.002424844540655613
+          ],
+          "n_sundays": 100,
+          "week_index": 0
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9892074465751648,
+            0.002611487405374646,
+            0.0020190041977912188,
+            0.003837232943624258,
+            0.002325075911357999
+          ],
+          "n_sundays": 100,
+          "week_index": 1
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9894071817398071,
+            0.0025321755092591047,
+            0.0019937651231884956,
+            0.003783663734793663,
+            0.002282910980284214
+          ],
+          "n_sundays": 100,
+          "week_index": 2
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9893878102302551,
+            0.0025090337730944157,
+            0.002012058859691024,
+            0.0038011774886399508,
+            0.0022897275630384684
+          ],
+          "n_sundays": 100,
+          "week_index": 3
+        }
+      ],
+      "training": {
+        "entropy": 1.4149361610412599,
+        "train/approx_kl": 0.0012918724678456783,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.4149361610412599,
+        "train/explained_variance": -31.495525360107422,
+        "train/loss": -0.07759897410869598,
+        "train/n_updates": 11720.0,
+        "train/policy_gradient_loss": -0.0034852857468649747,
+        "train/value_loss": 3.2765471928541954e-06
+      }
+    },
+    {
+      "actual_timesteps": 200064,
+      "declared_horizon": 200000,
+      "gradient_epochs": 15630,
+      "n_episodes": 100,
+      "optimizer_steps": 31260,
+      "scenario_name": "validation_L2_4w_offset0_n100",
+      "scenario_seed": 200004,
+      "sunday_by_week": [
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9943400621414185,
+            0.0015634975861757994,
+            0.0003000041760969907,
+            0.0030079258140176535,
+            0.000788181321695447
+          ],
+          "n_sundays": 100,
+          "week_index": 0
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9942442178726196,
+            0.0015848394250497222,
+            0.0003041859017685056,
+            0.003049971768632531,
+            0.0008168289787136018
+          ],
+          "n_sundays": 100,
+          "week_index": 1
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.994021475315094,
+            0.0016423772322013974,
+            0.0003169190604239702,
+            0.003151847515255213,
+            0.0008673463016748428
+          ],
+          "n_sundays": 100,
+          "week_index": 2
+        },
+        {
+          "action_counts": [
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_action_probabilities": [
+            0.9936344027519226,
+            0.0017468038713559508,
+            0.0003402810252737254,
+            0.003330024192109704,
+            0.0009485115297138691
+          ],
+          "n_sundays": 100,
+          "week_index": 3
+        }
+      ],
+      "training": {
+        "entropy": 1.4449711918830872,
+        "train/approx_kl": 0.0003562360070645809,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.4449711918830872,
+        "train/explained_variance": -37.817996978759766,
+        "train/loss": -0.08959070593118668,
+        "train/n_updates": 15630.0,
+        "train/policy_gradient_loss": -0.0036007273476570843,
+        "train/value_loss": 1.1979816690654842e-06
+      }
+    }
+  ],
+  "counts": {
+    "learn_calls": 1,
+    "learn_kwargs": [
+      {
+        "reset_num_timesteps": true,
+        "total_timesteps": 200000
+      }
+    ],
+    "n_updates_after_learn": 15630,
+    "num_timesteps_after_learn": 200064,
+    "optimizer_steps": 31260,
+    "real_rollouts": 1563,
+    "total_timesteps_attribute": 200000,
+    "train_calls": 1563
+  },
+  "curve": [
+    {
+      "actual_timesteps": 25088,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9288980960845947,
+        0.025626959279179573,
+        0.028404168784618378,
+        0.011651513166725636,
+        0.005418660584837198
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 25000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 50048,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.976256787776947,
+        0.005999937653541565,
+        0.008115959353744984,
+        0.007875175215303898,
+        0.0017519561806693673
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 50000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 100096,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9894447326660156,
+        0.004298882558941841,
+        0.0019791885279119015,
+        0.0026980077382177114,
+        0.001577964867465198
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 100000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 150016,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9891872406005859,
+        0.0026029483415186405,
+        0.0020299332682043314,
+        0.0038493892643600702,
+        0.0023306398652493954
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 150000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 200064,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9940601587295532,
+        0.0016343784518539906,
+        0.0003153473371639848,
+        0.0031349428463727236,
+        0.0008552178042009473
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 200000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "ent_coef": 0.05,
+  "learning_rate": 0.0001,
+  "pre_learn": {
+    "changed_from_defaults": [
+      "ent_coef",
+      "learning_rate"
+    ],
+    "declared_horizon": 200000,
+    "device": "cpu",
+    "ent_coef": 0.05,
+    "gamma_built": 1.0,
+    "learn_calls": 1,
+    "learning_rate": 0.0001,
+    "model_zip_before_learn": false,
+    "n_envs_built": 1,
+    "observation_shape": [
+      18
+    ],
+    "reset_num_timesteps": true,
+    "status": "running"
+  },
+  "pruned_at_milestone": null,
+  "runner_eval_seconds": 15.731039399997826,
+  "runner_runtime_seconds": 373.6587932000002,
+  "save_load": [
+    {
+      "actual_timesteps": 100096,
+      "loaded_num_timesteps": 100096,
+      "n_validation_actions": 5200,
+      "parameters_match": true,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_100096.zip",
+      "predict_attached_on_loaded_model": false,
+      "timesteps_match": true,
+      "validation_actions_match": true
+    },
+    {
+      "actual_timesteps": 150016,
+      "loaded_num_timesteps": 150016,
+      "n_validation_actions": 5200,
+      "parameters_match": true,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_150016.zip",
+      "predict_attached_on_loaded_model": false,
+      "timesteps_match": true,
+      "validation_actions_match": true
+    },
+    {
+      "actual_timesteps": 200064,
+      "loaded_num_timesteps": 200064,
+      "n_validation_actions": 5200,
+      "parameters_match": true,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_200064.zip",
+      "predict_attached_on_loaded_model": false,
+      "timesteps_match": true,
+      "validation_actions_match": true
+    },
+    {
+      "actual_timesteps": 200064,
+      "loaded_num_timesteps": 200064,
+      "n_validation_actions": 5200,
+      "parameters_match": true,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\model.zip",
+      "predict_attached_on_loaded_model": false,
+      "timesteps_match": true,
+      "validation_actions_match": true
+    }
+  ],
+  "saved_models": [
+    {
+      "actual_timesteps": 100096,
+      "milestone": 100000,
+      "n_episodes": 100,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_100096.zip",
+      "scenario_seed": 200004
+    },
+    {
+      "actual_timesteps": 150016,
+      "milestone": 150000,
+      "n_episodes": 100,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_150016.zip",
+      "scenario_seed": 200004
+    },
+    {
+      "actual_timesteps": 200064,
+      "milestone": 200000,
+      "n_episodes": 100,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\model_step_200064.zip",
+      "scenario_seed": 200004
+    }
+  ],
+  "selling": {
+    "auto_liquidate_last_slot": false,
+    "denominator": "100 episodes x 4 weeks",
+    "mean_spoiled": 0.0,
+    "positive_inventory_action_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "positive_inventory_decisions": 0,
+    "saturday_pm_decisions": 400,
+    "saturday_pm_not_liquidated": 0,
+    "saturday_pm_not_liquidated_given_inventory": null,
+    "saturday_pm_not_liquidated_share": 0.0,
+    "saturday_pm_positive_inventory": 0,
+    "saturday_pm_positive_inventory_share": 0.0,
+    "selling_rules_modified": false,
+    "slots": [
+      {
+        "action_counts": [
+          20,
+          380,
+          0,
+          0,
+          0
+        ],
+        "name": "monday_am",
+        "slot": 0
+      },
+      {
+        "action_counts": [
+          24,
+          265,
+          0,
+          0,
+          111
+        ],
+        "name": "monday_pm",
+        "slot": 1
+      },
+      {
+        "action_counts": [
+          229,
+          171,
+          0,
+          0,
+          0
+        ],
+        "name": "tuesday_am",
+        "slot": 2
+      },
+      {
+        "action_counts": [
+          112,
+          71,
+          0,
+          0,
+          217
+        ],
+        "name": "tuesday_pm",
+        "slot": 3
+      },
+      {
+        "action_counts": [
+          19,
+          299,
+          0,
+          5,
+          77
+        ],
+        "name": "wednesday_am",
+        "slot": 4
+      },
+      {
+        "action_counts": [
+          110,
+          0,
+          0,
+          6,
+          284
+        ],
+        "name": "wednesday_pm",
+        "slot": 5
+      },
+      {
+        "action_counts": [
+          221,
+          3,
+          0,
+          18,
+          158
+        ],
+        "name": "thursday_am",
+        "slot": 6
+      },
+      {
+        "action_counts": [
+          55,
+          0,
+          305,
+          0,
+          40
+        ],
+        "name": "thursday_pm",
+        "slot": 7
+      },
+      {
+        "action_counts": [
+          66,
+          1,
+          0,
+          327,
+          6
+        ],
+        "name": "friday_am",
+        "slot": 8
+      },
+      {
+        "action_counts": [
+          99,
+          38,
+          0,
+          0,
+          263
+        ],
+        "name": "friday_pm",
+        "slot": 9
+      },
+      {
+        "action_counts": [
+          54,
+          180,
+          0,
+          0,
+          166
+        ],
+        "name": "saturday_am",
+        "slot": 10
+      },
+      {
+        "action_counts": [
+          79,
+          0,
+          0,
+          110,
+          211
+        ],
+        "name": "saturday_pm",
+        "slot": 11
+      }
+    ]
+  },
+  "status": "completed",
+  "sunday_by_week": [
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9943400621414185,
+        0.0015634975861757994,
+        0.0003000041760969907,
+        0.0030079258140176535,
+        0.000788181321695447
+      ],
+      "n_sundays": 100,
+      "week_index": 0
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9942442178726196,
+        0.0015848394250497222,
+        0.0003041859017685056,
+        0.003049971768632531,
+        0.0008168289787136018
+      ],
+      "n_sundays": 100,
+      "week_index": 1
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.994021475315094,
+        0.0016423772322013974,
+        0.0003169190604239702,
+        0.003151847515255213,
+        0.0008673463016748428
+      ],
+      "n_sundays": 100,
+      "week_index": 2
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9936344027519226,
+        0.0017468038713559508,
+        0.0003402810252737254,
+        0.003330024192109704,
+        0.0009485115297138691
+      ],
+      "n_sundays": 100,
+      "week_index": 3
+    }
+  ],
+  "trial": "lr-1e-4",
+  "wall_seconds": 373.67528239999956
+}

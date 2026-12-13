@@ -1,0 +1,65 @@
+{
+  "steps": 0,
+  "stage": "seller",
+  "requested_milestone": [
+    0
+  ],
+  "after_gradient_update": false,
+  "eval_seconds": 5.496175000000221,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 92163.77,
+    "median_terminal_wealth": 87307.0,
+    "sd_terminal_wealth": 36582.906429442606,
+    "mean_trading_profit": -22836.23,
+    "median_trading_profit": -27693.0,
+    "sd_trading_profit": 36582.906429442606,
+    "losing_episode_share": 0.81,
+    "cvar5_trading_profit": -81716.4,
+    "cvar5_terminal_wealth": 33283.6,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.9994597028323792,
+    "mean_spoiled": 11.73
+  },
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    400
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ],
+  "sunday_purchases_are_automatic": true,
+  "mean_sunday_action_probabilities_by_week": null,
+  "n_validation_episodes": 100,
+  "note": "Sunday action 4 is executed by SellingOnlyEnv. The counts are automatic purchases, not network choices."
+}

@@ -1,0 +1,36 @@
+{
+  "algorithm": "ppo",
+  "cvar5": -48940.2,
+  "dataset": "validation_L1_1w",
+  "episode_span": [
+    0,
+    499
+  ],
+  "evaluation_seconds": 2.076122999999825,
+  "learned_to_purchase": true,
+  "level": "L1",
+  "losing_episode_share": 0.318,
+  "mean_spoiled": 0.0,
+  "mean_weekly_profit": 71974.908,
+  "median_weekly_profit": 35391.5,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k.zip",
+  "n_episodes": 500,
+  "predict_shadow_before_safe_load": false,
+  "purchase_fraction": 1.0,
+  "purchase_frequency": 1.0,
+  "reused_model": true,
+  "scenario_seed": 200001,
+  "sd_weekly_profit_within_scenarios": 133754.8226160599,
+  "seed": 42,
+  "slot": "l1_ppo_seed42",
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "training_mode": "curriculum",
+  "validation_reproduced_from_saved_model": true,
+  "validation_source": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l1_preliminary_unified_20261212\\weeks_ppo_curriculum.csv"
+}

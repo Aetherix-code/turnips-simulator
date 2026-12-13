@@ -1,0 +1,31 @@
+{
+  "policy": "threshold",
+  "role": "playable",
+  "n_weeks": 500,
+  "mean_profit_bells": 59789.506,
+  "median_profit_bells": -8332.0,
+  "sd_profit_bells": 157427.96681561176,
+  "mean_profit_ratio": 0.5981666431802963,
+  "n_profit_ratio_defined": 500,
+  "losing_week_share": 0.528,
+  "cvar5_bells": -69414.32,
+  "purchase_frequency": 1.0,
+  "average_purchase_fraction": 1.0,
+  "mean_spent_bells": 99949.472,
+  "mean_spent_over_wealth_start": 0.9994947200000001,
+  "mean_sold": 1008.15,
+  "mean_spoiled": 0.0,
+  "n_sunday_actions": 500,
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "never_purchased": false,
+  "evaluation_runtime_seconds": 0.4856648999993922,
+  "mean_runtime_seconds_per_week": 0.0009713297999987844,
+  "theta": 2.0,
+  "observation_mode": "not_used"
+}

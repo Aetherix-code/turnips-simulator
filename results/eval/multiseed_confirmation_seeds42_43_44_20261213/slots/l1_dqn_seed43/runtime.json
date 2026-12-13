@@ -1,0 +1,10 @@
+{
+  "actual_timesteps": 100000,
+  "finetune_seconds": 125.97105590000047,
+  "n_updates": 49500,
+  "requested_finetune_steps": 100000,
+  "requested_selling_steps": 100000,
+  "selling_seconds": 119.15771929999937,
+  "selling_timesteps": 100000,
+  "selling_updates": 24750
+}

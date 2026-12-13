@@ -1,5 +1,5 @@
-# Turnip RL — Phase 1 (simulator + baselines).
-# Phase 2 targets (train / evaluate) are added by the algorithm workstream.
+# Turnip RL. This Makefile installs the package and runs tests and baselines.
+# It does not train the frozen policies. Those artifacts are under results/eval/.
 
 PY ?= .venv/bin/python
 LEVEL ?= L1

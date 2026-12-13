@@ -1,0 +1,83 @@
+{
+  "unrestricted": {
+    "decisions_in_first_episode": 52,
+    "recorded_calls": 53,
+    "first_episode_start": true,
+    "first_in_state_is_none": true,
+    "later_calls_do_not_reset": true,
+    "boundaries": [
+      {
+        "decision_index": 13,
+        "week_index": 1,
+        "phase": 0,
+        "expected_phase": 0,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      },
+      {
+        "decision_index": 26,
+        "week_index": 2,
+        "phase": 0,
+        "expected_phase": 0,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      },
+      {
+        "decision_index": 39,
+        "week_index": 3,
+        "phase": 0,
+        "expected_phase": 0,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      }
+    ],
+    "next_episode_resets": true,
+    "training_state_unchanged": true,
+    "adapter": "RecurrentPPOPolicy",
+    "passed": true
+  },
+  "selling_only": {
+    "decisions_in_first_episode": 48,
+    "recorded_calls": 49,
+    "first_episode_start": true,
+    "first_in_state_is_none": true,
+    "later_calls_do_not_reset": true,
+    "boundaries": [
+      {
+        "decision_index": 12,
+        "week_index": 1,
+        "phase": 1,
+        "expected_phase": 1,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      },
+      {
+        "decision_index": 24,
+        "week_index": 2,
+        "phase": 1,
+        "expected_phase": 1,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      },
+      {
+        "decision_index": 36,
+        "week_index": 3,
+        "phase": 1,
+        "expected_phase": 1,
+        "episode_start": false,
+        "state_matches_previous_output": true,
+        "state_is_nonzero": true
+      }
+    ],
+    "next_episode_resets": true,
+    "training_state_unchanged": true,
+    "adapter": "RecurrentPPOPolicy",
+    "passed": true
+  },
+  "passed": true
+}

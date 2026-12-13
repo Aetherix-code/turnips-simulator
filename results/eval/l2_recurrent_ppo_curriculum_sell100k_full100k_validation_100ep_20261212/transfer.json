@@ -1,0 +1,14 @@
+{
+  "weights_match": true,
+  "optimizer_match": true,
+  "num_timesteps": 100096,
+  "num_timesteps_match": true,
+  "n_updates": 7820,
+  "n_updates_match": true,
+  "lstm_zero": true,
+  "episode_start": true,
+  "last_obs_is_none": true,
+  "rollout_buffer_pos": 0,
+  "rollout_buffer_full": false,
+  "note": "prepare_continuation zeros both LSTM states, sets episode_start, and clears the carried observation. learn(reset_num_timesteps=False) then resets the environment because no observation is current."
+}

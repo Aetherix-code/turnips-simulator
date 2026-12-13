@@ -1,0 +1,27 @@
+{
+  "dataset": "validation_L2_4w",
+  "split": "validation",
+  "scenario_seed": 200004,
+  "n_episodes": 20,
+  "n_weeks": 4,
+  "env": "L2_4",
+  "kappa": 0.9,
+  "n_trajectories": 512,
+  "prediction_seed": 0,
+  "sunday_action": 4,
+  "purchase_sizing": false,
+  "prior_propagations": 60,
+  "stationary_recoveries": 0,
+  "zero_posterior_events": 0,
+  "prediction_calls": 462,
+  "example_episode": 0,
+  "example_source_week": 0,
+  "total_runtime_seconds": 18.828088400012348,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "gymnasium": "1.4.0"
+  },
+  "rl_models_loaded": false,
+  "test_split_accessed": false
+}

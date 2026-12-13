@@ -1,0 +1,172 @@
+{
+  "groups": [
+    {
+      "algorithm": "dqn",
+      "level": "L1",
+      "max_seed": 86542.76,
+      "mean_across_seeds": 76434.96466666667,
+      "mean_trading_profit_across_seeds": 76434.96466666667,
+      "min_seed": 66410.648,
+      "per_seed_primary": [
+        66410.648,
+        86542.76,
+        76351.486
+      ],
+      "per_seed_trading_profit": [
+        66410.648,
+        86542.76,
+        76351.486
+      ],
+      "sample_sd_across_seeds": 10066.315607558572,
+      "sample_sd_trading_profit_across_seeds": 10066.315607558572,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 3,
+      "seeds_with_positive_mean_trading_profit": 3,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    },
+    {
+      "algorithm": "ppo",
+      "level": "L1",
+      "max_seed": 66033.66,
+      "mean_across_seeds": 41823.01866666667,
+      "mean_trading_profit_across_seeds": 41823.01866666667,
+      "min_seed": 0.0,
+      "per_seed_primary": [
+        66033.66,
+        0.0,
+        59435.396
+      ],
+      "per_seed_trading_profit": [
+        66033.66,
+        0.0,
+        59435.396
+      ],
+      "sample_sd_across_seeds": 36369.739341211745,
+      "sample_sd_trading_profit_across_seeds": 36369.739341211745,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 2,
+      "seeds_with_positive_mean_trading_profit": 2,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "level": "L1",
+      "max_seed": 85727.122,
+      "mean_across_seeds": 83528.25133333333,
+      "mean_trading_profit_across_seeds": 83528.25133333333,
+      "min_seed": 82295.688,
+      "per_seed_primary": [
+        82295.688,
+        85727.122,
+        82561.944
+      ],
+      "per_seed_trading_profit": [
+        82295.688,
+        85727.122,
+        82561.944
+      ],
+      "sample_sd_across_seeds": 1908.9256719236982,
+      "sample_sd_trading_profit_across_seeds": 1908.9256719236982,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 3,
+      "seeds_with_positive_mean_trading_profit": 3,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    },
+    {
+      "algorithm": "dqn",
+      "level": "L2",
+      "max_seed": 997406.655,
+      "mean_across_seeds": 868655.6633333334,
+      "mean_trading_profit_across_seeds": 753655.6633333334,
+      "min_seed": 789782.085,
+      "per_seed_primary": [
+        789782.085,
+        818778.25,
+        997406.655
+      ],
+      "per_seed_trading_profit": [
+        674782.085,
+        703778.25,
+        882406.655
+      ],
+      "sample_sd_across_seeds": 112440.24096176316,
+      "sample_sd_trading_profit_across_seeds": 112440.24096176316,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 3,
+      "seeds_with_positive_mean_trading_profit": 3,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    },
+    {
+      "algorithm": "ppo",
+      "level": "L2",
+      "max_seed": 509390.45,
+      "mean_across_seeds": 246463.4833333333,
+      "mean_trading_profit_across_seeds": 131463.48333333334,
+      "min_seed": 115000.0,
+      "per_seed_primary": [
+        509390.45,
+        115000.0,
+        115000.0
+      ],
+      "per_seed_trading_profit": [
+        394390.45,
+        0.0,
+        0.0
+      ],
+      "sample_sd_across_seeds": 227701.43247331763,
+      "sample_sd_trading_profit_across_seeds": 227701.43247331763,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 1,
+      "seeds_with_positive_mean_trading_profit": 1,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "level": "L2",
+      "max_seed": 456486.955,
+      "mean_across_seeds": 228628.3833333334,
+      "mean_trading_profit_across_seeds": 113628.38333333335,
+      "min_seed": 114398.195,
+      "per_seed_primary": [
+        456486.955,
+        115000.0,
+        114398.195
+      ],
+      "per_seed_trading_profit": [
+        341486.955,
+        0.0,
+        -601.805
+      ],
+      "sample_sd_across_seeds": 197331.54095023585,
+      "sample_sd_trading_profit_across_seeds": 197331.54095023585,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchase": 2,
+      "seeds_with_positive_mean_trading_profit": 1,
+      "variability": "sample statistics across the three fixed training seeds, not a confidence interval"
+    }
+  ]
+}

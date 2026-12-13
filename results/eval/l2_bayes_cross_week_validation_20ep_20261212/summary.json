@@ -1,0 +1,15 @@
+{
+  "n_episodes": 20,
+  "mean_terminal_wealth": 1347585.75,
+  "median_terminal_wealth": 889428.0,
+  "sd_terminal_wealth": 1365506.8575861212,
+  "mean_trading_profit": 1232585.75,
+  "median_trading_profit": 774428.0,
+  "sd_trading_profit": 1365506.8575861212,
+  "losing_episode_share": 0.05,
+  "cvar5_trading_profit": -28766.0,
+  "cvar5_terminal_wealth": 86234.0,
+  "mean_purchase_frequency": 1.0,
+  "mean_purchase_fraction": 0.9996554471211507,
+  "mean_spoiled": 0.0
+}

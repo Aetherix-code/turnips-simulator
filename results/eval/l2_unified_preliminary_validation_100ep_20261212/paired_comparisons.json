@@ -1,0 +1,160 @@
+{
+  "comparisons": [
+    {
+      "n_pairs": 100,
+      "mean_diff": 898239.27,
+      "ci95_lo": 701944.848,
+      "ci95_hi": 1125729.13675,
+      "share_a_better": 1.0,
+      "comparison": "bayesian_a minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": 894436.91,
+      "ci95_lo": 700392.55575,
+      "ci95_hi": 1123109.3199999998,
+      "share_a_better": 1.0,
+      "comparison": "bayesian_b minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -64820.87,
+      "ci95_lo": -184757.431,
+      "ci95_hi": 39129.223499999986,
+      "share_a_better": 0.65,
+      "comparison": "dqn minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -49157.92,
+      "ci95_lo": -170352.587,
+      "ci95_hi": 51361.949999999946,
+      "share_a_better": 0.72,
+      "comparison": "dqn_curriculum minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -283522.77,
+      "ci95_lo": -424266.09575000004,
+      "ci95_hi": -168591.3285000001,
+      "share_a_better": 0.46,
+      "comparison": "ppo minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -283522.77,
+      "ci95_lo": -424266.09575000004,
+      "ci95_hi": -168591.3285000001,
+      "share_a_better": 0.46,
+      "comparison": "ppo_curriculum minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": 63099.64,
+      "ci95_lo": -75598.83075000001,
+      "ci95_hi": 179444.47699999996,
+      "share_a_better": 0.77,
+      "comparison": "ppo_recurrent minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -283522.77,
+      "ci95_lo": -424266.09575000004,
+      "ci95_hi": -168591.3285000001,
+      "share_a_better": 0.46,
+      "comparison": "ppo_recurrent_curriculum minus threshold",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": 15662.95,
+      "ci95_lo": -11611.4195,
+      "ci95_hi": 44067.632499999985,
+      "share_a_better": 0.6,
+      "comparison": "curriculum DQN minus direct DQN",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": 0.0,
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.0,
+      "share_a_better": 0.0,
+      "comparison": "curriculum PPO minus direct PPO",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -346622.41,
+      "ci95_lo": -408256.77275,
+      "ci95_hi": -287592.75,
+      "share_a_better": 0.11,
+      "comparison": "curriculum Recurrent PPO minus direct Recurrent PPO",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": 346622.41,
+      "ci95_lo": 287592.75,
+      "ci95_hi": 408256.77275,
+      "share_a_better": 0.89,
+      "comparison": "direct Recurrent PPO minus direct PPO",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    },
+    {
+      "n_pairs": 100,
+      "mean_diff": -3802.36,
+      "ci95_lo": -12807.75125,
+      "ci95_hi": 2897.3732499999824,
+      "share_a_better": 0.02,
+      "comparison": "Bayesian B minus Bayesian A",
+      "difference": "terminal_wealth of the first policy minus the second",
+      "n_boot": 2000,
+      "bootstrap_seed": 200004,
+      "interval_meaning": "Variation across these fixed validation episodes for fixed policies. Not variation across training seeds."
+    }
+  ]
+}

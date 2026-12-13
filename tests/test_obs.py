@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import pytest
 
@@ -129,3 +131,101 @@ def test_unknown_mode_or_level_raises() -> None:
         obs_module.feature_blocks("nope", "L1")
     with pytest.raises(ValueError):
         obs_module.feature_blocks("min", "L9")
+
+
+def _feature(obs: np.ndarray, obs_mode: str, level: str, name: str) -> float:
+    return float(obs[obs_module.obs_layout(obs_mode, level)[name]][0])
+
+
+def test_l2_log_normalization_maps_zero_to_zero() -> None:
+    obs = build_observation(_context(level="L2", n_weeks=4, held=0, bells=0.0))
+    assert _feature(obs, "min", "L2", "wealth_scaled") == 0.0
+    assert _feature(obs, "min", "L2", "inventory_ratio") == 0.0
+
+
+def test_l2_log_normalization_matches_log1p() -> None:
+    obs = build_observation(
+        _context(level="L2", n_weeks=4, held=500, bells=250_000.0, budget=100_000.0, base=100)
+    )
+    assert _feature(obs, "min", "L2", "inventory_ratio") == np.float32(math.log1p(0.5))
+    assert _feature(obs, "min", "L2", "wealth_scaled") == np.float32(math.log1p(2.5))
+
+
+def test_l2_cash_above_the_old_cap_stays_distinguishable() -> None:
+    budget = 100_000.0
+    fortunes = [2_000_001.0, 2_500_000.0, 4_758_179.0, 10_566_055.0]
+    observed = []
+    for bells in fortunes:
+        obs = build_observation(_context(level="L2", n_weeks=4, bells=bells, budget=budget))
+        observed.append(_feature(obs, "min", "L2", "wealth_scaled"))
+    expected = [float(np.float32(math.log1p(bells / budget))) for bells in fortunes]
+    assert observed == pytest.approx(expected)
+    assert observed == sorted(observed)
+    assert len(set(observed)) == len(fortunes)
+    assert all(value < 20.0 for value in observed)
+
+
+def test_l2_normalized_resources_increase_with_wealth() -> None:
+    previous = -1.0
+    for bells in (0.0, 1_000.0, 100_000.0, 2_000_000.0, 10_000_000.0):
+        obs = build_observation(_context(level="L2", n_weeks=4, bells=bells, budget=100_000.0))
+        current = _feature(obs, "min", "L2", "wealth_scaled")
+        assert current > previous
+        previous = current
+
+
+def test_l2_min_and_hist_share_the_same_log_resources() -> None:
+    kwargs = dict(
+        level="L2",
+        n_weeks=4,
+        held=20_000,
+        bells=3_000_000.0,
+        budget=100_000.0,
+        base=110,
+        week_index=3,
+    )
+    min_obs = build_observation(_context(obs_mode="min", **kwargs))
+    hist_obs = build_observation(_context(obs_mode="hist", **kwargs))
+    for name in ("inventory_ratio", "wealth_scaled", "price_ratio", "base_scaled", "week_fraction"):
+        assert _feature(min_obs, "min", "L2", name) == _feature(hist_obs, "hist", "L2", name)
+    assert obs_module.obs_dim("min", "L2") == 18
+    assert obs_module.obs_dim("hist", "L2") == 54
+
+
+def test_l2_log_observation_stays_inside_its_declared_space() -> None:
+    blocks = {block.name: block for block in obs_module.feature_blocks("min", "L2")}
+    high = blocks["wealth_scaled"].high
+    assert blocks["inventory_ratio"].high == high
+    assert high > math.log1p(20.0)
+    ratio = obs_module._L2_MAX_RESOURCE_RATIO
+    obs = build_observation(_context(level="L2", n_weeks=12, bells=ratio, held=0, budget=1.0))
+    low, box_high = obs_module.obs_bounds("min", "L2")
+    assert np.all(obs >= low) and np.all(obs <= box_high)
+    stored = _feature(obs, "min", "L2", "wealth_scaled")
+    assert stored == np.float32(math.log1p(ratio))
+    assert stored <= high
+
+
+def test_l0_and_l1_resource_normalization_stays_linear() -> None:
+    linear = _context(level="L1", held=500, bells=50_000.0, budget=100_000.0, base=100)
+    obs = build_observation(linear)
+    assert _feature(obs, "min", "L1", "inventory_ratio") == pytest.approx(0.5)
+    assert _feature(obs, "min", "L1", "wealth_scaled") == pytest.approx(0.5)
+
+    clipped = build_observation(_context(level="L1", bells=10_000_000.0, budget=100_000.0))
+    assert _feature(clipped, "min", "L1", "wealth_scaled") == pytest.approx(20.0)
+
+    l0 = build_observation(
+        _context(
+            obs_mode="pattern_known",
+            level="L0",
+            held=500,
+            bells=50_000.0,
+            budget=100_000.0,
+            base=100,
+            true_pattern=1,
+        )
+    )
+    assert _feature(l0, "pattern_known", "L0", "wealth_scaled") == pytest.approx(0.5)
+    assert obs_module.obs_dim("min", "L1") == 17
+    assert obs_module.obs_dim("hist", "L1") == 41

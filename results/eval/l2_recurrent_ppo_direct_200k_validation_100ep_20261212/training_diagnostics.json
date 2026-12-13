@@ -1,0 +1,64 @@
+{
+  "requested_timesteps": 200000,
+  "actual_timesteps": 200064,
+  "rollout_remainder_past_request": 64,
+  "rollout_length": 128,
+  "completed_training_episodes": 3847,
+  "mean_training_episode_reward": 1.875542521445282,
+  "mean_last_100_training_episode_reward": 2.3581018,
+  "train_sunday_actions": [
+    89,
+    3925,
+    251,
+    117,
+    11008
+  ],
+  "train_sunday_actions_by_week": [
+    [
+      52,
+      854,
+      67,
+      58,
+      2817
+    ],
+    [
+      14,
+      1017,
+      67,
+      27,
+      2723
+    ],
+    [
+      18,
+      1035,
+      55,
+      18,
+      2721
+    ],
+    [
+      5,
+      1019,
+      62,
+      14,
+      2747
+    ]
+  ],
+  "n_updates": 15630,
+  "logged_metrics": {
+    "train/entropy_loss": -0.13700922206044197,
+    "train/policy_gradient_loss": -0.00983214476145804,
+    "train/value_loss": 0.15603502802550792,
+    "train/approx_kl": 0.015969274565577507,
+    "train/clip_fraction": 0.065625,
+    "train/loss": 0.07088950276374817,
+    "train/explained_variance": 0.92209792137146,
+    "train/n_updates": 15630.0
+  },
+  "entropy": 0.13700922206044197,
+  "entropy_note": "The logged train/entropy_loss is the negation of the categorical entropy. entropy above is that negation undone, from the last update.",
+  "learn_wall_seconds_including_checkpoints": 2519.354654,
+  "validation_eval_seconds": 29.792766599999595,
+  "training_seconds_excluding_checkpoints": 2489.5618874000006,
+  "checkpoint_timing": "Step 0 is evaluated at the first rollout start, before any collection or gradient update. Later checkpoints are evaluated at the first rollout boundary at or beyond the requested step, after train() has consumed that rollout.",
+  "final_no_purchase": false
+}

@@ -1,0 +1,7 @@
+{
+  "actual_timesteps": 512,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3b_recurrent_state_l2_20261212\\ppo_recurrent_complete\\model.zip",
+  "pruned_at_milestone": null,
+  "status": "completed",
+  "trial_id": "ppo_recurrent_complete"
+}

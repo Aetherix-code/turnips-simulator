@@ -23,6 +23,9 @@ Note on weeks without a purchase (possible for the random baseline, whose
 Sunday action may be "buy nothing"): ``profit_ratio`` and ``roi`` are
 undefined there, so they are ``NaN`` and skipped by ``np.nanmean``, while the
 bells-based metrics (``profit``, ``cvar5``, ...) still count those weeks.
+
+Episode metrics aggregate a complete multi-week episode into one row.
+Bootstrap comparisons of those rows resample episodes, not the weeks inside them.
 """
 
 from __future__ import annotations
@@ -237,6 +240,217 @@ def paired_difference(
             "ci95_hi": float("nan"),
             "share_a_better": float("nan"),
         }
+    lo, hi = bootstrap_ci(diff, n_boot=n_boot, alpha=alpha, seed=seed)
+    return {
+        "n_pairs": int(diff.size),
+        "mean_diff": float(diff.mean()),
+        "ci95_lo": lo,
+        "ci95_hi": hi,
+        "share_a_better": float((diff > 0).mean()),
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Episode aggregation (multi-week evaluation)
+# --------------------------------------------------------------------------- #
+
+EPISODE_COLUMNS: tuple[str, ...] = (
+    "episode",
+    "n_weeks",
+    "initial_wealth",
+    "external_income",
+    "terminal_wealth",
+    "trading_profit",
+    "n_purchase_weeks",
+    "average_purchase_fraction",
+    "total_bought",
+    "total_sold",
+    "total_spoiled",
+)
+
+_WEEKLY_REQUIRED: tuple[str, ...] = (
+    "episode",
+    "week_index",
+    "wealth_start",
+    "wealth_end",
+    "profit",
+    "bought",
+    "spent",
+    "sold",
+    "spoiled",
+)
+
+
+def _episode_label(policy: object, episode: object) -> str:
+    if policy is None:
+        return f"episode {episode}"
+    return f"policy {policy!r} episode {episode}"
+
+
+def _require_int(value: object, label: str) -> int:
+    number = int(value)  # type: ignore[arg-type]
+    if number != value:
+        raise ValueError(f"{label} must be an integer bell or count, got {value!r}")
+    return number
+
+
+def aggregate_episodes(frame: pd.DataFrame, *, n_weeks: int) -> pd.DataFrame:
+    """Collapse per-week rows into one row per complete episode.
+
+    ``n_weeks`` is required. An episode with a missing week, an extra week, or
+    a duplicate ``week_index`` raises ``ValueError``.
+
+    External income is the cash that appears between a week's ending wealth and
+    the next week's starting wealth. Trading profit is terminal wealth minus
+    initial wealth minus that income, and it must equal the sum of weekly
+    ``profit``. The purchase fraction of a week is ``spent / wealth_start``
+    when the week starts with cash, and 0 when it does not. The episode value
+    is the mean of those weekly fractions.
+    """
+    if isinstance(n_weeks, bool) or not isinstance(n_weeks, (int, np.integer)):
+        raise ValueError("n_weeks must be an integer")
+    n_weeks = int(n_weeks)
+    if n_weeks < 1:
+        raise ValueError(f"n_weeks must be positive, got {n_weeks}")
+    missing = [column for column in _WEEKLY_REQUIRED if column not in frame.columns]
+    if missing:
+        raise ValueError(f"weekly results are missing columns: {missing}")
+
+    has_policy = "policy" in frame.columns
+    columns = (["policy"] if has_policy else []) + list(EPISODE_COLUMNS)
+    if frame.empty:
+        return pd.DataFrame(columns=columns)
+
+    group_keys = ["policy", "episode"] if has_policy else ["episode"]
+    rows: list[dict] = []
+    for key, group in frame.groupby(group_keys, sort=True):
+        key_values = key if isinstance(key, tuple) else (key,)
+        policy = key_values[0] if has_policy else None
+        episode = key_values[-1]
+        label = _episode_label(policy, episode)
+        indexes = [int(value) for value in group["week_index"].tolist()]
+        if sorted(indexes) != list(range(n_weeks)):
+            raise ValueError(
+                f"{label} has week indices {indexes}, expected 0..{n_weeks - 1} "
+                "with no missing or duplicate weeks"
+            )
+        ordered = group.sort_values("week_index")
+        starts = [_require_int(value, f"{label} wealth_start") for value in ordered["wealth_start"]]
+        ends = [_require_int(value, f"{label} wealth_end") for value in ordered["wealth_end"]]
+        profits = [_require_int(value, f"{label} profit") for value in ordered["profit"]]
+        for week, (start, end, profit) in enumerate(zip(starts, ends, profits, strict=True)):
+            if end - start != profit:
+                raise ValueError(
+                    f"{label} week {week} profit {profit} does not equal the wealth change "
+                    f"{end - start}"
+                )
+        income = sum(starts[week] - ends[week - 1] for week in range(1, n_weeks))
+        trading_profit = ends[-1] - starts[0] - income
+        if trading_profit != sum(profits):
+            raise ValueError(
+                f"{label} trading profit {trading_profit} does not equal the sum of "
+                f"weekly profits {sum(profits)}"
+            )
+        bought = [_require_int(value, f"{label} bought") for value in ordered["bought"]]
+        spent = [_require_int(value, f"{label} spent") for value in ordered["spent"]]
+        fractions: list[float] = []
+        for start, spend in zip(starts, spent, strict=True):
+            if start == 0:
+                if spend != 0:
+                    raise ValueError(f"{label} spends {spend} from zero starting wealth")
+                fractions.append(0.0)
+            else:
+                fractions.append(spend / start)
+        row = {
+            "episode": episode,
+            "n_weeks": n_weeks,
+            "initial_wealth": starts[0],
+            "external_income": income,
+            "terminal_wealth": ends[-1],
+            "trading_profit": trading_profit,
+            "n_purchase_weeks": int(sum(count > 0 for count in bought)),
+            "average_purchase_fraction": float(np.mean(fractions)),
+            "total_bought": int(sum(bought)),
+            "total_sold": int(sum(_require_int(value, f"{label} sold") for value in ordered["sold"])),
+            "total_spoiled": int(
+                sum(_require_int(value, f"{label} spoiled") for value in ordered["spoiled"])
+            ),
+        }
+        if has_policy:
+            row["policy"] = policy
+        rows.append(row)
+    return pd.DataFrame(rows, columns=columns)
+
+
+def summarize_episodes(frame: pd.DataFrame) -> dict[str, float]:
+    """Summarize complete episodes. The primary metric is mean terminal wealth.
+
+    ``frame`` is the output of :func:`aggregate_episodes` for one policy.
+    Standard deviations use the sample divisor. CVaR is the mean of the worst
+    5% of episodes. Purchase frequency is the mean, across episodes, of the
+    share of weeks with a purchase.
+    """
+    if frame.empty:
+        raise ValueError("summarize_episodes received no episodes")
+    if "policy" in frame.columns and frame["policy"].nunique(dropna=False) > 1:
+        raise ValueError("summarize_episodes received more than one policy")
+    wealth = frame["terminal_wealth"].to_numpy(dtype=np.float64)
+    profit = frame["trading_profit"].to_numpy(dtype=np.float64)
+    frequency = frame["n_purchase_weeks"].to_numpy(dtype=np.float64) / frame["n_weeks"].to_numpy(
+        dtype=np.float64
+    )
+    n = int(len(frame))
+    return {
+        "n_episodes": n,
+        "mean_terminal_wealth": float(np.mean(wealth)),
+        "median_terminal_wealth": float(np.median(wealth)),
+        "sd_terminal_wealth": float(np.std(wealth, ddof=1)) if n > 1 else float("nan"),
+        "mean_trading_profit": float(np.mean(profit)),
+        "median_trading_profit": float(np.median(profit)),
+        "sd_trading_profit": float(np.std(profit, ddof=1)) if n > 1 else float("nan"),
+        "losing_episode_share": losing_share(profit),
+        "cvar5_trading_profit": cvar(profit, alpha=0.05),
+        "cvar5_terminal_wealth": cvar(wealth, alpha=0.05),
+        "mean_purchase_frequency": float(np.mean(frequency)),
+        "mean_purchase_fraction": float(np.mean(frame["average_purchase_fraction"])),
+        "mean_spoiled": float(np.mean(frame["total_spoiled"])),
+    }
+
+
+def paired_episode_difference(
+    frame_a: pd.DataFrame,
+    frame_b: pd.DataFrame,
+    *,
+    column: str = "terminal_wealth",
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> dict[str, float]:
+    """Paired difference of complete episodes, ``frame_a`` minus ``frame_b``.
+
+    Both frames must contain exactly the same episode identifiers, each once.
+    The bootstrap resamples those paired episode differences. It does not
+    resample the weeks inside an episode. ``seed`` fixes the resamples.
+    """
+    for name, frame in (("first", frame_a), ("second", frame_b)):
+        if "episode" not in frame.columns or column not in frame.columns:
+            raise ValueError(f"the {name} frame needs 'episode' and {column!r}")
+        if frame["episode"].duplicated().any():
+            raise ValueError(f"the {name} frame has duplicate episode identifiers")
+    episodes_a = set(frame_a["episode"].tolist())
+    episodes_b = set(frame_b["episode"].tolist())
+    if episodes_a != episodes_b:
+        only_a = sorted(episodes_a - episodes_b)
+        only_b = sorted(episodes_b - episodes_a)
+        raise ValueError(
+            "episode identifiers do not match; "
+            f"only in the first frame: {only_a}; only in the second frame: {only_b}"
+        )
+    left = frame_a[["episode", column]].sort_values("episode")
+    right = frame_b[["episode", column]].sort_values("episode")
+    diff = left[column].to_numpy(dtype=np.float64) - right[column].to_numpy(dtype=np.float64)
+    if diff.size == 0 or not np.isfinite(diff).all():
+        raise ValueError("paired episode differences must be a non-empty finite sample")
     lo, hi = bootstrap_ci(diff, n_boot=n_boot, alpha=alpha, seed=seed)
     return {
         "n_pairs": int(diff.size),

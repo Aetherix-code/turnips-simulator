@@ -1,0 +1,8 @@
+{
+  "kind": "reused_model_reload",
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k_seed44.zip",
+  "num_timesteps": 200192,
+  "predict_attached_after_safe_load": false,
+  "predict_shadow_before_safe_load": false,
+  "validation_matches_saved_file": false
+}

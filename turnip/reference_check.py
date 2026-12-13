@@ -95,6 +95,22 @@ def threshold_profit_ratios(ratios: np.ndarray, theta: float) -> np.ndarray:
     return sell_ratio - 1.0
 
 
+def check_best_theta(checker: Checker, theta: float) -> None:
+    """Print the best-theta row and count a miss as a Gate 1 failure.
+
+    The accepted gap is 0.1, the tolerance this row has always used. A miss
+    increments ``checker.failures``, so the process exit code follows the
+    printed FAIL.
+    """
+    ok = abs(float(theta) - EXPECTED_BEST_THETA) <= 0.1
+    if not ok:
+        checker.failures += 1
+    print(
+        f"{'best threshold (grid 1.0..3.0)':<38}{EXPECTED_BEST_THETA:>10.4f}"
+        f"{float(theta):>10.4f}{'':>6}{'ok' if ok else 'FAIL':>6}"
+    )
+
+
 def sweep_best_threshold(
     ratios: np.ndarray,
     thetas: np.ndarray,
@@ -177,10 +193,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # 4. Best threshold rule.
     thetas = np.round(np.arange(1.0, 3.0 + 1e-9, 0.05), 4)
     theta, profit, loss = sweep_best_threshold(ratios, thetas)
-    print(
-        f"{'best threshold (grid 1.0..3.0)':<38}{EXPECTED_BEST_THETA:>10.4f}"
-        f"{theta:>10.4f}{'':>6}{'ok' if abs(theta - EXPECTED_BEST_THETA) <= 0.1 else 'FAIL':>6}"
-    )
+    check_best_theta(checker, theta)
     checker.check(
         "best threshold profit per turnip", EXPECTED_BEST_THRESHOLD_PROFIT, profit, args.tol
     )

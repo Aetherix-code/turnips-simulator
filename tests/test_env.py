@@ -283,6 +283,53 @@ def test_min_observation_does_not_leak_the_pattern() -> None:
         assert np.array_equal(no_leak, leaked)
 
 
+@pytest.mark.parametrize("obs_mode", ["min", "hist"])
+def test_future_price_does_not_change_public_obs(obs_mode: str) -> None:
+    """A later sell price is invisible until that slot is the current quote.
+
+    Saturday PM differs. Observations through Saturday AM stay equal for both
+    public modes. ``info["privileged"]`` still carries the full curve.
+    """
+    shared = list(SIMPLE_PRICES)
+    other = list(SIMPLE_PRICES)
+    other[-1] = 40
+    first = TurnipEnv(level="L1", obs_mode=obs_mode, B0=1000)
+    second = TurnipEnv(level="L1", obs_mode=obs_mode, B0=1000)
+    obs_a, info_a = first.reset(options={"weeks": [week_of(shared)]})
+    obs_b, info_b = second.reset(options={"weeks": [week_of(other)]})
+    assert np.array_equal(obs_a, obs_b)
+    assert info_a["privileged"]["week_prices"][-1] != info_b["privileged"]["week_prices"][-1]
+
+    # Eleven steps land on Saturday AM (phase 11), whose quote is still shared.
+    for action in [4] + [0] * 10:
+        obs_a, _, _, _, info_a = first.step(action)
+        obs_b, _, _, _, info_b = second.step(action)
+        assert info_a["state"]["phase"] <= 11
+        assert np.array_equal(obs_a, obs_b)
+
+    assert info_a["state"]["phase"] == 11
+    obs_a, _, _, _, _ = first.step(0)
+    obs_b, _, _, _, _ = second.step(0)
+    assert not np.array_equal(obs_a, obs_b)
+
+
+def test_hist_observation_does_not_leak_the_pattern() -> None:
+    """Same prices, different hidden pattern -> identical hist observation."""
+    prices = SIMPLE_PRICES
+    first = TurnipEnv(level="L1", obs_mode="hist", B0=1000)
+    second = TurnipEnv(level="L1", obs_mode="hist", B0=1000)
+    obs_a, info_a = first.reset(options={"weeks": [week_of(prices, pattern=0)]})
+    obs_b, info_b = second.reset(options={"weeks": [week_of(prices, pattern=3)]})
+    assert np.array_equal(obs_a, obs_b)
+    assert info_a["privileged"]["week_pattern"] == 0
+    assert info_b["privileged"]["week_pattern"] == 3
+
+    for action in [4] + [0] * 12:
+        obs_a, *_ = first.step(action)
+        obs_b, *_ = second.step(action)
+        assert np.array_equal(obs_a, obs_b)
+
+
 def test_belief_observation_uses_the_provider() -> None:
     env = TurnipEnv(level="L1", obs_mode="belief", belief_provider=_dummy_belief)
     obs, _ = env.reset(options={"weeks": [week_of(SIMPLE_PRICES)]})

@@ -1,0 +1,53 @@
+{
+  "actual_timesteps": 2048,
+  "checkpoint_timing": "after_gradient_update",
+  "declared_horizon": 2048,
+  "dqn_checkpoint_note": "Stable-Baselines3 invokes callback.on_step before model.train. This checkpoint was written after model.train returned for the rollout that crossed the milestone.",
+  "gradient_update_applied": true,
+  "metrics": {
+    "algorithm": "dqn",
+    "cvar5": 115000.0,
+    "diagnostics": {
+      "mean_sunday_q": [
+        0.09415660053491592,
+        0.013147699646651745,
+        -0.015591186471283436,
+        -0.0455554723739624,
+        -0.08401988446712494
+      ],
+      "n_sunday_decisions": 4,
+      "sunday_actions": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "episode_ids": [
+      0
+    ],
+    "level": "L2",
+    "losing_share": 0.0,
+    "mean": 115000.0,
+    "mean_spoiled": 0.0,
+    "mean_trading_profit": 0.0,
+    "median": 115000.0,
+    "n_episodes": 1,
+    "n_weeks": 4,
+    "objective": 115000.0,
+    "objective_name": "mean_terminal_wealth",
+    "purchase_fraction": 0.0,
+    "purchase_frequency": 0.0,
+    "scenario_name": "validation_L2_4w_offset0_n1",
+    "scenario_seed": 200004,
+    "sd": null,
+    "split": "validation",
+    "validation_offset": 0
+  },
+  "milestone": 2048,
+  "milestones": [
+    2048
+  ],
+  "trial_id": "dqn_complete"
+}

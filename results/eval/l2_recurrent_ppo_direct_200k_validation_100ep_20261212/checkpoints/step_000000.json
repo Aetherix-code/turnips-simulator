@@ -1,0 +1,97 @@
+{
+  "steps": 0,
+  "requested_milestone": [
+    0
+  ],
+  "after_gradient_update": false,
+  "n_updates": 0,
+  "untrained": true,
+  "eval_seconds": 5.903975499999888,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 101815.86,
+    "median_terminal_wealth": 97768.5,
+    "sd_terminal_wealth": 29050.727685046153,
+    "mean_trading_profit": -13184.14,
+    "median_trading_profit": -17231.5,
+    "sd_trading_profit": 29050.727685046153,
+    "losing_episode_share": 0.77,
+    "cvar5_trading_profit": -61961.2,
+    "cvar5_terminal_wealth": 53038.8,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.6244565085197119,
+    "mean_spoiled": 2.23
+  },
+  "sunday_actions": [
+    0,
+    200,
+    0,
+    0,
+    200
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      23,
+      0,
+      0,
+      77
+    ],
+    [
+      0,
+      80,
+      0,
+      0,
+      20
+    ],
+    [
+      0,
+      97,
+      0,
+      0,
+      3
+    ]
+  ],
+  "mean_sunday_action_probabilities_by_week": [
+    [
+      0.19989015966653823,
+      0.2001163549721241,
+      0.2000010286271572,
+      0.199788828343153,
+      0.20020362809300424
+    ],
+    [
+      0.19972652509808542,
+      0.20025250375270842,
+      0.20002807915210724,
+      0.19971687063574792,
+      0.2002760264277458
+    ],
+    [
+      0.1996980156004429,
+      0.20028503477573395,
+      0.20005955561995506,
+      0.1996992200613022,
+      0.20025816947221756
+    ],
+    [
+      0.19967225193977356,
+      0.2003161819279194,
+      0.20008976370096207,
+      0.1996791598200798,
+      0.2002426441013813
+    ]
+  ],
+  "probability_note": "Mean categorical probabilities at each Sunday from the adapter's carried actor state. Week 0 starts from a reset state. Later weeks do not. Deterministic actions are the mode.",
+  "n_validation_episodes": 100,
+  "rollout_buffer_unchanged": true,
+  "training_lstm_unchanged": true,
+  "no_purchase": false
+}

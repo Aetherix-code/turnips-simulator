@@ -1,0 +1,35 @@
+{
+  "algorithm": "dqn",
+  "cvar5": 57370.6,
+  "dataset": "validation_L2_4w",
+  "episode_span": [
+    0,
+    99
+  ],
+  "learned_to_purchase": true,
+  "level": "L2",
+  "losing_episode_share": 0.05,
+  "mean_spoiled": 7.83,
+  "mean_terminal_wealth": 821648.11,
+  "mean_trading_profit": 706648.11,
+  "median_terminal_wealth": 510888.5,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_dqn_seed43\\model.zip",
+  "n_episodes": 100,
+  "purchase_fraction": 0.9590210036597768,
+  "purchase_frequency": 1.0,
+  "reused_model": false,
+  "scenario_seed": 200004,
+  "sd_terminal_wealth_within_scenarios": 879343.9956331876,
+  "seed": 43,
+  "slot": "l2_dqn_seed43",
+  "sunday_actions": [
+    0,
+    0,
+    15,
+    35,
+    350
+  ],
+  "training_mode": "direct",
+  "validation_reproduced_from_saved_model": false,
+  "validation_source": "trained_for_confirmation"
+}

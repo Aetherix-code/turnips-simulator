@@ -1,0 +1,37 @@
+{
+  "algorithm": "ppo_recurrent",
+  "cvar5": 51451.2,
+  "dataset": "validation_L2_4w",
+  "episode_span": [
+    0,
+    99
+  ],
+  "evaluation_seconds": 5.914752700000463,
+  "learned_to_purchase": true,
+  "level": "L2",
+  "losing_episode_share": 0.11,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 461622.41,
+  "mean_trading_profit": 346622.41,
+  "median_terminal_wealth": 444850.0,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\ppo_l2_recurrent_direct_200k_seed42.zip",
+  "n_episodes": 100,
+  "predict_shadow_before_safe_load": true,
+  "purchase_fraction": 0.9996058137738173,
+  "purchase_frequency": 1.0,
+  "reused_model": true,
+  "scenario_seed": 200004,
+  "sd_terminal_wealth_within_scenarios": 302763.7778013202,
+  "seed": 42,
+  "slot": "l2_ppo_recurrent_seed42",
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    400
+  ],
+  "training_mode": "direct",
+  "validation_reproduced_from_saved_model": true,
+  "validation_source": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\episodes_final.csv"
+}

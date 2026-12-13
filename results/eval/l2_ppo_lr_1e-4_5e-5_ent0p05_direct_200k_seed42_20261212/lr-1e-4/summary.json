@@ -1,0 +1,45 @@
+{
+  "actual_timesteps": 200064,
+  "checkpoints": [
+    {
+      "milestone": 25000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_025088_milestone_25000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 50000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_050048_milestone_50000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 100000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_100096_milestone_100000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 150000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_150016_milestone_150000.json",
+      "timing": "after_rollout_gradient_update"
+    },
+    {
+      "milestone": 200000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_200064_milestone_200000.json",
+      "timing": "after_rollout_gradient_update"
+    }
+  ],
+  "declared_horizon": 200000,
+  "eval_seconds": 15.731039399997826,
+  "final_metrics": {
+    "milestone": 200000,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\checkpoints\\step_200064_milestone_200000.json",
+    "timing": "after_rollout_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 373.6587932000002,
+  "status": "completed",
+  "trial_id": "lr-1e-4"
+}

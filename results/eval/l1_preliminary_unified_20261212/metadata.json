@@ -1,0 +1,189 @@
+{
+  "task": "preliminary_l1_validation_unified",
+  "dataset": "validation_L1_1w",
+  "split": "validation",
+  "level": "L1",
+  "n_weeks_per_episode": 1,
+  "n_episodes": 500,
+  "validation_scenario_seed": 200001,
+  "reward": "neutral",
+  "auto_liquidate_last_slot": false,
+  "bootstrap_seed": 200001,
+  "n_bootstrap": 2000,
+  "bootstrap_method": "Resample the 500 paired weekly profit differences with replacement. The interval is the 2.5 and 97.5 percentiles of the resampled means. It describes variation across these validation scenarios for the fixed models. It does not capture uncertainty across training seeds.",
+  "profit_ratio_definition": "profit / (bought * base); undefined when bought is 0",
+  "profit_sd": "sample standard deviation, ddof=1",
+  "cvar": "mean of the worst ceil(0.05 * n) weekly profits",
+  "purchase_frequency": "share of weeks with bought > 0",
+  "average_purchase_fraction": "mean Sunday action divided by 4",
+  "models": [
+    {
+      "name": "dqn_direct",
+      "family": "dqn",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\dqn_l1_hist_direct_200k.zip",
+      "intended_observation_mode": "hist",
+      "role": "playable",
+      "log_note": "Saved counter is the model's num_timesteps. No separate direct-training log is read.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "c9bc1d62400711c40a19fcb34acae8f1322c6758e6da365765bb2cf64cbfafb5",
+      "bytes": 388133,
+      "saved_num_timesteps": 200000,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        41
+      ],
+      "eval_observation_shape": [
+        41
+      ],
+      "policy_class": "DQNPolicy"
+    },
+    {
+      "name": "dqn_curriculum",
+      "family": "dqn",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\dqn_l1_hist_curriculum_100k.zip",
+      "intended_observation_mode": "hist",
+      "role": "playable",
+      "log_note": "Curriculum log records a completed seller stage of 100000 steps and a completed fine-tune of 100000 steps with reset_num_timesteps=True. The zip counter is the fine-tune counter, not the sum of the two stages.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "8a02e7181d9bc7bf92637156d07942e4a4592d9f42a0a247a381ff970b37c56c",
+      "bytes": 388180,
+      "saved_num_timesteps": 100000,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        41
+      ],
+      "eval_observation_shape": [
+        41
+      ],
+      "policy_class": "DQNPolicy"
+    },
+    {
+      "name": "ppo_direct",
+      "family": "ppo",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_direct_200k_seed42.zip",
+      "intended_observation_mode": "min",
+      "role": "playable",
+      "log_note": "Direct memoryless PPO, filename seed 42. Timesteps taken from the loaded model.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "b4d4377c6f0dc8ad67c93e1e60496b1a914cb71577e053721d407b4dddb5a70a",
+      "bytes": 163900,
+      "saved_num_timesteps": 200064,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        17
+      ],
+      "eval_observation_shape": [
+        17
+      ],
+      "policy_class": "ActorCriticPolicy"
+    },
+    {
+      "name": "ppo_curriculum",
+      "family": "ppo",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k.zip",
+      "intended_observation_mode": "min",
+      "role": "playable",
+      "log_note": "Curriculum log records absolute_timesteps 200192 after a fine-tune that did not reset the timestep counter. Seed 42 is the reusable model; seed 43 and seed 44 files are not evaluated.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "6d485d64a0da4e6101b0c77e29963c86fa197c0ae5cc46c940bf1e6048dc55f5",
+      "bytes": 163955,
+      "saved_num_timesteps": 200192,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        17
+      ],
+      "eval_observation_shape": [
+        17
+      ],
+      "policy_class": "ActorCriticPolicy"
+    },
+    {
+      "name": "recurrent_ppo_direct",
+      "family": "recurrent_ppo",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_direct_200k.zip",
+      "intended_observation_mode": "min",
+      "role": "playable",
+      "log_note": "First-run backup only. The later main-path zip is not loaded.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "8f3b89dd0290ecfdc129011095295ea122b85d632cf02ec3b2b33f7a7e81009e",
+      "bytes": 752882,
+      "saved_num_timesteps": 200064,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        17
+      ],
+      "eval_observation_shape": [
+        17
+      ],
+      "policy_class": "RecurrentActorCriticPolicy"
+    },
+    {
+      "name": "recurrent_ppo_curriculum",
+      "family": "recurrent_ppo",
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_curriculum_100k.zip",
+      "intended_observation_mode": "min",
+      "role": "playable",
+      "log_note": "First-run backup only. No completed curriculum zip exists on the main path.",
+      "exists": true,
+      "status": "verified",
+      "sha256": "04aa5a18d1b6e7309380f68de615e5c1b1230077db1c70eb4b307c6931e833cf",
+      "bytes": 752937,
+      "saved_num_timesteps": 200192,
+      "training_seed": 42,
+      "training_seed_status": "saved_in_artifact",
+      "observation_shape": [
+        17
+      ],
+      "eval_observation_shape": [
+        17
+      ],
+      "policy_class": "RecurrentActorCriticPolicy"
+    }
+  ],
+  "threshold": {
+    "theta": 2.0
+  },
+  "bayesian_b1": {
+    "policy": "bayesian_b1",
+    "kappa": 0.9,
+    "n_monte_carlo_trajectories": 512,
+    "prediction_seed": 0,
+    "prediction_seed_note": "Reseeded from this seed at the start of every week.",
+    "zero_posterior_events": 0,
+    "prediction_calls": 2983,
+    "n_weeks": 500,
+    "evaluation_runtime_seconds": 108.61050249999971,
+    "mean_runtime_seconds_per_week": 0.2172210049999994
+  },
+  "hindsight": {
+    "available": true,
+    "privileged": true,
+    "deployable": false,
+    "global_profit_upper_bound_when_skipping_allowed": false
+  },
+  "library_versions": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2",
+    "gymnasium_module": "1.4.0"
+  },
+  "learn_called": false,
+  "test_split_accessed": false
+}

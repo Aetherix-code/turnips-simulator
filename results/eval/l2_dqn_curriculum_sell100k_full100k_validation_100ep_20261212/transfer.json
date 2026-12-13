@@ -1,0 +1,20 @@
+{
+  "online_match": true,
+  "target_match": true,
+  "optimizer_match": true,
+  "optimizer_signature": [
+    48400,
+    148500.14515174614
+  ],
+  "replay_size": 0,
+  "replay_pos": 0,
+  "loaded_num_timesteps": 100000,
+  "loaded_n_updates": 24750,
+  "loaded_n_calls": 100000,
+  "learning_starts": 1000,
+  "last_obs_is_none": true,
+  "scheduled_epsilon_at_stage_fraction_0": 1.0,
+  "scheduled_epsilon_at_stage_fraction_0_5": 0.05,
+  "rng_note": "DQN.load calls set_random_seed with the saved seed.",
+  "counter_note": "finetune_unrestricted calls learn(reset_num_timesteps=True), so the saved stage-2 counter restarts at zero. _n_updates is not cleared."
+}

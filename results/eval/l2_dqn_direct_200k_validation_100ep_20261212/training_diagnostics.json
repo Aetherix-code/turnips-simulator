@@ -1,0 +1,59 @@
+{
+  "requested_timesteps": 200000,
+  "actual_timesteps": 200000,
+  "completed_training_episodes": 3846,
+  "mean_training_episode_reward": 0.39599860374414975,
+  "mean_last_100_training_episode_reward": 1.3391179000000002,
+  "train_sunday_actions": [
+    1645,
+    1989,
+    1146,
+    1368,
+    9237
+  ],
+  "train_sunday_actions_by_week": [
+    [
+      196,
+      615,
+      241,
+      363,
+      2432
+    ],
+    [
+      295,
+      437,
+      414,
+      384,
+      2316
+    ],
+    [
+      438,
+      490,
+      296,
+      322,
+      2300
+    ],
+    [
+      716,
+      447,
+      195,
+      299,
+      2189
+    ]
+  ],
+  "exploration_rate": 0.05,
+  "n_updates": 49750,
+  "replay_size": 50000,
+  "replay_capacity": 50000,
+  "logged_metrics": {
+    "train/learning_rate": 0.0001,
+    "train/n_updates": 49750.0,
+    "train/loss": 0.006617054808884859,
+    "rollout/exploration_rate": 0.05
+  },
+  "learn_wall_seconds_including_mid_checkpoints": 174.15507279999997,
+  "mid_checkpoint_eval_seconds": 2.9489148000000114,
+  "training_seconds_excluding_mid_checkpoints": 171.20615799999996,
+  "all_validation_eval_seconds": 5.136218699999972,
+  "checkpoint_timing": "Intermediate checkpoints run when the environment step count reaches the milestone, before that rollout's gradient update. The 200000 checkpoint runs after learn() returns and matches the saved weights."
+}

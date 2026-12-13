@@ -1,0 +1,34 @@
+{
+  "algorithm": "ppo_recurrent",
+  "cvar5": -54647.68,
+  "dataset": "validation_L1_1w",
+  "episode_span": [
+    0,
+    499
+  ],
+  "learned_to_purchase": true,
+  "level": "L1",
+  "losing_episode_share": 0.238,
+  "mean_spoiled": 0.0,
+  "mean_weekly_profit": 89357.52,
+  "median_weekly_profit": 43594.5,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l1_ppo_recurrent_seed43\\model.zip",
+  "n_episodes": 500,
+  "purchase_fraction": 1.0,
+  "purchase_frequency": 1.0,
+  "reused_model": false,
+  "scenario_seed": 200001,
+  "sd_weekly_profit_within_scenarios": 140133.59431411294,
+  "seed": 43,
+  "slot": "l1_ppo_recurrent_seed43",
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "training_mode": "curriculum",
+  "validation_reproduced_from_saved_model": false,
+  "validation_source": "trained_for_confirmation"
+}

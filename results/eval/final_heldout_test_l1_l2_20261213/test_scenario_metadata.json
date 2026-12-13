@@ -1,0 +1,44 @@
+{
+  "L1": {
+    "dataset": "test_L1_1w",
+    "episode_ids": [
+      0,
+      499
+    ],
+    "n_episodes": 500,
+    "n_weeks": 1,
+    "pattern_counts": [
+      169,
+      115,
+      59,
+      157
+    ],
+    "pattern_sha256": "2ab5ad2cd5ea4c2f764bbcb662779700ecca087262d774ff25fdf2af54b9aea1",
+    "scenario_seed": 900101,
+    "separate_from_train": true,
+    "separate_from_validation": true,
+    "train_scenario_seed_not_used": 100001,
+    "validation_scenario_seed_not_used": 200001
+  },
+  "L2": {
+    "dataset": "test_L2_4w",
+    "episode_ids": [
+      0,
+      199
+    ],
+    "n_episodes": 200,
+    "n_weeks": 4,
+    "pattern_counts": [
+      269,
+      203,
+      110,
+      218
+    ],
+    "pattern_sha256": "d14365f4d2ec00b2464763a26541066c7c501b83aeaac6deec2d7cb627bfb68f",
+    "scenario_seed": 900104,
+    "separate_from_train": true,
+    "separate_from_validation": true,
+    "train_scenario_seed_not_used": 100004,
+    "validation_scenario_seed_not_used": 200004
+  }
+}

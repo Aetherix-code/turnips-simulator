@@ -1,0 +1,147 @@
+{
+  "scenario_compatible": true,
+  "hindsight_role": "privileged reference, not a deployable trading policy",
+  "attribution_note": "A difference between direct DQN and curriculum DQN cannot be attributed only to selling-only pretraining. Fine-tuning also discards the replay buffer and restarts the epsilon schedule, including a new 1,000-step warmup.",
+  "direct_dqn_saved_budget": {
+    "actual_timesteps": 200000,
+    "n_updates": 49750
+  },
+  "curriculum_budget": {
+    "stage1_agent_decisions": 100000,
+    "stage1_underlying_environment_steps": 108334,
+    "stage1_gradient_updates": 24750,
+    "stage2_agent_decisions": 100000,
+    "stage2_underlying_environment_steps": 100000,
+    "stage2_gradient_updates": 24750,
+    "total_agent_decisions": 200000,
+    "total_underlying_environment_steps": 208334,
+    "total_gradient_updates": 49500,
+    "stage2_saved_num_timesteps": 100000,
+    "exploration": {
+      "each_stage_resets_the_schedule": true,
+      "initial_epsilon": 1.0,
+      "final_epsilon": 0.05,
+      "exploration_fraction": 0.3,
+      "decay_agent_decisions": 30000,
+      "random_warmup_agent_decisions": 1000,
+      "stage1_end_exploration_rate": 0.05,
+      "stage2_end_exploration_rate": 0.05
+    }
+  },
+  "policies": {
+    "threshold": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 398522.77,
+        "median_terminal_wealth": 132609.5,
+        "sd_terminal_wealth": 667220.173453085,
+        "mean_trading_profit": 283522.77,
+        "median_trading_profit": 17609.5,
+        "sd_trading_profit": 667220.173453085,
+        "losing_episode_share": 0.46,
+        "cvar5_trading_profit": -105379.0,
+        "cvar5_terminal_wealth": 9621.0,
+        "mean_purchase_frequency": 1.0,
+        "mean_purchase_fraction": 0.999367271777204,
+        "mean_spoiled": 0.0
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": -49157.92,
+      "role": "playable baseline"
+    },
+    "dqn": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 333701.9,
+        "median_terminal_wealth": 258105.0,
+        "sd_terminal_wealth": 255734.35577304935,
+        "mean_trading_profit": 218701.9,
+        "median_trading_profit": 143105.0,
+        "sd_trading_profit": 255734.35577304932,
+        "losing_episode_share": 0.15,
+        "cvar5_trading_profit": -75830.8,
+        "cvar5_terminal_wealth": 39169.2,
+        "mean_purchase_frequency": 1.0,
+        "mean_purchase_fraction": 0.9995907655816824,
+        "mean_spoiled": 22.52
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": 15662.95,
+      "role": "previously trained direct DQN"
+    },
+    "ppo": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 115000.0,
+        "median_terminal_wealth": 115000.0,
+        "sd_terminal_wealth": 0.0,
+        "mean_trading_profit": 0.0,
+        "median_trading_profit": 0.0,
+        "sd_trading_profit": 0.0,
+        "losing_episode_share": 0.0,
+        "cvar5_trading_profit": 0.0,
+        "cvar5_terminal_wealth": 115000.0,
+        "mean_purchase_frequency": 0.0,
+        "mean_purchase_fraction": 0.0,
+        "mean_spoiled": 0.0
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": 234364.85,
+      "role": "previously trained direct memoryless PPO"
+    },
+    "ppo_curriculum": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 115000.0,
+        "median_terminal_wealth": 115000.0,
+        "sd_terminal_wealth": 0.0,
+        "mean_trading_profit": 0.0,
+        "median_trading_profit": 0.0,
+        "sd_trading_profit": 0.0,
+        "losing_episode_share": 0.0,
+        "cvar5_trading_profit": 0.0,
+        "cvar5_terminal_wealth": 115000.0,
+        "mean_purchase_frequency": 0.0,
+        "mean_purchase_fraction": 0.0,
+        "mean_spoiled": 0.0
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": 234364.85,
+      "role": "previously trained curriculum memoryless PPO"
+    },
+    "ppo_recurrent": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 461622.41,
+        "median_terminal_wealth": 444850.0,
+        "sd_terminal_wealth": 302763.7778013202,
+        "mean_trading_profit": 346622.41,
+        "median_trading_profit": 329850.0,
+        "sd_trading_profit": 302763.7778013202,
+        "losing_episode_share": 0.11,
+        "cvar5_trading_profit": -63548.8,
+        "cvar5_terminal_wealth": 51451.2,
+        "mean_purchase_frequency": 1.0,
+        "mean_purchase_fraction": 0.9996058137738173,
+        "mean_spoiled": 0.0
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": -112257.56,
+      "role": "previously trained direct Recurrent PPO"
+    },
+    "hindsight_full_buy": {
+      "saved_metrics": {
+        "n_episodes": 100,
+        "mean_terminal_wealth": 1542151.18,
+        "median_terminal_wealth": 870875.0,
+        "sd_terminal_wealth": 1625532.2957054598,
+        "mean_trading_profit": 1427151.18,
+        "median_trading_profit": 755875.0,
+        "sd_trading_profit": 1625532.2957054598,
+        "losing_episode_share": 0.0,
+        "cvar5_trading_profit": 100264.0,
+        "cvar5_terminal_wealth": 215264.0,
+        "mean_purchase_frequency": 1.0,
+        "mean_purchase_fraction": 0.9997072596190041,
+        "mean_spoiled": 0.0
+      },
+      "curriculum_minus_baseline_mean_terminal_wealth": -1192786.33,
+      "role": "privileged reference"
+    }
+  }
+}

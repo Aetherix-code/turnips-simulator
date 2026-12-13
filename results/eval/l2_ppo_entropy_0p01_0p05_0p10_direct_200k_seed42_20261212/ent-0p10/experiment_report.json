@@ -1,0 +1,410 @@
+{
+  "actual_timesteps": 200064,
+  "checkpoint_training": [
+    {
+      "actual_timesteps": 25088,
+      "declared_horizon": 200000,
+      "episode_ids_first_last": [
+        0,
+        99
+      ],
+      "gradient_epochs": 1960,
+      "n_episodes": 100,
+      "optimizer_steps": 3920,
+      "scenario_seed": 200004,
+      "train_calls": 196,
+      "training": {
+        "entropy": 1.4053633391857148,
+        "train/approx_kl": 0.0093690175563097,
+        "train/clip_fraction": 0.06171875,
+        "train/entropy_loss": -1.4053633391857148,
+        "train/explained_variance": -0.29342663288116455,
+        "train/loss": -0.14890345931053162,
+        "train/n_updates": 1960.0,
+        "train/policy_gradient_loss": -0.01047572256065905,
+        "train/value_loss": 1.7417429194210855e-05
+      }
+    },
+    {
+      "actual_timesteps": 50048,
+      "declared_horizon": 200000,
+      "episode_ids_first_last": [
+        0,
+        99
+      ],
+      "gradient_epochs": 3910,
+      "n_episodes": 100,
+      "optimizer_steps": 7820,
+      "scenario_seed": 200004,
+      "train_calls": 391,
+      "training": {
+        "entropy": 1.2530595421791078,
+        "train/approx_kl": 0.0026758969761431217,
+        "train/clip_fraction": 0.0,
+        "train/entropy_loss": -1.2530595421791078,
+        "train/explained_variance": -4.597667217254639,
+        "train/loss": -0.1677985042333603,
+        "train/n_updates": 3910.0,
+        "train/policy_gradient_loss": -0.010871848743408918,
+        "train/value_loss": 1.295084639423294e-05
+      }
+    },
+    {
+      "actual_timesteps": 100096,
+      "declared_horizon": 200000,
+      "episode_ids_first_last": [
+        0,
+        99
+      ],
+      "gradient_epochs": 7820,
+      "n_episodes": 100,
+      "optimizer_steps": 15640,
+      "scenario_seed": 200004,
+      "train_calls": 782,
+      "training": {
+        "entropy": 1.4007073521614075,
+        "train/approx_kl": 0.003870251588523388,
+        "train/clip_fraction": 0.00390625,
+        "train/entropy_loss": -1.4007073521614075,
+        "train/explained_variance": -6.568936824798584,
+        "train/loss": -0.1723712682723999,
+        "train/n_updates": 7820.0,
+        "train/policy_gradient_loss": -0.01608942581806332,
+        "train/value_loss": 4.063139715526631e-06
+      }
+    },
+    {
+      "actual_timesteps": 150016,
+      "declared_horizon": 200000,
+      "episode_ids_first_last": [
+        0,
+        99
+      ],
+      "gradient_epochs": 11720,
+      "n_episodes": 100,
+      "optimizer_steps": 23440,
+      "scenario_seed": 200004,
+      "train_calls": 1172,
+      "training": {
+        "entropy": 1.39646817445755,
+        "train/approx_kl": 0.00993750523775816,
+        "train/clip_fraction": 0.05390625,
+        "train/entropy_loss": -1.39646817445755,
+        "train/explained_variance": -44.737060546875,
+        "train/loss": -0.185963436961174,
+        "train/n_updates": 11720.0,
+        "train/policy_gradient_loss": -0.019083500467240812,
+        "train/value_loss": 2.431041292538794e-06
+      }
+    },
+    {
+      "actual_timesteps": 200064,
+      "declared_horizon": 200000,
+      "episode_ids_first_last": [
+        0,
+        99
+      ],
+      "gradient_epochs": 15630,
+      "n_episodes": 100,
+      "optimizer_steps": 31260,
+      "scenario_seed": 200004,
+      "train_calls": 1563,
+      "training": {
+        "entropy": 1.4369690418243408,
+        "train/approx_kl": 0.002388900611549616,
+        "train/clip_fraction": 0.003125,
+        "train/entropy_loss": -1.4369690418243408,
+        "train/explained_variance": -5.669425964355469,
+        "train/loss": -0.17536643147468567,
+        "train/n_updates": 15630.0,
+        "train/policy_gradient_loss": -0.013975020591169595,
+        "train/value_loss": 2.7079729761680937e-06
+      }
+    }
+  ],
+  "counts": {
+    "learn_calls": 1,
+    "learn_kwargs": [
+      {
+        "reset_num_timesteps": true,
+        "total_timesteps": 200000
+      }
+    ],
+    "n_updates_after_learn": 15630,
+    "num_timesteps_after_learn": 200064,
+    "optimizer_steps": 31260,
+    "real_rollouts": 1563,
+    "total_timesteps_attribute": 200000,
+    "train_calls": 1563
+  },
+  "curve": [
+    {
+      "actual_timesteps": 25088,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9686033129692078,
+        0.013016469776630402,
+        0.01055147871375084,
+        0.004761769436299801,
+        0.003067207522690296
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 25000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 50048,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9367011189460754,
+        0.01157858595252037,
+        0.025674331933259964,
+        0.01067822054028511,
+        0.015367316082119942
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 50000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 100096,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9805231690406799,
+        0.006015789695084095,
+        0.002057718113064766,
+        0.0005182132008485496,
+        0.01088516041636467
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 100000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 150016,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.9757794141769409,
+        0.016663189977407455,
+        0.0033769309520721436,
+        0.0016287809703499079,
+        0.0025519183836877346
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 150000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "actual_timesteps": 200064,
+      "checkpoint_timing": "after_rollout_gradient_update",
+      "cvar5_terminal_wealth": 115000.0,
+      "declared_horizon": 200000,
+      "gradient_update_applied": true,
+      "losing_episode_share": 0.0,
+      "mean_spoiled": 0.0,
+      "mean_sunday_probabilities": [
+        0.984104335308075,
+        0.004601297900080681,
+        0.001777197583578527,
+        0.0058781360276043415,
+        0.003638836555182934
+      ],
+      "mean_terminal_wealth": 115000.0,
+      "mean_trading_profit": 0.0,
+      "median_terminal_wealth": 115000.0,
+      "milestone": 200000,
+      "n_episodes": 100,
+      "purchase_fraction": 0.0,
+      "purchase_frequency": 0.0,
+      "scenario_seed": 200004,
+      "sd_terminal_wealth": 0.0,
+      "sunday_actions": [
+        400,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "ent_coef": 0.1,
+  "final_n_episodes": 100,
+  "final_scenario_name": "validation_L2_4w_offset0_n100",
+  "final_scenario_seed": 200004,
+  "pre_learn": {
+    "declared_horizon": 200000,
+    "device": "cpu",
+    "ent_coef": 0.1,
+    "gamma_built": 1.0,
+    "learn_calls": 1,
+    "model_zip_before_learn": false,
+    "n_envs_built": 1,
+    "observation_shape": [
+      18
+    ],
+    "reset_num_timesteps": true,
+    "status": "running",
+    "unchanged_hyperparameters": []
+  },
+  "pruned_at_milestone": null,
+  "runner_eval_seconds": 5.994624399994791,
+  "runner_runtime_seconds": 220.02273219999915,
+  "save_load": {
+    "live_num_timesteps": 200064,
+    "loaded_num_timesteps": 200064,
+    "n_validation_actions": 5200,
+    "parameters_match": true,
+    "predict_attached_on_loaded_model": false,
+    "timesteps_match": true,
+    "validation_actions_match": true
+  },
+  "status": "completed",
+  "sunday_by_week": [
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9824223518371582,
+        0.005076312460005283,
+        0.0019251767080277205,
+        0.00653443206101656,
+        0.004041809123009443
+      ],
+      "n_sundays": 100,
+      "week_index": 0
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9840131998062134,
+        0.004620619583874941,
+        0.0017775642918422818,
+        0.005929720588028431,
+        0.003658629022538662
+      ],
+      "n_sundays": 100,
+      "week_index": 1
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9848663806915283,
+        0.004383644554764032,
+        0.0017066131113097072,
+        0.005588688887655735,
+        0.003454536898061633
+      ],
+      "n_sundays": 100,
+      "week_index": 2
+    },
+    {
+      "action_counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_action_probabilities": [
+        0.9851160645484924,
+        0.004324629902839661,
+        0.0016994387842714787,
+        0.005459713749587536,
+        0.0034003756009042263
+      ],
+      "n_sundays": 100,
+      "week_index": 3
+    }
+  ],
+  "trial": "ent-0p10",
+  "wall_seconds": 220.03730749999886
+}

@@ -1,0 +1,41 @@
+{
+  "algorithm": "dqn",
+  "cvar5": 89641.9,
+  "dataset": "test_L2_4w",
+  "does_not_purchase": false,
+  "integrity": {
+    "num_timesteps": 200000,
+    "predict_attached_after_load": false,
+    "predict_shadow_before_safe_load": false,
+    "weights_modified": false
+  },
+  "kind": "frozen_rl",
+  "level": "L2",
+  "losing_episode_share": 0.055,
+  "mean_spoiled": 6.89,
+  "mean_terminal_wealth": 818778.25,
+  "mean_trading_profit": 703778.25,
+  "mean_weekly_trading_profit": null,
+  "median_primary": 562844.5,
+  "median_terminal_wealth": 562844.5,
+  "median_trading_profit": 447844.5,
+  "n_episodes": 200,
+  "policy": "l2_dqn_seed43",
+  "positive_mean_trading_profit": true,
+  "privileged": false,
+  "purchase_fraction": 0.9490517100263901,
+  "purchase_frequency": 1.0,
+  "scenario_seed": 900104,
+  "sd_primary": 795291.2670112626,
+  "sd_terminal_wealth": 795291.2670112626,
+  "sd_trading_profit": 795291.2670112626,
+  "seconds": 1.8953378999976849,
+  "seed": 43,
+  "sunday_actions": [
+    0,
+    0,
+    40,
+    82,
+    678
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "reused_model_reload",
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\model.zip",
+  "num_timesteps": 200000,
+  "predict_attached_after_safe_load": false,
+  "predict_shadow_before_safe_load": false,
+  "validation_matches_saved_file": true
+}

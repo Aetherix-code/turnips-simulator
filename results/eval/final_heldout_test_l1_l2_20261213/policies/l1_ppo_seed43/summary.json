@@ -1,0 +1,41 @@
+{
+  "algorithm": "ppo",
+  "cvar5": 0.0,
+  "dataset": "test_L1_1w",
+  "does_not_purchase": true,
+  "integrity": {
+    "num_timesteps": 200192,
+    "predict_attached_after_load": false,
+    "predict_shadow_before_safe_load": false,
+    "weights_modified": false
+  },
+  "kind": "frozen_rl",
+  "level": "L1",
+  "losing_episode_share": 0.0,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 100000.0,
+  "mean_trading_profit": 0.0,
+  "mean_weekly_trading_profit": 0.0,
+  "median_primary": 0.0,
+  "median_terminal_wealth": 100000.0,
+  "median_trading_profit": 0.0,
+  "n_episodes": 500,
+  "policy": "l1_ppo_seed43",
+  "positive_mean_trading_profit": false,
+  "privileged": false,
+  "purchase_fraction": 0.0,
+  "purchase_frequency": 0.0,
+  "scenario_seed": 900101,
+  "sd_primary": 0.0,
+  "sd_terminal_wealth": 0.0,
+  "sd_trading_profit": 0.0,
+  "seconds": 1.7022051000021747,
+  "seed": 43,
+  "sunday_actions": [
+    500,
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "wall_seconds": 423.9538745000009,
+  "bayesian_a_seconds": 109.09985749999942,
+  "bayesian_b_seconds": 105.1698209999995,
+  "bayesian_c_seconds": 206.00198490000002,
+  "purchase_sizing_extra_seconds": 187.85554099999717,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "test_split_accessed": false,
+  "models_trained": false
+}

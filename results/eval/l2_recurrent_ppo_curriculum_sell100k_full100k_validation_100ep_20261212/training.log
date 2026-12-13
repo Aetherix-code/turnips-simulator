@@ -1,0 +1,40 @@
+CONFIG written
+RECURRENT_STATE passed=True
+CHECKPOINT stage=seller steps=0 after_update=False automatic_sunday=True mean_wealth=92163.8 median_wealth=87307.0 sd_wealth=36582.9 mean_profit=-22836.2 losing=0.810 cvar_wealth=33283.6 buy_freq=1.000 buy_frac=0.9995 spoiled=11.73 sunday=[0, 0, 0, 0, 400] seconds=5.5
+PROGRESS stage=seller steps=10112 episodes=210 updates=780
+PROGRESS stage=seller steps=20096 episodes=418 updates=1560
+PROGRESS stage=seller steps=30080 episodes=626 updates=2340
+PROGRESS stage=seller steps=40064 episodes=834 updates=3120
+PROGRESS stage=seller steps=50048 episodes=1042 updates=3900
+CHECKPOINT stage=seller steps=50048 after_update=True automatic_sunday=True mean_wealth=86479.9 median_wealth=83871.5 sd_wealth=31476.3 mean_profit=-28520.1 losing=0.830 cvar_wealth=30859.6 buy_freq=1.000 buy_frac=0.9995 spoiled=4.00 sunday=[0, 0, 0, 0, 400] seconds=4.2
+PROGRESS stage=seller steps=60032 episodes=1250 updates=4680
+PROGRESS stage=seller steps=70016 episodes=1458 updates=5460
+PROGRESS stage=seller steps=80000 episodes=1666 updates=6240
+PROGRESS stage=seller steps=90112 episodes=1877 updates=7030
+PROGRESS stage=seller steps=100096 episodes=2085 updates=7810
+SELLER saved C:\Users\nadin\Desktop\turnips-simulator\results\eval\l2_recurrent_ppo_curriculum_sell100k_full100k_validation_100ep_20261212\ppo_l2_recurrent_curriculum_seller_100k_seed42
+CHECKPOINT stage=seller steps=100096 after_update=True automatic_sunday=True mean_wealth=86287.4 median_wealth=84188.5 sd_wealth=31275.1 mean_profit=-28712.6 losing=0.840 cvar_wealth=30837.6 buy_freq=1.000 buy_frac=0.9994 spoiled=8.26 sunday=[0, 0, 0, 0, 400] seconds=4.3
+TRANSFER weights=True optim=True steps=100096 updates=7820 lstm_zero=True episode_start=True buffer_pos=0
+CHECKPOINT stage=full_before_finetune steps=100096 after_update=True automatic_sunday=False mean_wealth=100331.4 median_wealth=100120.0 sd_wealth=17434.6 mean_profit=-14668.6 losing=0.790 cvar_wealth=64506.4 buy_freq=1.000 buy_frac=0.4845 spoiled=6.73 sunday=[0, 24, 376, 0, 0] seconds=5.5
+CONTINUATION {"first_collected_episode_start": 1.0, "lstm_zero_at_first_rollout_start": true}
+PROGRESS stage=full steps=110080 episodes=192 updates=8590
+PROGRESS stage=full steps=120064 episodes=384 updates=9370
+PROGRESS stage=full steps=130048 episodes=576 updates=10150
+PROGRESS stage=full steps=140032 episodes=768 updates=10930
+PROGRESS stage=full steps=150016 episodes=960 updates=11710
+CHECKPOINT stage=full steps=150144 after_update=True automatic_sunday=False mean_wealth=100331.4 median_wealth=100120.0 sd_wealth=17434.6 mean_profit=-14668.6 losing=0.790 cvar_wealth=64506.4 buy_freq=1.000 buy_frac=0.4845 spoiled=6.73 sunday=[0, 24, 376, 0, 0] seconds=4.5
+PROGRESS stage=full steps=160000 episodes=1152 updates=12490
+PROGRESS stage=full steps=170112 episodes=1346 updates=13280
+PROGRESS stage=full steps=180096 episodes=1538 updates=14060
+PROGRESS stage=full steps=190080 episodes=1730 updates=14840
+PROGRESS stage=full steps=200064 episodes=1922 updates=15620
+FINAL saved C:\Users\nadin\Desktop\turnips-simulator\results\eval\l2_recurrent_ppo_curriculum_sell100k_full100k_validation_100ep_20261212\ppo_l2_recurrent_curriculum_full_100k_seed42
+CHECKPOINT stage=full steps=200192 after_update=True automatic_sunday=False mean_wealth=100331.4 median_wealth=100120.0 sd_wealth=17434.6 mean_profit=-14668.6 losing=0.790 cvar_wealth=64506.4 buy_freq=1.000 buy_frac=0.4845 spoiled=6.73 sunday=[0, 24, 376, 0, 0] seconds=5.8
+TRAIN_DONE seller_steps=100096 seller_env_steps=108438 full_additional=100096 full_env_steps=100096 updates=15640 buy_freq=1.0
+COMPARE threshold gap=-298191.39
+COMPARE dqn gap=-233370.52
+COMPARE dqn_curriculum gap=-249033.47
+COMPARE ppo gap=-14668.62
+COMPARE ppo_curriculum gap=-14668.62
+COMPARE ppo_recurrent gap=-361291.03
+COMPARE hindsight_full_buy gap=-1441819.80

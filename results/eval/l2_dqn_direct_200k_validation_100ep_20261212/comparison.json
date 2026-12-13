@@ -1,0 +1,16 @@
+{
+  "scenario_compatible": true,
+  "hindsight_role": "privileged reference, not a deployable trading policy",
+  "policies": {
+    "threshold": {
+      "saved_mean_terminal_wealth": 398522.77,
+      "dqn_minus_baseline_mean": -64820.87,
+      "role": "playable baseline"
+    },
+    "hindsight_full_buy": {
+      "saved_mean_terminal_wealth": 1542151.18,
+      "dqn_minus_baseline_mean": -1208449.28,
+      "role": "privileged reference"
+    }
+  }
+}

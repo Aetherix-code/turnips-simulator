@@ -1,0 +1,91 @@
+{
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 200004,
+  "reference_retrained": false,
+  "trials": [
+    {
+      "exploration_fraction": 0.1,
+      "learning_rate": 0.0003,
+      "mean_terminal_wealth": 753819.09,
+      "paired_terminal_wealth": {
+        "dqn": {
+          "ci95_hi": 526060.2702499998,
+          "ci95_lo": 330697.58574999997,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 420117.19,
+          "n_pairs": 100,
+          "share_a_better": 0.96
+        },
+        "dqn_explore_0p3": {
+          "ci95_hi": 37657.01524999997,
+          "ci95_lo": -49743.656,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -4586.04,
+          "n_pairs": 100,
+          "share_a_better": 0.47
+        },
+        "threshold": {
+          "ci95_hi": 468189.49275,
+          "ci95_lo": 250019.43875,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 355296.32,
+          "n_pairs": 100,
+          "share_a_better": 0.93
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "dqn_explore_0p3": 758405.13,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "explore-0p1"
+    },
+    {
+      "exploration_fraction": 0.5,
+      "learning_rate": 0.0003,
+      "mean_terminal_wealth": 709531.7,
+      "paired_terminal_wealth": {
+        "dqn": {
+          "ci95_hi": 450286.0367499999,
+          "ci95_lo": 305903.971,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 375829.8,
+          "n_pairs": 100,
+          "share_a_better": 0.95
+        },
+        "dqn_explore_0p3": {
+          "ci95_hi": -5292.448000000039,
+          "ci95_lo": -98769.84175,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -48873.43,
+          "n_pairs": 100,
+          "share_a_better": 0.48
+        },
+        "threshold": {
+          "ci95_hi": 419022.33324999997,
+          "ci95_lo": 205607.097,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 311008.93,
+          "n_pairs": 100,
+          "share_a_better": 0.91
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "dqn_explore_0p3": 758405.13,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "explore-0p5"
+    }
+  ],
+  "uncertainty": "scenario-level for fixed policies; not training-seed uncertainty",
+  "validation": "validation_L2_4w episodes 0-99, scenario seed 200004"
+}

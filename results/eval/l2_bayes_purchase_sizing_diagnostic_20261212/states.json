@@ -1,0 +1,161 @@
+[
+  {
+    "name": "first_week_stationary",
+    "bells": 100000,
+    "base": 100,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.34627732762574515,
+      0.24736278856443983,
+      0.1476073994802018,
+      0.2587524843296133
+    ],
+    "evaluations": [
+      {
+        "action": 0,
+        "quantity": 0,
+        "spent": 0,
+        "expected_profit": 0.0
+      },
+      {
+        "action": 1,
+        "quantity": 250,
+        "spent": 25000,
+        "expected_profit": 7859.375
+      },
+      {
+        "action": 2,
+        "quantity": 500,
+        "spent": 50000,
+        "expected_profit": 15718.75
+      },
+      {
+        "action": 3,
+        "quantity": 750,
+        "spent": 75000,
+        "expected_profit": 23578.125
+      },
+      {
+        "action": 4,
+        "quantity": 1000,
+        "spent": 100000,
+        "expected_profit": 31437.5
+      }
+    ],
+    "selected_action": 4,
+    "objective": "expected_trading_profit",
+    "horizon": "one_week",
+    "seconds": 1.6366375000000062
+  },
+  {
+    "name": "after_small_spike",
+    "bells": 250000,
+    "base": 108,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.45,
+      0.25,
+      0.15,
+      0.15
+    ],
+    "evaluations": [
+      {
+        "action": 0,
+        "quantity": 0,
+        "spent": 0,
+        "expected_profit": 0.0
+      },
+      {
+        "action": 1,
+        "quantity": 578,
+        "spent": 62424,
+        "expected_profit": 54693.25
+      },
+      {
+        "action": 2,
+        "quantity": 1157,
+        "spent": 124956,
+        "expected_profit": 109481.125
+      },
+      {
+        "action": 3,
+        "quantity": 1736,
+        "spent": 187488,
+        "expected_profit": 164269.0
+      },
+      {
+        "action": 4,
+        "quantity": 2314,
+        "spent": 249912,
+        "expected_profit": 218962.25
+      }
+    ],
+    "selected_action": 4,
+    "objective": "expected_trading_profit",
+    "horizon": "one_week",
+    "seconds": 1.3290863000000286
+  },
+  {
+    "name": "low_cash_after_decreasing",
+    "bells": 5000,
+    "base": 96,
+    "pattern_names": [
+      "fluctuating",
+      "large_spike",
+      "decreasing",
+      "small_spike"
+    ],
+    "pattern_prior": [
+      0.25,
+      0.45,
+      0.05,
+      0.25
+    ],
+    "evaluations": [
+      {
+        "action": 0,
+        "quantity": 0,
+        "spent": 0,
+        "expected_profit": 0.0
+      },
+      {
+        "action": 1,
+        "quantity": 13,
+        "spent": 1248,
+        "expected_profit": 1428.375
+      },
+      {
+        "action": 2,
+        "quantity": 26,
+        "spent": 2496,
+        "expected_profit": 2856.75
+      },
+      {
+        "action": 3,
+        "quantity": 39,
+        "spent": 3744,
+        "expected_profit": 4285.125
+      },
+      {
+        "action": 4,
+        "quantity": 52,
+        "spent": 4992,
+        "expected_profit": 5713.5
+      }
+    ],
+    "selected_action": 4,
+    "objective": "expected_trading_profit",
+    "horizon": "one_week",
+    "seconds": 1.6328189999999836
+  }
+]

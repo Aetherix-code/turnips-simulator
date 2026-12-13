@@ -1,0 +1,9 @@
+policy,week_index,n_states,cash_clipped_states,cash_clipped_percent,inventory_clipped_states,inventory_clipped_percent
+threshold,0,1300,0,0.0,0,0.0
+threshold,1,1300,8,0.6153846153846154,0,0.0
+threshold,2,1300,18,1.3846153846153846,12,0.9230769230769231
+threshold,3,1300,10,0.7692307692307693,36,2.769230769230769
+hindsight_full_buy,0,1300,0,0.0,0,0.0
+hindsight_full_buy,1,1300,8,0.6153846153846154,0,0.0
+hindsight_full_buy,2,1300,52,4.0,1,0.07692307692307693
+hindsight_full_buy,3,1300,121,9.307692307692308,49,3.769230769230769

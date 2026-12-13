@@ -1,0 +1,7 @@
+{
+  "actual_timesteps": 200064,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_seed43\\trial\\model.zip",
+  "pruned_at_milestone": null,
+  "status": "completed",
+  "trial_id": "l2-ppo-seed43"
+}

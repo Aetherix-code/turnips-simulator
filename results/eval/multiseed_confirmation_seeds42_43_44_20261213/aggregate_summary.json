@@ -1,0 +1,325 @@
+{
+  "baselines": {
+    "L1_bayesian_b1_mean_weekly_profit": 99348.324,
+    "L1_threshold_mean_weekly_profit": 59789.506,
+    "L2_bayesian_a_mean_terminal_wealth": 1296762.04,
+    "L2_bayesian_a_mean_trading_profit": 1181762.04,
+    "L2_threshold_mean_terminal_wealth": 398522.77,
+    "L2_threshold_mean_trading_profit": 283522.77
+  },
+  "groups": [
+    {
+      "algorithm": "dqn",
+      "cvar5_per_seed": [
+        -47409.16,
+        -48248.8,
+        -49098.76
+      ],
+      "level": "L1",
+      "losing_share_per_seed": [
+        0.204,
+        0.234,
+        0.2
+      ],
+      "max_seed": 90962.06,
+      "mean_across_seeds": 79170.498,
+      "mean_cvar5_across_seeds": -48252.24,
+      "mean_losing_share_across_seeds": 0.21266666666666667,
+      "mean_profit_across_seeds": 79170.498,
+      "mean_purchase_frequency_across_seeds": 1.0,
+      "mean_spoiled_across_seeds": 0.0,
+      "mean_spoiled_per_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_seed": 68061.542,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        68061.542,
+        90962.06,
+        78487.892
+      ],
+      "per_seed_profit": [
+        68061.542,
+        90962.06,
+        78487.892
+      ],
+      "primary_metric": "mean_weekly_profit",
+      "purchase_frequency_per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sample_sd_across_seeds": 11465.508901941857,
+      "sample_sd_profit_across_seeds": 11465.508901941857,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 3
+    },
+    {
+      "algorithm": "ppo",
+      "cvar5_per_seed": [
+        -48940.2,
+        0.0,
+        -56590.48
+      ],
+      "level": "L1",
+      "losing_share_per_seed": [
+        0.318,
+        0.0,
+        0.212
+      ],
+      "max_seed": 71974.908,
+      "mean_across_seeds": 44724.20933333333,
+      "mean_cvar5_across_seeds": -35176.89333333333,
+      "mean_losing_share_across_seeds": 0.17666666666666667,
+      "mean_profit_across_seeds": 44724.20933333333,
+      "mean_purchase_frequency_across_seeds": 0.6666666666666666,
+      "mean_spoiled_across_seeds": 0.0,
+      "mean_spoiled_per_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_seed": 0.0,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        71974.908,
+        0.0,
+        62197.72
+      ],
+      "per_seed_profit": [
+        71974.908,
+        0.0,
+        62197.72
+      ],
+      "primary_metric": "mean_weekly_profit",
+      "purchase_frequency_per_seed": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "sample_sd_across_seeds": 39039.58922255332,
+      "sample_sd_profit_across_seeds": 39039.58922255332,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 2
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "cvar5_per_seed": [
+        -54152.08,
+        -54647.68,
+        -51574.24
+      ],
+      "level": "L1",
+      "losing_share_per_seed": [
+        0.318,
+        0.238,
+        0.192
+      ],
+      "max_seed": 89357.52,
+      "mean_across_seeds": 85690.692,
+      "mean_cvar5_across_seeds": -53458.0,
+      "mean_losing_share_across_seeds": 0.24933333333333332,
+      "mean_profit_across_seeds": 85690.692,
+      "mean_purchase_frequency_across_seeds": 1.0,
+      "mean_spoiled_across_seeds": 0.0,
+      "mean_spoiled_per_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_seed": 83143.318,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        84571.238,
+        89357.52,
+        83143.318
+      ],
+      "per_seed_profit": [
+        84571.238,
+        89357.52,
+        83143.318
+      ],
+      "primary_metric": "mean_weekly_profit",
+      "purchase_frequency_per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sample_sd_across_seeds": 3254.836335023317,
+      "sample_sd_profit_across_seeds": 3254.836335023317,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 3
+    },
+    {
+      "algorithm": "dqn",
+      "cvar5_per_seed": [
+        78947.4,
+        57370.6,
+        59613.2
+      ],
+      "level": "L2",
+      "losing_share_per_seed": [
+        0.05,
+        0.05,
+        0.08
+      ],
+      "max_seed": 922984.42,
+      "mean_across_seeds": 834345.8866666667,
+      "mean_cvar5_across_seeds": 65310.4,
+      "mean_losing_share_across_seeds": 0.06,
+      "mean_profit_across_seeds": 719345.8866666667,
+      "mean_purchase_frequency_across_seeds": 1.0,
+      "mean_spoiled_across_seeds": 18.543333333333333,
+      "mean_spoiled_per_seed": [
+        4.23,
+        7.83,
+        43.57
+      ],
+      "min_seed": 758405.13,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        758405.13,
+        821648.11,
+        922984.42
+      ],
+      "per_seed_profit": [
+        643405.13,
+        706648.11,
+        807984.42
+      ],
+      "primary_metric": "mean_terminal_wealth",
+      "purchase_frequency_per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sample_sd_across_seeds": 83021.14684484573,
+      "sample_sd_profit_across_seeds": 83021.14684484573,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 3
+    },
+    {
+      "algorithm": "ppo",
+      "cvar5_per_seed": [
+        1437.4,
+        115000.0,
+        115000.0
+      ],
+      "level": "L2",
+      "losing_share_per_seed": [
+        0.29,
+        0.0,
+        0.0
+      ],
+      "max_seed": 497155.1,
+      "mean_across_seeds": 242385.03333333333,
+      "mean_cvar5_across_seeds": 77145.8,
+      "mean_losing_share_across_seeds": 0.09666666666666666,
+      "mean_profit_across_seeds": 127385.03333333333,
+      "mean_purchase_frequency_across_seeds": 0.3333333333333333,
+      "mean_spoiled_across_seeds": 109.36666666666667,
+      "mean_spoiled_per_seed": [
+        328.1,
+        0.0,
+        0.0
+      ],
+      "min_seed": 115000.0,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        497155.1,
+        115000.0,
+        115000.0
+      ],
+      "per_seed_profit": [
+        382155.1,
+        0.0,
+        0.0
+      ],
+      "primary_metric": "mean_terminal_wealth",
+      "purchase_frequency_per_seed": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sample_sd_across_seeds": 220637.34985718832,
+      "sample_sd_profit_across_seeds": 220637.34985718832,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 1
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "cvar5_per_seed": [
+        51451.2,
+        115000.0,
+        106876.4
+      ],
+      "level": "L2",
+      "losing_share_per_seed": [
+        0.11,
+        0.0,
+        0.16
+      ],
+      "max_seed": 461622.41,
+      "mean_across_seeds": 230491.94333333333,
+      "mean_cvar5_across_seeds": 91109.2,
+      "mean_losing_share_across_seeds": 0.09000000000000001,
+      "mean_profit_across_seeds": 115491.94333333331,
+      "mean_purchase_frequency_across_seeds": 0.3641666666666667,
+      "mean_spoiled_across_seeds": 1.68,
+      "mean_spoiled_per_seed": [
+        0.0,
+        0.0,
+        5.04
+      ],
+      "min_seed": 114853.42,
+      "n_training_seeds": 3,
+      "per_seed_primary": [
+        461622.41,
+        115000.0,
+        114853.42
+      ],
+      "per_seed_profit": [
+        346622.41,
+        0.0,
+        -146.58
+      ],
+      "primary_metric": "mean_terminal_wealth",
+      "purchase_frequency_per_seed": [
+        1.0,
+        0.0,
+        0.0925
+      ],
+      "sample_sd_across_seeds": 200164.86913938576,
+      "sample_sd_profit_across_seeds": 200164.8691393858,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seeds_that_purchased": 2
+    }
+  ],
+  "training_seed_variability": "Means, sample standard deviations, minima, and maxima are taken across the three training seeds. They are not confidence intervals from a large set of independent replications."
+}

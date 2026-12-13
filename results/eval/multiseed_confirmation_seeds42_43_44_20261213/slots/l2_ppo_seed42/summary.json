@@ -1,0 +1,37 @@
+{
+  "algorithm": "ppo",
+  "cvar5": 1437.4,
+  "dataset": "validation_L2_4w",
+  "episode_span": [
+    0,
+    99
+  ],
+  "evaluation_seconds": 2.0100455000001602,
+  "learned_to_purchase": true,
+  "level": "L2",
+  "losing_episode_share": 0.29,
+  "mean_spoiled": 328.1,
+  "mean_terminal_wealth": 497155.1,
+  "mean_trading_profit": 382155.1,
+  "median_terminal_wealth": 331959.5,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p05\\model.zip",
+  "n_episodes": 100,
+  "predict_shadow_before_safe_load": false,
+  "purchase_fraction": 0.9992960732603788,
+  "purchase_frequency": 1.0,
+  "reused_model": true,
+  "scenario_seed": 200004,
+  "sd_terminal_wealth_within_scenarios": 558098.1895576849,
+  "seed": 42,
+  "slot": "l2_ppo_seed42",
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    400
+  ],
+  "training_mode": "direct",
+  "validation_reproduced_from_saved_model": true,
+  "validation_source": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p05\\episodes_final.csv"
+}

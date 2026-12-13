@@ -1,0 +1,53 @@
+{
+  "actual_timesteps": 512,
+  "checkpoint_timing": "no_gradient_update",
+  "declared_horizon": 2048,
+  "dqn_checkpoint_note": "Stable-Baselines3 did not call model.train after the rollout that crossed the milestone, which happens while num_timesteps is still within learning_starts. This checkpoint uses the weights from before any gradient update for that rollout.",
+  "gradient_update_applied": false,
+  "metrics": {
+    "algorithm": "dqn",
+    "cvar5": 123056.0,
+    "diagnostics": {
+      "mean_sunday_q": [
+        0.09056740999221802,
+        -0.10243935883045197,
+        -0.07371637225151062,
+        0.10927220433950424,
+        0.04803439974784851
+      ],
+      "n_sunday_decisions": 4,
+      "sunday_actions": [
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    "episode_ids": [
+      0
+    ],
+    "level": "L2",
+    "losing_share": 0.0,
+    "mean": 123056.0,
+    "mean_spoiled": 47.0,
+    "mean_trading_profit": 8056.0,
+    "median": 123056.0,
+    "n_episodes": 1,
+    "n_weeks": 4,
+    "objective": 123056.0,
+    "objective_name": "mean_terminal_wealth",
+    "purchase_fraction": 0.7494755044309014,
+    "purchase_frequency": 1.0,
+    "scenario_name": "validation_L2_4w_offset0_n1",
+    "scenario_seed": 200004,
+    "sd": null,
+    "split": "validation",
+    "validation_offset": 0
+  },
+  "milestone": 512,
+  "milestones": [
+    512
+  ],
+  "trial_id": "dqn_complete"
+}

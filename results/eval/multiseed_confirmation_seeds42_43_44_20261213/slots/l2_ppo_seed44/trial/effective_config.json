@@ -1,0 +1,45 @@
+{
+  "action_size": 5,
+  "algorithm": "ppo",
+  "declared_horizon": 200000,
+  "device": "cpu",
+  "gamma": 1.0,
+  "gamma_built": 1.0,
+  "hyperparams": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "ent_coef": 0.05,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.5
+  },
+  "learn_calls": 1,
+  "level": "L2",
+  "milestones": [
+    200000
+  ],
+  "model_class": "PPO",
+  "n_envs": 1,
+  "n_envs_built": 1,
+  "n_validation_episodes": 100,
+  "observation_shape": [
+    18
+  ],
+  "output_dir": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_seed44\\trial",
+  "reset_num_timesteps": true,
+  "seed": 44,
+  "split": "validation",
+  "total_timesteps": 200000,
+  "training_mode": "direct",
+  "trial_id": "l2-ppo-seed44",
+  "validation_offset": 0
+}

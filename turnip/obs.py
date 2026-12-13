@@ -23,6 +23,7 @@ truth.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -41,6 +42,39 @@ _MAX_PRICE_RATIO = 8.0
 
 _MAX_INVENTORY_RATIO = 20.0
 _MAX_WEALTH_RATIO = 20.0
+
+# Longest configured L2 episode (``L2_12`` in ``configs/env.yaml``). The Box is
+# shared by every L2 horizon, so the bound uses this horizon rather than 4.
+_L2_SUPPORTED_WEEKS = 12
+# ``intceil(randfloat(2, 6) * base)`` is at most ``6 * base``.
+_L2_MAX_SALE_MULTIPLE = 6.0
+# Default and configured income is ``B0 // 20``.
+_L2_MAX_INCOME_RATIO = 1.0 / 20.0
+
+
+def _l2_max_resource_ratio() -> float:
+    """Largest ``bells / B0`` the configured L2 rules can produce.
+
+    Full investment followed by a sale at 6 times the purchase price multiplies
+    wealth by at most 6. Inventory at purchase cost never exceeds the cash it
+    was bought with, so the same ceiling covers ``held * base / B0``. Income is
+    paid at the start of every week after the first. After ``H`` sales and
+    ``H - 1`` income payments,
+
+    ``R <= 6**H + (1/20) * 6 * (6**(H - 1) - 1) / 5``.
+    """
+    sale = _L2_MAX_SALE_MULTIPLE
+    earlier = sale ** (_L2_SUPPORTED_WEEKS - 1)
+    compounded = sale * earlier
+    from_income = _L2_MAX_INCOME_RATIO * sale * (earlier - 1.0) / (sale - 1.0)
+    return compounded + from_income
+
+
+_L2_MAX_RESOURCE_RATIO = _l2_max_resource_ratio()
+# One float32 step above ``log1p(R)`` so rounding cannot clip a legal value.
+_L2_LOG_RESOURCE_HIGH = float(
+    np.nextafter(np.float32(math.log1p(_L2_MAX_RESOURCE_RATIO)), np.float32(np.inf))
+)
 
 
 @dataclass(frozen=True)
@@ -71,8 +105,8 @@ def feature_blocks(obs_mode: str, level: str) -> tuple[FeatureBlock, ...]:
         phase_onehot          13   one-hot over {Sun, Mon AM, ..., Sat PM}
         price_ratio            1   current price / base (1.0 on Sunday)
         base_scaled            1   base / 100          (0.90 .. 1.10)
-        inventory_ratio        1   held * base / B0    (fraction of the initial budget)
-        wealth_scaled          1   bells / B0
+        inventory_ratio        1   held * base / B0 on L0/L1; log1p of that on L2
+        wealth_scaled          1   bells / B0 on L0/L1; log1p of that on L2
         week_fraction          1   week_index / (n_weeks - 1)   [L2 only]
 
     ``hist`` adds, after ``min``::
@@ -91,12 +125,18 @@ def feature_blocks(obs_mode: str, level: str) -> tuple[FeatureBlock, ...]:
         pattern_onehot         4   one-hot of the current week's hidden pattern
     """
     validate(obs_mode, level)
+    if level == "L2":
+        inventory_high = _L2_LOG_RESOURCE_HIGH
+        wealth_high = _L2_LOG_RESOURCE_HIGH
+    else:
+        inventory_high = _MAX_INVENTORY_RATIO
+        wealth_high = _MAX_WEALTH_RATIO
     blocks: list[FeatureBlock] = [
         FeatureBlock("phase_onehot", N_DECISION_POINTS, 0.0, 1.0),
         FeatureBlock("price_ratio", 1, 0.0, _MAX_PRICE_RATIO),
         FeatureBlock("base_scaled", 1, 0.5, 1.5),
-        FeatureBlock("inventory_ratio", 1, 0.0, _MAX_INVENTORY_RATIO),
-        FeatureBlock("wealth_scaled", 1, 0.0, _MAX_WEALTH_RATIO),
+        FeatureBlock("inventory_ratio", 1, 0.0, inventory_high),
+        FeatureBlock("wealth_scaled", 1, 0.0, wealth_high),
     ]
     if level == "L2":
         blocks.append(FeatureBlock("week_fraction", 1, 0.0, 1.0))
@@ -188,12 +228,19 @@ def build_observation(ctx: ObsContext) -> np.ndarray:
     """Assemble the flat observation vector described by :func:`feature_blocks`."""
     blocks = feature_blocks(ctx.obs_mode, ctx.level)
     base = float(max(ctx.base, 1))
+    budget = max(ctx.budget, 1.0)
+    inventory_ratio = float(ctx.held) * base / budget
+    wealth_ratio = float(ctx.bells) / budget
+    if ctx.level == "L2":
+        # Natural log. Actual bells and inventory are unchanged; only this view is.
+        inventory_ratio = math.log1p(inventory_ratio)
+        wealth_ratio = math.log1p(wealth_ratio)
     values: dict[str, np.ndarray | float] = {
         "phase_onehot": _phase_onehot(ctx.phase),
         "price_ratio": float(ctx.price_ratio),
         "base_scaled": base / 100.0,
-        "inventory_ratio": float(ctx.held) * base / max(ctx.budget, 1.0),
-        "wealth_scaled": float(ctx.bells) / max(ctx.budget, 1.0),
+        "inventory_ratio": inventory_ratio,
+        "wealth_scaled": wealth_ratio,
         "week_fraction": ctx.week_index / max(ctx.n_weeks - 1, 1),
         "history_ratios": np.asarray(ctx.history_ratios, dtype=np.float64),
         "history_mask": np.asarray(ctx.history_mask, dtype=np.float64),

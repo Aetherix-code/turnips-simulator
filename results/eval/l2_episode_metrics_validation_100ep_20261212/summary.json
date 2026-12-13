@@ -1,0 +1,32 @@
+{
+  "hindsight_full_buy": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 1542151.18,
+    "median_terminal_wealth": 870875.0,
+    "sd_terminal_wealth": 1625532.2957054598,
+    "mean_trading_profit": 1427151.18,
+    "median_trading_profit": 755875.0,
+    "sd_trading_profit": 1625532.2957054598,
+    "losing_episode_share": 0.0,
+    "cvar5_trading_profit": 100264.0,
+    "cvar5_terminal_wealth": 215264.0,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.9997072596190041,
+    "mean_spoiled": 0.0
+  },
+  "threshold": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 398522.77,
+    "median_terminal_wealth": 132609.5,
+    "sd_terminal_wealth": 667220.173453085,
+    "mean_trading_profit": 283522.77,
+    "median_trading_profit": 17609.5,
+    "sd_trading_profit": 667220.173453085,
+    "losing_episode_share": 0.46,
+    "cvar5_trading_profit": -105379.0,
+    "cvar5_terminal_wealth": 9621.0,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.999367271777204,
+    "mean_spoiled": 0.0
+  }
+}

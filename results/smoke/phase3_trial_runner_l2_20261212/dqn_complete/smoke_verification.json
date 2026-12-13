@@ -1,0 +1,149 @@
+{
+  "actual_timesteps": 2048,
+  "algorithm": "dqn",
+  "checkpoint_files": [
+    {
+      "actual_timesteps": 512,
+      "checkpoint_timing": "no_gradient_update",
+      "declared_horizon": 2048,
+      "file": "step_000512_milestone_512.json",
+      "gradient_update_applied": false,
+      "milestone": 512
+    },
+    {
+      "actual_timesteps": 1024,
+      "checkpoint_timing": "after_gradient_update",
+      "declared_horizon": 2048,
+      "file": "step_001024_milestone_1024.json",
+      "gradient_update_applied": true,
+      "milestone": 1024
+    },
+    {
+      "actual_timesteps": 2048,
+      "checkpoint_timing": "after_gradient_update",
+      "declared_horizon": 2048,
+      "file": "step_002048_milestone_2048.json",
+      "gradient_update_applied": true,
+      "milestone": 2048
+    }
+  ],
+  "counts": {
+    "learn_calls": 1,
+    "learn_kwargs": [
+      {
+        "reset_num_timesteps": true,
+        "total_timesteps": 2048
+      }
+    ],
+    "n_updates_after_learn": 262,
+    "num_timesteps_after_learn": 2048,
+    "optimizer_steps": 262,
+    "real_rollouts": 512,
+    "stopped_rollouts": 0,
+    "total_timesteps_attribute": 2048,
+    "train_calls": 262
+  },
+  "initial_parameter_digest": "eabf7ef4674a241c29c83dd206baf877dc7ca62512f012a02d17a860deb05c36",
+  "live_checkpoints": [
+    {
+      "actual_timesteps": 512,
+      "declared_horizon": 2048,
+      "eval_seconds": 0.10703210000065155,
+      "exploration_matches_declared_horizon": true,
+      "exploration_rate": 0.20833333333333337,
+      "exploration_rate_for_declared_horizon": 0.20833333333333337,
+      "exploration_rate_if_horizon_were_current_step": 0.05,
+      "isolation_failures": [],
+      "n_updates": 0,
+      "objective_diagnostic": 123056.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 0,
+      "parameter_digest": "eabf7ef4674a241c29c83dd206baf877dc7ca62512f012a02d17a860deb05c36",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.75,
+      "real_rollouts": 129,
+      "replay_pos": 512,
+      "rollout_pos": null,
+      "train_calls": 0
+    },
+    {
+      "actual_timesteps": 1024,
+      "declared_horizon": 2048,
+      "eval_seconds": 0.07973129999845696,
+      "exploration_matches_declared_horizon": true,
+      "exploration_rate": 0.05,
+      "exploration_rate_for_declared_horizon": 0.05,
+      "exploration_rate_if_horizon_were_current_step": 0.05,
+      "isolation_failures": [],
+      "n_updates": 6,
+      "objective_diagnostic": 123056.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 6,
+      "parameter_digest": "7fb58cc7461b4bbd6d42319fd8e9bc76b34226431d1e54250bd737f1d00dcdad",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.5,
+      "real_rollouts": 256,
+      "replay_pos": 1024,
+      "rollout_pos": null,
+      "train_calls": 6
+    },
+    {
+      "actual_timesteps": 2048,
+      "declared_horizon": 2048,
+      "eval_seconds": 0.12000269999953161,
+      "exploration_matches_declared_horizon": true,
+      "exploration_rate": 0.05,
+      "exploration_rate_for_declared_horizon": 0.05,
+      "exploration_rate_if_horizon_were_current_step": 0.05,
+      "isolation_failures": [],
+      "n_updates": 262,
+      "objective_diagnostic": 115000.0,
+      "objective_name": "mean_terminal_wealth",
+      "optimizer_steps": 262,
+      "parameter_digest": "01d55c581dddb31dea9bd686b1f06f660ef99130530606333a5a299015a3e876",
+      "predict_in_instance_dict": false,
+      "progress_remaining": 0.0,
+      "real_rollouts": 512,
+      "replay_pos": 2048,
+      "rollout_pos": null,
+      "train_calls": 262
+    }
+  ],
+  "pre_learn": {
+    "checkpoints_ready": true,
+    "config_declared_horizon": 2048,
+    "config_learn_calls": 1,
+    "config_reset_num_timesteps": true,
+    "device": "cpu",
+    "effective_declared_horizon": 2048,
+    "effective_total_timesteps": 2048,
+    "gamma_built": 1.0,
+    "model_zip_before_learn": false,
+    "n_envs_built": 1,
+    "observation_shape": [
+      54
+    ],
+    "status": "running"
+  },
+  "pruned_at_milestone": null,
+  "requested_timesteps": 2048,
+  "runner_eval_seconds": 0.5465709000000061,
+  "runner_runtime_seconds": 10.093570399998498,
+  "save_load": {
+    "live_num_timesteps": 2048,
+    "loaded_num_timesteps": 2048,
+    "loaded_replay_buffer_is_empty": true,
+    "loaded_replay_buffer_pos": 0,
+    "loaded_validation_actions_are_repeatable": true,
+    "n_validation_actions": 52,
+    "parameters_match": true,
+    "predict_attached_on_live_model": false,
+    "predict_attached_on_loaded_model": false,
+    "timesteps_match": true,
+    "validation_actions_match_live_and_loaded": true
+  },
+  "status": "completed",
+  "summary_status": "completed",
+  "trial": "dqn_complete",
+  "wall_seconds": 10.109191999999894
+}

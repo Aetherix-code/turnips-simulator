@@ -1,0 +1,42 @@
+{
+  "algorithm": "ppo",
+  "declared_horizon": 200000,
+  "device": "cpu",
+  "gamma": 1.0,
+  "hyperparams": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "ent_coef": 0.05,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0001,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.5
+  },
+  "learn_calls": 1,
+  "level": "L2",
+  "milestones": [
+    25000,
+    50000,
+    100000,
+    150000,
+    200000
+  ],
+  "n_envs": 1,
+  "n_validation_episodes": 100,
+  "output_dir": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_lr_1e-4_5e-5_ent0p05_direct_200k_seed42_20261212\\lr-1e-4",
+  "reset_num_timesteps": true,
+  "seed": 42,
+  "split": "validation",
+  "total_timesteps": 200000,
+  "training_mode": "direct",
+  "trial_id": "lr-1e-4",
+  "validation_offset": 0
+}

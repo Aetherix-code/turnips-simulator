@@ -1,0 +1,35 @@
+{
+  "algorithm": "ppo",
+  "cvar5": 115000.0,
+  "dataset": "validation_L2_4w",
+  "episode_span": [
+    0,
+    99
+  ],
+  "learned_to_purchase": false,
+  "level": "L2",
+  "losing_episode_share": 0.0,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 115000.0,
+  "mean_trading_profit": 0.0,
+  "median_terminal_wealth": 115000.0,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_seed43\\model.zip",
+  "n_episodes": 100,
+  "purchase_fraction": 0.0,
+  "purchase_frequency": 0.0,
+  "reused_model": false,
+  "scenario_seed": 200004,
+  "sd_terminal_wealth_within_scenarios": 0.0,
+  "seed": 43,
+  "slot": "l2_ppo_seed43",
+  "sunday_actions": [
+    400,
+    0,
+    0,
+    0,
+    0
+  ],
+  "training_mode": "direct",
+  "validation_reproduced_from_saved_model": false,
+  "validation_source": "trained_for_confirmation"
+}

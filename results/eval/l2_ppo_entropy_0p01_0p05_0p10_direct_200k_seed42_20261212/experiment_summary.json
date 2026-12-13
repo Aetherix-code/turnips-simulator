@@ -1,0 +1,40 @@
+{
+  "n_validation_episodes_every_checkpoint": 100,
+  "requested_timesteps_per_trial": 200000,
+  "trials": [
+    {
+      "actual_timesteps": 200064,
+      "ent_coef": 0.01,
+      "eval_seconds": 6.1364706000022124,
+      "final_mean_terminal_wealth": 115000.0,
+      "final_purchase_frequency": 0.0,
+      "gradient_epochs": 15630,
+      "optimizer_steps": 31260,
+      "trial": "ent-0p01",
+      "wall_seconds": 203.43500789999962
+    },
+    {
+      "actual_timesteps": 200064,
+      "ent_coef": 0.05,
+      "eval_seconds": 6.194172999996226,
+      "final_mean_terminal_wealth": 497155.1,
+      "final_purchase_frequency": 1.0,
+      "gradient_epochs": 15630,
+      "optimizer_steps": 31260,
+      "trial": "ent-0p05",
+      "wall_seconds": 211.03893459999745
+    },
+    {
+      "actual_timesteps": 200064,
+      "ent_coef": 0.1,
+      "eval_seconds": 5.994624399994791,
+      "final_mean_terminal_wealth": 115000.0,
+      "final_purchase_frequency": 0.0,
+      "gradient_epochs": 15630,
+      "optimizer_steps": 31260,
+      "trial": "ent-0p10",
+      "wall_seconds": 220.03730749999886
+    }
+  ],
+  "validation_note": "The runner scores the same validation count at every milestone. All checkpoints use episodes 0-99, so the curve is not a 20-episode estimate."
+}

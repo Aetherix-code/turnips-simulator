@@ -1,0 +1,4 @@
+{
+  "first_collected_episode_start": 1.0,
+  "lstm_zero_at_first_rollout_start": true
+}

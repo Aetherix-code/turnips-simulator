@@ -1,0 +1,25 @@
+{
+  "actual_timesteps": 200064,
+  "checkpoints": [
+    {
+      "milestone": 200000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_recurrent_seed44\\trial\\checkpoints\\step_200064_milestone_200000.json",
+      "timing": "after_rollout_gradient_update"
+    }
+  ],
+  "declared_horizon": 200000,
+  "eval_seconds": 4.58989709999878,
+  "final_metrics": {
+    "milestone": 200000,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_recurrent_seed44\\trial\\checkpoints\\step_200064_milestone_200000.json",
+    "timing": "after_rollout_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l2_ppo_recurrent_seed44\\trial\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 2677.818952200001,
+  "status": "completed",
+  "trial_id": "l2-ppo-recurrent-seed44"
+}

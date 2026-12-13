@@ -1,0 +1,71 @@
+{
+  "baseline_retrained": false,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 200004,
+  "trials": [
+    {
+      "learning_rate": 5e-05,
+      "mean_terminal_wealth": 159984.74,
+      "paired_terminal_wealth": {
+        "dqn": {
+          "ci95_hi": -128957.39950000003,
+          "ci95_lo": -221919.46949999998,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -173717.16,
+          "n_pairs": 100,
+          "share_a_better": 0.15
+        },
+        "threshold": {
+          "ci95_hi": -125294.50775000015,
+          "ci95_lo": -377917.958,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": -238538.03,
+          "n_pairs": 100,
+          "share_a_better": 0.52
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "lr-5e-5"
+    },
+    {
+      "learning_rate": 0.0003,
+      "mean_terminal_wealth": 758405.13,
+      "paired_terminal_wealth": {
+        "dqn": {
+          "ci95_hi": 534270.226,
+          "ci95_lo": 327943.014,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 424703.23,
+          "n_pairs": 100,
+          "share_a_better": 0.99
+        },
+        "threshold": {
+          "ci95_hi": 467121.25049999997,
+          "ci95_lo": 257813.1675,
+          "interpretation": "scenario-level variation for these two fixed policies; not uncertainty across training seeds",
+          "mean_diff": 359882.36,
+          "n_pairs": 100,
+          "share_a_better": 0.91
+        }
+      },
+      "reference_means": {
+        "bayesian_a": 1296762.04,
+        "dqn": 333701.9,
+        "dqn_curriculum": 349364.85,
+        "ppo_ent005_lr3e-4": 497155.1,
+        "ppo_recurrent": 461622.41,
+        "threshold": 398522.77
+      },
+      "trial": "lr-3e-4"
+    }
+  ],
+  "uncertainty": "scenario-level for fixed policies; not training-seed uncertainty",
+  "validation": "validation_L2_4w episodes 0-99, scenario seed 200004"
+}

@@ -1,0 +1,34 @@
+{
+  "algorithm": "dqn",
+  "cvar5": -49098.76,
+  "dataset": "validation_L1_1w",
+  "episode_span": [
+    0,
+    499
+  ],
+  "learned_to_purchase": true,
+  "level": "L1",
+  "losing_episode_share": 0.2,
+  "mean_spoiled": 0.0,
+  "mean_weekly_profit": 78487.892,
+  "median_weekly_profit": 39976.0,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\multiseed_confirmation_seeds42_43_44_20261213\\slots\\l1_dqn_seed44\\model.zip",
+  "n_episodes": 500,
+  "purchase_fraction": 1.0,
+  "purchase_frequency": 1.0,
+  "reused_model": false,
+  "scenario_seed": 200001,
+  "sd_weekly_profit_within_scenarios": 112314.39672390732,
+  "seed": 44,
+  "slot": "l1_dqn_seed44",
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    500
+  ],
+  "training_mode": "curriculum",
+  "validation_reproduced_from_saved_model": false,
+  "validation_source": "trained_for_confirmation"
+}

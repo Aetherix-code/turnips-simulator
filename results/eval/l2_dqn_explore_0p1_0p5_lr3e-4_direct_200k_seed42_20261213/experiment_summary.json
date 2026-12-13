@@ -1,0 +1,44 @@
+{
+  "double_dqn": false,
+  "learning_rate": 0.0003,
+  "n_validation_episodes_every_checkpoint": 100,
+  "reference_report": "results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\experiment_report.json",
+  "reference_retrained": false,
+  "requested_timesteps_per_trial": 200000,
+  "trials": [
+    {
+      "actual_timesteps": 200000,
+      "completed_training_episodes": 3846,
+      "decay_end_exploration_rate": 0.050000000000000266,
+      "decay_end_step": 20000,
+      "eval_seconds": 8.665258600000243,
+      "exploration_fraction": 0.1,
+      "final_cvar5": 65368.0,
+      "final_losing_share": 0.06,
+      "final_mean_spoiled": 29.88,
+      "final_mean_terminal_wealth": 753819.09,
+      "final_median_terminal_wealth": 525127.0,
+      "gradient_updates": 49750,
+      "replay_size": 50000,
+      "trial": "explore-0p1",
+      "wall_seconds": 167.52708970000003
+    },
+    {
+      "actual_timesteps": 200000,
+      "completed_training_episodes": 3846,
+      "decay_end_exploration_rate": 0.050000000000000044,
+      "decay_end_step": 100000,
+      "eval_seconds": 8.688634600000341,
+      "exploration_fraction": 0.5,
+      "final_cvar5": 74803.0,
+      "final_losing_share": 0.04,
+      "final_mean_spoiled": 5.0,
+      "final_mean_terminal_wealth": 709531.7,
+      "final_median_terminal_wealth": 522421.0,
+      "gradient_updates": 49750,
+      "replay_size": 50000,
+      "trial": "explore-0p5",
+      "wall_seconds": 165.55317550000018
+    }
+  ]
+}

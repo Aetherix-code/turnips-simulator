@@ -1,0 +1,7 @@
+{
+  "actual_timesteps": 512,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\smoke\\phase3_trial_runner_l2_20261212\\ppo_complete\\model.zip",
+  "pruned_at_milestone": null,
+  "status": "completed",
+  "trial_id": "ppo_complete"
+}

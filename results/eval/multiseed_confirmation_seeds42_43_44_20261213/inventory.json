@@ -1,0 +1,568 @@
+{
+  "slots": [
+    {
+      "algorithm": "dqn",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L1",
+      "model_file_exists": true,
+      "observed": {
+        "device": "cpu",
+        "exploration_fraction": 0.3,
+        "gamma": 1.0,
+        "learning_rate": 0.0001,
+        "learning_starts": 1000,
+        "n_envs": 1,
+        "n_updates": 49500,
+        "net_arch": [
+          128,
+          128
+        ],
+        "num_timesteps": 100000,
+        "observation_shape": [
+          41
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42,
+        "target_update_interval": 1000,
+        "train_freq": 4
+      },
+      "reasons": [],
+      "seed": 42,
+      "seller": {
+        "device": "cpu",
+        "exploration_fraction": 0.3,
+        "gamma": 1.0,
+        "learning_rate": 0.0001,
+        "learning_starts": 1000,
+        "n_envs": 1,
+        "n_updates": 24750,
+        "net_arch": [
+          128,
+          128
+        ],
+        "num_timesteps": 100000,
+        "observation_shape": [
+          41
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42,
+        "target_update_interval": 1000,
+        "train_freq": 4
+      },
+      "slot": "l1_dqn_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l1_preliminary_unified_20261212\\weeks_dqn_curriculum.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\dqn_l1_hist_curriculum_100k.zip",
+      "source_seller": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\dqn_l1_hist_sellonly_100k.zip",
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "dqn",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 43,
+      "slot": "l1_dqn_seed43",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "dqn",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 44,
+      "slot": "l1_dqn_seed44",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L1",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 15640,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200192,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42
+      },
+      "reasons": [],
+      "seed": 42,
+      "seller": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 7820,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 100096,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42
+      },
+      "slot": "l1_ppo_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l1_preliminary_unified_20261212\\weeks_ppo_curriculum.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k.zip",
+      "source_seller": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_sellonly_100k.zip",
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "reuse_model_evaluate",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 15640,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200192,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 43
+      },
+      "reasons": [],
+      "seed": 43,
+      "seller": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 7820,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 100096,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 43
+      },
+      "slot": "l1_ppo_seed43",
+      "source_episodes": null,
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k_seed43.zip",
+      "source_seller": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_sellonly_100k_seed43.zip",
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "reuse_model_evaluate",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 15640,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200192,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 44
+      },
+      "reasons": [],
+      "seed": 44,
+      "seller": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 7820,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 100096,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 44
+      },
+      "slot": "l1_ppo_seed44",
+      "source_episodes": null,
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_curriculum_100k_seed44.zip",
+      "source_seller": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\ppo_l1_sellonly_100k_seed44.zip",
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L1",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "lstm_hidden_size": 64,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_lstm_layers": 1,
+        "n_steps": 128,
+        "n_updates": 15640,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200192,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42
+      },
+      "reasons": [],
+      "seed": 42,
+      "seller": {
+        "batch_size": 64,
+        "device": "cpu",
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "lstm_hidden_size": 64,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_lstm_layers": 1,
+        "n_steps": 128,
+        "n_updates": 7820,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 100096,
+        "observation_shape": [
+          17
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42
+      },
+      "slot": "l1_ppo_recurrent_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l1_preliminary_unified_20261212\\weeks_recurrent_ppo_curriculum.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_curriculum_100k.zip",
+      "source_seller": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\models\\_keep_first_run\\ppo_l1_recurrent_sellonly_100k.zip",
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 43,
+      "slot": "l1_ppo_recurrent_seed43",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L1",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 44,
+      "slot": "l1_ppo_recurrent_seed44",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "curriculum"
+    },
+    {
+      "algorithm": "dqn",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L2",
+      "model_file_exists": true,
+      "observed": {
+        "device": "cpu",
+        "exploration_fraction": 0.3,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "learning_starts": 1000,
+        "n_envs": 1,
+        "n_updates": 49750,
+        "net_arch": [
+          128,
+          128
+        ],
+        "num_timesteps": 200000,
+        "observation_shape": [
+          54
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42,
+        "target_update_interval": 1000,
+        "train_freq": 4
+      },
+      "reasons": [],
+      "seed": 42,
+      "slot": "l2_dqn_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\episodes_final.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\model.zip",
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "dqn",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 43,
+      "slot": "l2_dqn_seed43",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "dqn",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 44,
+      "slot": "l2_dqn_seed44",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L2",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "ent_coef": 0.05,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "n_updates": 15630,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200064,
+        "observation_shape": [
+          18
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": false,
+        "seed": 42
+      },
+      "reasons": [],
+      "seed": 42,
+      "slot": "l2_ppo_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p05\\episodes_final.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_ppo_entropy_0p01_0p05_0p10_direct_200k_seed42_20261212\\ent-0p05\\model.zip",
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 43,
+      "slot": "l2_ppo_seed43",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 44,
+      "slot": "l2_ppo_seed44",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "reuse_model_and_validation",
+      "episodes_file_exists": true,
+      "level": "L2",
+      "model_file_exists": true,
+      "observed": {
+        "batch_size": 64,
+        "device": "cpu",
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "lstm_hidden_size": 64,
+        "n_envs": 1,
+        "n_epochs": 10,
+        "n_lstm_layers": 1,
+        "n_steps": 128,
+        "n_updates": 15630,
+        "net_arch": [
+          64,
+          64
+        ],
+        "num_timesteps": 200064,
+        "observation_shape": [
+          18
+        ],
+        "predict_in_loaded_dict": false,
+        "predict_shadow_before_safe_load": true,
+        "seed": 42
+      },
+      "reasons": [],
+      "seed": 42,
+      "slot": "l2_ppo_recurrent_seed42",
+      "source_episodes": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\episodes_final.csv",
+      "source_model": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_recurrent_ppo_direct_200k_validation_100ep_20261212\\ppo_l2_recurrent_direct_200k_seed42.zip",
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 43,
+      "slot": "l2_ppo_recurrent_seed43",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "disposition": "missing",
+      "episodes_file_exists": false,
+      "level": "L2",
+      "model_file_exists": false,
+      "reasons": [
+        "no saved model file"
+      ],
+      "seed": 44,
+      "slot": "l2_ppo_recurrent_seed44",
+      "source_episodes": null,
+      "source_model": null,
+      "training_mode": "direct"
+    }
+  ]
+}

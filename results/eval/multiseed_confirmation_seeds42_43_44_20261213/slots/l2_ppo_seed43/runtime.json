@@ -1,0 +1,8 @@
+{
+  "actual_timesteps": 200064,
+  "eval_seconds": 1.4900216999994882,
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "runner_runtime_seconds": 439.93641109999953,
+  "wall_seconds": 439.95616619999964
+}

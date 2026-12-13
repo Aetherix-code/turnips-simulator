@@ -1,0 +1,45 @@
+{
+  "actual_timesteps": 200000,
+  "checkpoints": [
+    {
+      "milestone": 25000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_025000_milestone_25000.json",
+      "timing": "after_gradient_update"
+    },
+    {
+      "milestone": 50000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_050000_milestone_50000.json",
+      "timing": "after_gradient_update"
+    },
+    {
+      "milestone": 100000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_100000_milestone_100000.json",
+      "timing": "after_gradient_update"
+    },
+    {
+      "milestone": 150000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_150000_milestone_150000.json",
+      "timing": "after_gradient_update"
+    },
+    {
+      "milestone": 200000,
+      "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_200000_milestone_200000.json",
+      "timing": "after_gradient_update"
+    }
+  ],
+  "declared_horizon": 200000,
+  "eval_seconds": 10.885666699996364,
+  "final_metrics": {
+    "milestone": 200000,
+    "path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\checkpoints\\step_200000_milestone_200000.json",
+    "timing": "after_gradient_update"
+  },
+  "learn_calls": 1,
+  "model_path": "C:\\Users\\nadin\\Desktop\\turnips-simulator\\results\\eval\\l2_dqn_lr_5e-5_3e-4_direct_200k_seed42_20261212\\lr-3e-4\\model.zip",
+  "pruned_at_milestone": null,
+  "requested_timesteps": 200000,
+  "reset_num_timesteps": true,
+  "runtime_seconds": 203.58998040000006,
+  "status": "completed",
+  "trial_id": "lr-3e-4"
+}

@@ -5,14 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "turnip"
 version = "0.1.0"
-description = "Animal Crossing: New Horizons turnip market simulator (RL course project, Phase 1: infrastructure)"
+description = "Animal Crossing: New Horizons turnip market simulator and RL course project"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Turnip RL project" }]
 
-# Phase 1 (simulator + baselines) dependencies only.
-# Versions are pinned to the tested environment (see README "Environment").
+# Simulator and baseline dependencies. Versions match the tested environment.
 dependencies = [
     "numpy==2.5.5",
     "gymnasium==1.4.0",
@@ -27,14 +26,15 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
-# Phase 2 (agents). Install with: uv pip install -e ".[agents]"
-# Left as ranges because the agent environment is created later; pin it then.
+# RL agents. Versions match the environment that produced the saved results.
+# Optuna and TensorBoard are installed. The frozen configurations were chosen
+# by the recorded sequential validation search, not by an Optuna study.
 agents = [
-    "torch>=2.4",
-    "stable-baselines3>=2.3",
-    "sb3-contrib>=2.3",
-    "optuna>=4.0",
-    "tensorboard>=2.16",
+    "torch==2.15.0",
+    "stable-baselines3==2.9.2",
+    "sb3-contrib==2.9.2",
+    "optuna==5.1.0",
+    "tensorboard==2.22.0",
 ]
 
 [tool.setuptools.packages.find]

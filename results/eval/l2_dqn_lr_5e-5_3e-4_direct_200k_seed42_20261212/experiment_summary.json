@@ -1,0 +1,39 @@
+{
+  "baseline_model": "results\\eval\\l2_dqn_direct_200k_validation_100ep_20261212\\dqn_l2_hist_direct_200k_seed42.zip",
+  "baseline_retrained": false,
+  "double_dqn": false,
+  "n_validation_episodes_every_checkpoint": 100,
+  "requested_timesteps_per_trial": 200000,
+  "trials": [
+    {
+      "actual_timesteps": 200000,
+      "completed_training_episodes": 3846,
+      "eval_seconds": 10.135398900001746,
+      "final_cvar5": 46958.4,
+      "final_losing_share": 0.28,
+      "final_mean_spoiled": 8.03,
+      "final_mean_terminal_wealth": 159984.74,
+      "final_median_terminal_wealth": 157819.5,
+      "gradient_updates": 49750,
+      "learning_rate": 5e-05,
+      "replay_size": 50000,
+      "trial": "lr-5e-5",
+      "wall_seconds": 182.2931107000004
+    },
+    {
+      "actual_timesteps": 200000,
+      "completed_training_episodes": 3846,
+      "eval_seconds": 10.885666699996364,
+      "final_cvar5": 78947.4,
+      "final_losing_share": 0.05,
+      "final_mean_spoiled": 4.23,
+      "final_mean_terminal_wealth": 758405.13,
+      "final_median_terminal_wealth": 537716.5,
+      "gradient_updates": 49750,
+      "learning_rate": 0.0003,
+      "replay_size": 50000,
+      "trial": "lr-3e-4",
+      "wall_seconds": 203.60731830000077
+    }
+  ]
+}

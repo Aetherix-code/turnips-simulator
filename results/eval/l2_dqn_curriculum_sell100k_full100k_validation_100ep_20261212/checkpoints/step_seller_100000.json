@@ -1,0 +1,61 @@
+{
+  "steps": 100000,
+  "stage": "seller",
+  "eval_seconds": 1.1247974999996586,
+  "metrics": {
+    "n_episodes": 100,
+    "mean_terminal_wealth": 194961.61,
+    "median_terminal_wealth": 197170.0,
+    "sd_terminal_wealth": 83080.21843124714,
+    "mean_trading_profit": 79961.61,
+    "median_trading_profit": 82170.0,
+    "sd_trading_profit": 83080.21843124714,
+    "losing_episode_share": 0.17,
+    "cvar5_trading_profit": -70268.6,
+    "cvar5_terminal_wealth": 44731.4,
+    "mean_purchase_frequency": 1.0,
+    "mean_purchase_fraction": 0.9995461062418586,
+    "mean_spoiled": 14.73
+  },
+  "sunday_actions": [
+    0,
+    0,
+    0,
+    0,
+    400
+  ],
+  "sunday_actions_by_week": [
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ],
+  "sunday_purchases_are_automatic": true,
+  "mean_sunday_q_values_by_week": null,
+  "n_validation_episodes": 100,
+  "note": "Sunday action 4 is executed by SellingOnlyEnv on every week. The counts are those automatic purchases, not actions chosen by the network."
+}
