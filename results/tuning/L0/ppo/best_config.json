@@ -1,0 +1,44 @@
+{
+  "algorithm": "ppo",
+  "best_params": {
+    "clip_range": 0.15446047729236098,
+    "ent_coef": 3.8679561434909366e-08,
+    "gae_lambda": 0.9891211365936545,
+    "gamma": 1.0,
+    "learning_rate": 0.00024469036859729997,
+    "n_epochs": 5,
+    "n_steps_batch": "128x64",
+    "net_arch": "[128, 128]",
+    "vf_coef": 0.9813329173649517
+  },
+  "effective": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.15446047729236098,
+    "ent_coef": 3.8679561434909366e-08,
+    "gae_lambda": 0.9891211365936545,
+    "gamma": 1.0,
+    "learning_rate": 0.00024469036859729997,
+    "max_grad_norm": 0.5,
+    "n_epochs": 5,
+    "n_steps": 128,
+    "net_arch": [
+      128,
+      128
+    ],
+    "vf_coef": 0.9813329173649517
+  },
+  "level": "L0",
+  "n_trials": 50,
+  "n_trials_completed": 50,
+  "n_trials_planned": 50,
+  "n_validation_episodes": 500,
+  "obs_mode": "pattern_known",
+  "primary_key": "mean_weekly_trading_profit",
+  "protocol": "curriculum",
+  "time_limited": false,
+  "training_seed": 42,
+  "trial_number": 43,
+  "trial_steps": 100000,
+  "value": 100417.958
+}

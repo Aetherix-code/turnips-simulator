@@ -1,0 +1,51 @@
+{
+  "algorithm": "ppo_recurrent",
+  "best_params": {
+    "clip_range": 0.18516319883932225,
+    "enable_critic_lstm": true,
+    "ent_coef": 7.813755251499962e-06,
+    "gae_lambda": 0.9007002776059843,
+    "gamma": 1.0,
+    "learning_rate": 0.0006935441926178661,
+    "lstm_hidden_size": 32,
+    "n_epochs": 20,
+    "n_lstm_layers": 1,
+    "n_steps_batch": "512x64",
+    "net_arch": "[64, 64]",
+    "vf_coef": 0.7819068815348417
+  },
+  "effective": {
+    "algorithm": "ppo_recurrent",
+    "batch_size": 64,
+    "clip_range": 0.18516319883932225,
+    "enable_critic_lstm": true,
+    "ent_coef": 7.813755251499962e-06,
+    "gae_lambda": 0.9007002776059843,
+    "gamma": 1.0,
+    "learning_rate": 0.0006935441926178661,
+    "lstm_hidden_size": 32,
+    "max_grad_norm": 0.5,
+    "n_epochs": 20,
+    "n_lstm_layers": 1,
+    "n_steps": 512,
+    "net_arch": [
+      64,
+      64
+    ],
+    "shared_lstm": false,
+    "vf_coef": 0.7819068815348417
+  },
+  "level": "L1",
+  "n_trials": 50,
+  "n_trials_completed": 50,
+  "n_trials_planned": 50,
+  "n_validation_episodes": 500,
+  "obs_mode": "min",
+  "primary_key": "mean_weekly_trading_profit",
+  "protocol": "curriculum",
+  "time_limited": false,
+  "training_seed": 42,
+  "trial_number": 40,
+  "trial_steps": 20000,
+  "value": 75190.44
+}

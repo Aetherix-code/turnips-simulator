@@ -1,0 +1,44 @@
+{
+  "algorithm": "ppo",
+  "best_params": {
+    "clip_range": 0.2,
+    "ent_coef": 0.05,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "n_epochs": 10,
+    "n_steps_batch": "128x64",
+    "net_arch": "[64, 64]",
+    "vf_coef": 0.5
+  },
+  "effective": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "ent_coef": 0.05,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.5
+  },
+  "level": "L2_4",
+  "n_trials": 50,
+  "n_trials_completed": 50,
+  "n_trials_planned": 50,
+  "n_validation_episodes": 500,
+  "obs_mode": "min",
+  "primary_key": "mean_terminal_wealth",
+  "protocol": "curriculum",
+  "time_limited": false,
+  "training_seed": 42,
+  "trial_number": 0,
+  "trial_steps": 100000,
+  "value": 513353.442
+}

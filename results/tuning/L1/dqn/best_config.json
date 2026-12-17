@@ -1,0 +1,45 @@
+{
+  "algorithm": "dqn",
+  "best_params": {
+    "batch_size": 64,
+    "buffer_size": 519934,
+    "exploration_final_eps": 0.06314182272589744,
+    "exploration_fraction": 0.48058321092971307,
+    "gamma": 0.99,
+    "learning_rate": 0.0008827795101525411,
+    "net_arch": "[128, 128]",
+    "target_update_interval": 327,
+    "train_freq": 4
+  },
+  "effective": {
+    "algorithm": "dqn",
+    "batch_size": 64,
+    "buffer_size": 519934,
+    "exploration_final_eps": 0.06314182272589744,
+    "exploration_fraction": 0.48058321092971307,
+    "exploration_initial_eps": 1.0,
+    "gamma": 0.99,
+    "gradient_steps": 1,
+    "learning_rate": 0.0008827795101525411,
+    "learning_starts": 1000,
+    "net_arch": [
+      128,
+      128
+    ],
+    "target_update_interval": 327,
+    "train_freq": 4
+  },
+  "level": "L1",
+  "n_trials": 50,
+  "n_trials_completed": 50,
+  "n_trials_planned": 50,
+  "n_validation_episodes": 500,
+  "obs_mode": "hist",
+  "primary_key": "mean_weekly_trading_profit",
+  "protocol": "curriculum",
+  "time_limited": false,
+  "training_seed": 42,
+  "trial_number": 35,
+  "trial_steps": 100000,
+  "value": 95967.898
+}
