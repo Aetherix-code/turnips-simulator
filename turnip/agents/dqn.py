@@ -1,8 +1,10 @@
-"""Minimal DQN training and the evaluation adapter for L1 with history.
+"""DQN training and the evaluation adapter for L1 with history.
 
-Stable-Baselines3 2.9 DQN is the standard algorithm. The target update is
-``max(Q_target(next state))``. The online network does not choose the next
-action, so this is not Double DQN. No custom Double DQN is added here.
+The builder returns :class:`turnip.agents.double_dqn.DoubleDQN`, a
+Stable-Baselines3 ``DQN`` whose TD target uses the online network to choose the
+next action and the target network to evaluate it. Replay buffer, target
+network, epsilon-greedy exploration, Huber loss, and Adam remain the library
+implementations.
 
 The smoke configuration is a first check that learning, saving, and the
 existing rollout agree. It is not a tuned agent.
@@ -22,6 +24,7 @@ import torch
 from stable_baselines3 import DQN
 from stable_baselines3.common.callbacks import BaseCallback
 
+from turnip.agents.double_dqn import DoubleDQN
 from turnip.agents.hyperparams import DQNHyperparams
 from turnip.agents.ppo import make_train_env as _configured_train_env
 from turnip.baselines.threshold import ThresholdPolicy
@@ -35,14 +38,22 @@ SMOKE_SEED = 42
 MODEL_PATH = Path("results/models/dqn_l1_hist_smoke")
 
 
-def make_train_env(level: str = "L1") -> TurnipEnv:
+def make_train_env(
+    level: str = "L1",
+    *,
+    obs_mode: str = "hist",
+    belief_provider=None,
+    seed: int | None = None,
+) -> TurnipEnv:
     """Online unrestricted environment with the history observation.
 
     ``level`` is ``L1`` (one week) or ``L2`` (four weeks). History replaces the
     configured ``min`` observation. Every other parameter comes from
     ``configs/env.yaml``, and ``reset`` draws new weeks.
     """
-    return _configured_train_env(level, obs_mode="hist")
+    return _configured_train_env(
+        level, obs_mode=obs_mode, belief_provider=belief_provider, seed=seed
+    )
 
 
 def build_dqn(
@@ -50,8 +61,8 @@ def build_dqn(
     *,
     seed: int = SMOKE_SEED,
     hyperparams: DQNHyperparams | Mapping[str, Any] | None = None,
-) -> DQN:
-    """DQN with one environment. Defaults match the historical smoke configuration.
+) -> DoubleDQN:
+    """Double DQN with one environment. Defaults match the historical smoke configuration.
 
     Values that are not fields of :class:`DQNHyperparams` stay at the
     Stable-Baselines3 2.9 defaults: ``tau=1`` (hard target copy), ``n_steps=1``,
@@ -59,7 +70,7 @@ def build_dqn(
     buffer, Huber loss, Adam, and ReLU. ``device`` is CPU rather than ``"auto"``.
     """
     config = DQNHyperparams.from_mapping(hyperparams)
-    return DQN(
+    return DoubleDQN(
         "MlpPolicy",
         env,
         device="cpu",
@@ -266,12 +277,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"replay_buffer_class={model.replay_buffer_class} "
         f"stats_window_size={model._stats_window_size} action_noise={model.action_noise} "
         f"activation={model.policy.activation_fn.__name__} "
-        "loss=smooth_l1 target_update=max over q_net_target "
+        "loss=smooth_l1 target_update=q_net_target at the online argmax "
         f"optimizer={type(model.policy.optimizer).__name__}"
     )
     print(
-        "algorithm=standard_dqn double_dqn=false "
-        "target is max(Q_target(next)); the online network does not select it"
+        "algorithm=double_dqn double_dqn=true "
+        "target is Q_target(next, argmax_a Q_online(next, a))"
     )
     print(
         "exploration: linear from the initial epsilon to the final epsilon over the "

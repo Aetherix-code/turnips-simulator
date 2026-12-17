@@ -18,9 +18,8 @@ import pandas as pd
 import torch
 
 from turnip.agents.hyperparams import PPOHyperparams
-from turnip.agents.ppo import PPOPolicy, TRAIN_METRIC_KEYS, action_probabilities, make_train_env
+from turnip.agents.ppo import TRAIN_METRIC_KEYS, PPOPolicy, action_probabilities, make_train_env
 from turnip.agents.trial_config import TrialConfig, read_json, validation_slice, write_json
-from turnip.agents.trial_eval import evaluate_validation
 from turnip.agents.trial_runner import TrialRunner, execute_learn
 from turnip.metrics import aggregate_episodes, paired_episode_difference
 from turnip.rollout import run_policy

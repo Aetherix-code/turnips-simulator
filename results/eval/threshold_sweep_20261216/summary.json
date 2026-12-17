@@ -1,0 +1,14 @@
+{
+  "best_losing_share": 0.5335,
+  "best_mean_profit_bells": 55871.3757,
+  "best_mean_profit_ratio": 0.5589907338795421,
+  "best_theta": 2.0,
+  "level": "L1",
+  "n_episodes": 10000,
+  "objective": "mean_profit_ratio (profit per turnip / base)",
+  "scenario_seed": 200001,
+  "split": "validation",
+  "theta_start": 1.0,
+  "theta_step": 0.05,
+  "theta_stop": 3.0
+}

@@ -1,0 +1,13 @@
+waiting for 12 tuning studies Wed Dec 16 20:00:00 IST 2026
+tuning best_config count=0 Wed Dec 16 20:00:00 IST 2026
+tuning best_config count=0 Wed Dec 16 20:00:30 IST 2026
+tuning best_config count=0 Wed Dec 16 20:01:00 IST 2026
+tuning best_config count=0 Wed Dec 16 20:01:31 IST 2026
+tuning best_config count=0 Wed Dec 16 20:02:01 IST 2026
+tuning best_config count=0 Wed Dec 16 20:02:31 IST 2026
+tuning best_config count=12 Wed Dec 16 20:03:01 IST 2026
+threshold sweep Wed Dec 16 20:03:01 IST 2026
+final training Wed Dec 16 20:04:54 IST 2026
+Bayesian kappa tuning Wed Dec 16 22:32:07 IST 2026
+validation references Wed Dec 16 22:53:57 IST 2026
+final full evaluation Wed Dec 16 22:58:23 IST 2026

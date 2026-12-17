@@ -122,7 +122,7 @@ def _states_equal(left, right) -> bool:
     if torch.is_tensor(left) and torch.is_tensor(right):
         return left.shape == right.shape and torch.equal(left.detach().cpu(), right.detach().cpu())
     if isinstance(left, tuple) and isinstance(right, tuple) and len(left) == len(right):
-        return all(_states_equal(item, other) for item, other in zip(left, right))
+        return all(_states_equal(item, other) for item, other in zip(left, right, strict=True))
     if isinstance(left, np.ndarray) and isinstance(right, np.ndarray):
         return left.shape == right.shape and np.array_equal(left, right)
     return left is right

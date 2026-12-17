@@ -17,15 +17,16 @@ from typing import Any
 import numpy as np
 import torch
 
-from turnip.agents.dqn import DQNPolicy, make_train_env as make_dqn_env
-from turnip.agents.ppo import PPOPolicy, make_train_env as make_ppo_env
+from turnip.agents.dqn import DQNPolicy
+from turnip.agents.dqn import make_train_env as make_dqn_env
+from turnip.agents.ppo import PPOPolicy
+from turnip.agents.ppo import make_train_env as make_ppo_env
 from turnip.agents.ppo_recurrent import (
     RecurrentPPOPolicy,
     assert_predict_integrity,
     load_recurrent_ppo,
 )
 from turnip.agents.trial_config import TrialConfig, read_json, validation_slice, write_json
-from turnip.agents.trial_eval import evaluate_validation
 from turnip.agents.trial_runner import (
     DQN_AFTER_UPDATE,
     DQN_NO_UPDATE,

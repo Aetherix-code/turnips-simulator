@@ -1,0 +1,18 @@
+# Recurrent PPO defaults. Values match turnip.agents.hyperparams.RecurrentPPOHyperparams.
+algorithm: ppo_recurrent
+defaults:
+  learning_rate: 0.0003
+  gamma: 1.0
+  gae_lambda: 0.95
+  n_steps: 128
+  batch_size: 64
+  net_arch: [64, 64]
+  ent_coef: 0.0
+  n_epochs: 10
+  clip_range: 0.2
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  lstm_hidden_size: 64
+  n_lstm_layers: 1
+  shared_lstm: false
+  enable_critic_lstm: true

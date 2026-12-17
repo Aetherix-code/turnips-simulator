@@ -1,0 +1,67 @@
+[
+  {
+    "prefix": 0,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0011863361871284547
+  },
+  {
+    "prefix": 1,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.000760783903100177
+  },
+  {
+    "prefix": 2,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0007953323127398694
+  },
+  {
+    "prefix": 3,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0005770728576879418
+  },
+  {
+    "prefix": 4,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0006603027236494253
+  },
+  {
+    "prefix": 5,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0007170640152954764
+  },
+  {
+    "prefix": 6,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0005074010287729924
+  },
+  {
+    "prefix": 7,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0007157444415969204
+  },
+  {
+    "prefix": 8,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 8.839123247450545e-05
+  },
+  {
+    "prefix": 9,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 2.1239065883578376e-05
+  },
+  {
+    "prefix": 10,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 8.344525189181683e-11
+  },
+  {
+    "prefix": 11,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0
+  },
+  {
+    "prefix": 12,
+    "n_pattern_events": 80000,
+    "expected_calibration_error": 0.0
+  }
+]

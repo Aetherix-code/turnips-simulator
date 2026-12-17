@@ -1,0 +1,14 @@
+# Bayesian B1 settings and the validation kappa search (spec section 5.2).
+kappa:
+  fallback: 0.9
+  grid_start: 0.7
+  grid_stop: 1.0
+  grid_step: 0.05
+n_trajectories: 512
+prediction_seed: 0
+purchase_sizing: false
+tuning_validation_episodes:
+  L0: 200
+  L1: 200
+  L2_4: 100
+  L2_12: 100

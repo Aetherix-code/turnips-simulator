@@ -241,7 +241,7 @@ class RecurrentPPOHyperparams(PPOHyperparams):
 
 @dataclass(frozen=True)
 class DQNHyperparams:
-    """Standard DQN settings. The target remains ``max(Q_target(next))``."""
+    """Double DQN settings. The target uses the online network's greedy action."""
 
     algorithm: ClassVar[str] = _DQN_ALGORITHM
     learning_rate: float = 1e-4

@@ -1,0 +1,17 @@
+[I 2026-12-16 19:40:33,969] A new study created in RDB with name: dqn_L0
+TRIAL 0 value=86890.26 seconds=85.4
+[I 2026-12-16 19:41:59,421] Trial 0 finished with value: 86890.264 and parameters: {'learning_rate': 0.0001, 'gamma': 1.0, 'buffer_size': 50000, 'batch_size': 64, 'target_update_interval': 1000, 'exploration_fraction': 0.3, 'exploration_final_eps': 0.05, 'train_freq': 4, 'net_arch': '[128, 128]'}. Best is trial 0 with value: 86890.264.
+TRIAL 1 value=29507.47 seconds=57.9
+[I 2026-12-16 19:42:57,318] Trial 1 finished with value: 29507.468 and parameters: {'learning_rate': 5.6115164153345e-05, 'gamma': 0.99, 'buffer_size': 157510, 'batch_size': 64, 'target_update_interval': 6103, 'exploration_fraction': 0.34044600469728353, 'exploration_final_eps': 0.0737265320016441, 'train_freq': 4, 'net_arch': '[64, 64]'}. Best is trial 0 with value: 86890.264.
+TRIAL 2 value=91734.54 seconds=213.3
+[I 2026-12-16 19:46:30,615] Trial 2 finished with value: 91734.536 and parameters: {'learning_rate': 2.3270677083837777e-05, 'gamma': 1.0, 'buffer_size': 73093, 'batch_size': 128, 'target_update_interval': 733, 'exploration_fraction': 0.2465447373174767, 'exploration_final_eps': 0.05104629857953324, 'train_freq': 1, 'net_arch': '[128, 128]'}. Best is trial 2 with value: 91734.536.
+TRIAL 3 value=92791.68 seconds=88.6
+[I 2026-12-16 19:47:59,265] Trial 3 finished with value: 92791.682 and parameters: {'learning_rate': 0.000164092867306479, 'gamma': 0.99, 'buffer_size': 790260, 'batch_size': 64, 'target_update_interval': 358, 'exploration_fraction': 0.37369321060486277, 'exploration_final_eps': 0.04961372443656412, 'train_freq': 4, 'net_arch': '[128, 128]'}. Best is trial 3 with value: 92791.682.
+TRIAL 4 value=86303.53 seconds=284.6
+[I 2026-12-16 19:52:43,910] Trial 4 finished with value: 86303.53 and parameters: {'learning_rate': 0.00021137059440645722, 'gamma': 1.0, 'buffer_size': 123997, 'batch_size': 128, 'target_update_interval': 7999, 'exploration_fraction': 0.45793094017105956, 'exploration_final_eps': 0.06381099809299767, 'train_freq': 1, 'net_arch': '[256, 256]'}. Best is trial 3 with value: 92791.682.
+TRIAL 5 value=91818.18 seconds=253.4
+[I 2026-12-16 19:56:57,309] Trial 5 finished with value: 91818.182 and parameters: {'learning_rate': 5.9890036722543034e-05, 'gamma': 1.0, 'buffer_size': 51700, 'batch_size': 128, 'target_update_interval': 4819, 'exploration_fraction': 0.12982025747190834, 'exploration_final_eps': 0.09881982429404657, 'train_freq': 1, 'net_arch': '[128, 128]'}. Best is trial 3 with value: 92791.682.
+TRIAL 6 value=92569.12 seconds=99.9
+[I 2026-12-16 19:58:37,230] Trial 6 finished with value: 92569.118 and parameters: {'learning_rate': 0.0002870875348195468, 'gamma': 0.99, 'buffer_size': 52110, 'batch_size': 128, 'target_update_interval': 846, 'exploration_fraction': 0.12542334011440945, 'exploration_final_eps': 0.0379884089544096, 'train_freq': 4, 'net_arch': '[128, 128]'}. Best is trial 3 with value: 92791.682.
+TRIAL 7 value=44219.80 seconds=100.8
+[I 2026-12-16 20:00:18,097] Trial 7 finished with value: 44219.796 and parameters: {'learning_rate': 1.7345566642360933e-05, 'gamma': 1.0, 'buffer_size': 132600, 'batch_size': 64, 'target_update_interval': 1209, 'exploration_fraction': 0.11016765069763808, 'exploration_final_eps': 0.019710228429397403, 'train_freq': 4, 'net_arch': '[256, 256]'}. Best is trial 3 with value: 92791.682.

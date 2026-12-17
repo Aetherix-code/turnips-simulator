@@ -1,0 +1,81 @@
+{
+  "expected_calibration_error": [
+    {
+      "expected_calibration_error": 0.0011863361871284547,
+      "n_pattern_events": 80000,
+      "prefix": 0
+    },
+    {
+      "expected_calibration_error": 0.000760783903100177,
+      "n_pattern_events": 80000,
+      "prefix": 1
+    },
+    {
+      "expected_calibration_error": 0.0007953323127398694,
+      "n_pattern_events": 80000,
+      "prefix": 2
+    },
+    {
+      "expected_calibration_error": 0.0005770728576879418,
+      "n_pattern_events": 80000,
+      "prefix": 3
+    },
+    {
+      "expected_calibration_error": 0.0006603027236494253,
+      "n_pattern_events": 80000,
+      "prefix": 4
+    },
+    {
+      "expected_calibration_error": 0.0007170640152954764,
+      "n_pattern_events": 80000,
+      "prefix": 5
+    },
+    {
+      "expected_calibration_error": 0.0005074010287729924,
+      "n_pattern_events": 80000,
+      "prefix": 6
+    },
+    {
+      "expected_calibration_error": 0.0007157444415969204,
+      "n_pattern_events": 80000,
+      "prefix": 7
+    },
+    {
+      "expected_calibration_error": 8.839123247450545e-05,
+      "n_pattern_events": 80000,
+      "prefix": 8
+    },
+    {
+      "expected_calibration_error": 2.1239065883578376e-05,
+      "n_pattern_events": 80000,
+      "prefix": 9
+    },
+    {
+      "expected_calibration_error": 8.344525189181683e-11,
+      "n_pattern_events": 80000,
+      "prefix": 10
+    },
+    {
+      "expected_calibration_error": 0.0,
+      "n_pattern_events": 80000,
+      "prefix": 11
+    },
+    {
+      "expected_calibration_error": 0.0,
+      "n_pattern_events": 80000,
+      "prefix": 12
+    }
+  ],
+  "max_expected_calibration_error": 0.0011863361871284547,
+  "n_bins": 10,
+  "n_weeks": 20000,
+  "pattern_frequencies": {
+    "0": 0.34865,
+    "1": 0.24615,
+    "2": 0.14715,
+    "3": 0.25805
+  },
+  "prefixes": 13,
+  "seed": 0,
+  "spacing": 0.0005
+}

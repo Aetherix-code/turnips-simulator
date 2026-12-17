@@ -1,0 +1,7 @@
+[I 2026-12-16 19:48:40,063] A new study created in RDB with name: ppo_recurrent_L2_12
+TRIAL 0 value=155000.00 seconds=298.7
+[I 2026-12-16 19:53:38,847] Trial 0 finished with value: 155000.0 and parameters: {'n_steps_batch': '256x64', 'learning_rate': 0.0003, 'n_epochs': 10, 'gamma': 1.0, 'gae_lambda': 0.95, 'clip_range': 0.2, 'ent_coef': 1e-08, 'vf_coef': 0.5, 'net_arch': '[64, 64]', 'lstm_hidden_size': 64, 'n_lstm_layers': 1, 'enable_critic_lstm': True}. Best is trial 0 with value: 155000.0.
+TRIAL 1 value=154125.31 seconds=242.2
+[I 2026-12-16 19:57:41,102] Trial 1 finished with value: 154125.31 and parameters: {'n_steps_batch': '256x128', 'learning_rate': 0.0005399484409787432, 'n_epochs': 13, 'gamma': 0.99, 'gae_lambda': 0.9969909852161994, 'clip_range': 0.26648852816008434, 'ent_coef': 3.0645998412411426e-07, 'vf_coef': 0.42727747704497043, 'net_arch': '[128, 128]', 'lstm_hidden_size': 32, 'n_lstm_layers': 1, 'enable_critic_lstm': False}. Best is trial 0 with value: 155000.0.
+TRIAL 2 value=129661.84 seconds=171.6
+[I 2026-12-16 20:00:32,763] Trial 2 finished with value: 129661.84 and parameters: {'n_steps_batch': '256x128', 'learning_rate': 2.1930485556643678e-05, 'n_epochs': 4, 'gamma': 1.0, 'gae_lambda': 0.9808397348116461, 'clip_range': 0.16092275383467414, 'ent_coef': 4.827305651975693e-08, 'vf_coef': 0.7789631185585097, 'net_arch': '[64, 64]', 'lstm_hidden_size': 128, 'n_lstm_layers': 2, 'enable_critic_lstm': False}. Best is trial 0 with value: 155000.0.

@@ -1,0 +1,47 @@
+{
+  "algorithm": "dqn",
+  "best_params": {
+    "batch_size": 128,
+    "buffer_size": 51700,
+    "exploration_final_eps": 0.09881982429404657,
+    "exploration_fraction": 0.12982025747190834,
+    "gamma": 1.0,
+    "learning_rate": 5.9890036722543034e-05,
+    "net_arch": "[128, 128]",
+    "target_update_interval": 4819,
+    "train_freq": 1
+  },
+  "effective": {
+    "algorithm": "dqn",
+    "batch_size": 128,
+    "buffer_size": 51700,
+    "exploration_final_eps": 0.09881982429404657,
+    "exploration_fraction": 0.12982025747190834,
+    "exploration_initial_eps": 1.0,
+    "gamma": 1.0,
+    "gradient_steps": 1,
+    "learning_rate": 5.9890036722543034e-05,
+    "learning_starts": 1000,
+    "net_arch": [
+      128,
+      128
+    ],
+    "target_update_interval": 4819,
+    "train_freq": 1
+  },
+  "level": "L2_12",
+  "n_trials": 50,
+  "n_trials_completed": 8,
+  "n_trials_planned": 50,
+  "n_trials_total": 9,
+  "n_validation_episodes": 100,
+  "obs_mode": "hist",
+  "primary_key": "mean_terminal_wealth",
+  "protocol": "direct",
+  "time_limited": true,
+  "training_seed": 42,
+  "trial_number": 5,
+  "trial_steps": 100000,
+  "value": 2474833.17,
+  "warmstart": true
+}

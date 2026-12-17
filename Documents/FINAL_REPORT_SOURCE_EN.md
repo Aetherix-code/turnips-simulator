@@ -1,5 +1,13 @@
 # Final Report Source (English)
 
+> **Superseded.** This file is the factual source for the earlier 500/200
+> pilot. The current full-spec experiment is documented in `report/report.pdf`
+> (editable source `report/report.docx`) and its tables live in
+> `results/eval/final_full_spec_20261216/tables/`. Statements below that say
+> Optuna tuning, L0, L2_12, five seeds, ablations, full-size testing, or Double
+> DQN were not part of the completed experiment describe that earlier phase
+> only; the final implementation has them. The pilot is retained for history.
+
 This file is a factual source for the course report. It is not the formatted 8–20 page report. Every number below was read from a saved artifact. Paths are relative to the repository root.
 
 The experimental phase is finished. This document does not request more training or more evaluation.

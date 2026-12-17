@@ -23,8 +23,8 @@ from stable_baselines3.common.callbacks import BaseCallback
 
 from turnip.agents.curriculum import optimizer_signature, policy_signature
 from turnip.agents.ppo import (
-    PPOPolicy,
     TRAIN_METRIC_KEYS,
+    PPOPolicy,
     action_probabilities,
     build_ppo,
     due_milestones,

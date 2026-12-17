@@ -1,0 +1,15 @@
+# Search ranges from section 5.4 of the implementation spec.
+# batch_size is sampled from divisors of n_steps by turnip.tune; the list here
+# records the full allowed set.
+algorithm: ppo
+search_space:
+  learning_rate: {type: float, low: 0.00001, high: 0.001, log: true}
+  n_steps: {type: categorical, choices: [64, 128, 256, 512]}
+  batch_size: {type: categorical, choices: [64, 128, 256, 512]}
+  n_epochs: {type: int, low: 3, high: 20}
+  gamma: {type: categorical, choices: [0.99, 1.0]}
+  gae_lambda: {type: float, low: 0.9, high: 1.0}
+  clip_range: {type: float, low: 0.1, high: 0.3}
+  ent_coef: {type: float, low: 0.00000001, high: 0.1, log: true}
+  vf_coef: {type: float, low: 0.3, high: 1.0}
+  net_arch: {type: categorical, choices: [[64, 64], [128, 128]]}

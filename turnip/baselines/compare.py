@@ -66,7 +66,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--theta-start", type=float, default=1.0)
     parser.add_argument("--theta-stop", type=float, default=3.0)
-    parser.add_argument("--theta-step", type=float, default=0.1)
+    parser.add_argument("--theta-step", type=float, default=0.05)
     parser.add_argument("--out", type=Path, default=None, help="prefix of the CSV outputs")
     parser.add_argument("--seed", type=int, default=0, help="seed of the random baseline")
     args = parser.parse_args(argv)

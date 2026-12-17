@@ -1,0 +1,46 @@
+{
+  "algorithm": "ppo",
+  "best_params": {
+    "clip_range": 0.27262068517511867,
+    "ent_coef": 0.0002307208737809897,
+    "gae_lambda": 0.911586905952513,
+    "gamma": 1.0,
+    "learning_rate": 0.0002870875348195468,
+    "n_epochs": 16,
+    "n_steps_batch": "256x128",
+    "net_arch": "[128, 128]",
+    "vf_coef": 0.5316286173968544
+  },
+  "effective": {
+    "algorithm": "ppo",
+    "batch_size": 128,
+    "clip_range": 0.27262068517511867,
+    "ent_coef": 0.0002307208737809897,
+    "gae_lambda": 0.911586905952513,
+    "gamma": 1.0,
+    "learning_rate": 0.0002870875348195468,
+    "max_grad_norm": 0.5,
+    "n_epochs": 16,
+    "n_steps": 256,
+    "net_arch": [
+      128,
+      128
+    ],
+    "vf_coef": 0.5316286173968544
+  },
+  "level": "L2_12",
+  "n_trials": 50,
+  "n_trials_completed": 30,
+  "n_trials_planned": 50,
+  "n_trials_total": 31,
+  "n_validation_episodes": 100,
+  "obs_mode": "min",
+  "primary_key": "mean_terminal_wealth",
+  "protocol": "direct",
+  "time_limited": true,
+  "training_seed": 42,
+  "trial_number": 5,
+  "trial_steps": 100000,
+  "value": 11373160.85,
+  "warmstart": true
+}

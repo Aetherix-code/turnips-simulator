@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 import time
 import traceback
 from pathlib import Path
@@ -20,7 +19,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import torch
 from sb3_contrib import RecurrentPPO
 from stable_baselines3 import DQN, PPO
 
@@ -975,7 +973,7 @@ def _figures() -> None:
 
     aggregate = read_json(ROOT / "tables" / "across_seeds.json")["groups"]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.8))
-    for ax, level in zip(axes, ("L1", "L2")):
+    for ax, level in zip(axes, ("L1", "L2"), strict=True):
         rows = [row for row in aggregate if row["level"] == level]
         means = [row["mean_across_seeds"] for row in rows]
         errors = [row["sample_sd_across_seeds"] for row in rows]
@@ -1075,7 +1073,7 @@ def _figures() -> None:
         )["metrics"]["mean_terminal_wealth"]
     )
     fig, axes = plt.subplots(2, 2, figsize=(11, 8))
-    for ax, (title, items) in zip(axes.ravel(), hyper_groups):
+    for ax, (title, items) in zip(axes.ravel(), hyper_groups, strict=True):
         values = []
         for _label, path, _candidate in items:
             if path is None:

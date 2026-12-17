@@ -19,7 +19,7 @@ import pandas as pd
 import torch
 
 from turnip.agents.hyperparams import PPOHyperparams
-from turnip.agents.ppo import PPOPolicy, TRAIN_METRIC_KEYS, action_probabilities, make_train_env
+from turnip.agents.ppo import TRAIN_METRIC_KEYS, PPOPolicy, action_probabilities, make_train_env
 from turnip.agents.trial_config import (
     TrialConfig,
     effective_hyperparams,

@@ -24,7 +24,9 @@ stay at its floor and Sunday purchases would barely be tried.
   ``_n_updates`` is not cleared, so the logged total keeps growing.
   ``load`` does reseed the RNGs with the saved seed.
 
-This is still standard DQN. The target remains ``max(Q_target(next))``.
+The loaded object is a Double DQN: its target is
+``Q_target(next, argmax_a Q_online(next, a))``. The transfer keeps the online
+network, target network, and Adam state.
 """
 
 from __future__ import annotations
@@ -126,7 +128,9 @@ def reset_replay_buffer(model: DQN) -> None:
 
 def load_for_transfer(path: Path, env: TurnipEnv) -> DQN:
     """Load a saved DQN onto ``env`` without reading a replay-buffer file."""
-    return DQN.load(zip_path(path), env=env, device="cpu")
+    from turnip.agents.double_dqn import DoubleDQN
+
+    return DoubleDQN.load(zip_path(path), env=env, device="cpu")
 
 
 def finetune_unrestricted(

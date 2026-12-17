@@ -6,7 +6,6 @@ sequentially. A failed training run is recorded and is not restarted.
 
 from __future__ import annotations
 
-import json
 import math
 import shutil
 import sys
@@ -26,9 +25,17 @@ from turnip.agents.dqn import DQNPolicy, build_dqn
 from turnip.agents.dqn import make_train_env as make_dqn_env
 from turnip.agents.dqn_curriculum import (
     finetune_unrestricted,
+)
+from turnip.agents.dqn_curriculum import (
     load_for_transfer as load_dqn_for_transfer,
+)
+from turnip.agents.dqn_curriculum import (
     make_selling_env as make_dqn_selling_env,
+)
+from turnip.agents.dqn_curriculum import (
     optimizer_signature as dqn_optimizer_signature,
+)
+from turnip.agents.dqn_curriculum import (
     states_equal as dqn_states_equal,
 )
 from turnip.agents.hyperparams import (
@@ -47,6 +54,8 @@ from turnip.agents.ppo_recurrent import (
 )
 from turnip.agents.ppo_recurrent_curriculum import (
     load_for_transfer as load_recurrent_for_transfer,
+)
+from turnip.agents.ppo_recurrent_curriculum import (
     optimizer_matches,
     policy_matches,
     prepare_continuation,

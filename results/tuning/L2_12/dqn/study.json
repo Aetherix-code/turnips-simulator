@@ -1,0 +1,348 @@
+[
+  {
+    "number": 0,
+    "params": {
+      "batch_size": 64,
+      "buffer_size": 50000,
+      "exploration_final_eps": 0.05,
+      "exploration_fraction": 0.3,
+      "gamma": 1.0,
+      "learning_rate": 0.0003,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 1000,
+      "train_freq": 4
+    },
+    "seconds": 89.963772,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "exploration_final_eps": 0.05,
+        "exploration_fraction": 0.3,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 1000,
+        "train_freq": 4
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 89.92808945896104
+    },
+    "value": 1760360.72
+  },
+  {
+    "number": 1,
+    "params": {
+      "batch_size": 64,
+      "buffer_size": 157510,
+      "exploration_final_eps": 0.0737265320016441,
+      "exploration_fraction": 0.34044600469728353,
+      "gamma": 0.99,
+      "learning_rate": 5.6115164153345e-05,
+      "net_arch": "[64, 64]",
+      "target_update_interval": 6103,
+      "train_freq": 4
+    },
+    "seconds": 59.314526,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 157510,
+        "exploration_final_eps": 0.0737265320016441,
+        "exploration_fraction": 0.34044600469728353,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 5.6115164153345e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          64,
+          64
+        ],
+        "target_update_interval": 6103,
+        "train_freq": 4
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 59.295419041998684
+    },
+    "value": 155000.0
+  },
+  {
+    "number": 2,
+    "params": {
+      "batch_size": 128,
+      "buffer_size": 73093,
+      "exploration_final_eps": 0.05104629857953324,
+      "exploration_fraction": 0.2465447373174767,
+      "gamma": 1.0,
+      "learning_rate": 2.3270677083837777e-05,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 733,
+      "train_freq": 1
+    },
+    "seconds": 232.761102,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 73093,
+        "exploration_final_eps": 0.05104629857953324,
+        "exploration_fraction": 0.2465447373174767,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 2.3270677083837777e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 733,
+        "train_freq": 1
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 232.74014699994586
+    },
+    "value": 477367.57
+  },
+  {
+    "number": 3,
+    "params": {
+      "batch_size": 64,
+      "buffer_size": 790260,
+      "exploration_final_eps": 0.04961372443656412,
+      "exploration_fraction": 0.37369321060486277,
+      "gamma": 0.99,
+      "learning_rate": 0.000164092867306479,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 358,
+      "train_freq": 4
+    },
+    "seconds": 79.552907,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 790260,
+        "exploration_final_eps": 0.04961372443656412,
+        "exploration_fraction": 0.37369321060486277,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.000164092867306479,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 358,
+        "train_freq": 4
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 79.50240079197101
+    },
+    "value": 555407.17
+  },
+  {
+    "number": 4,
+    "params": {
+      "batch_size": 128,
+      "buffer_size": 123997,
+      "exploration_final_eps": 0.06381099809299767,
+      "exploration_fraction": 0.45793094017105956,
+      "gamma": 1.0,
+      "learning_rate": 0.00021137059440645722,
+      "net_arch": "[256, 256]",
+      "target_update_interval": 7999,
+      "train_freq": 1
+    },
+    "seconds": 308.859568,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 123997,
+        "exploration_final_eps": 0.06381099809299767,
+        "exploration_fraction": 0.45793094017105956,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.00021137059440645722,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 7999,
+        "train_freq": 1
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 308.82830766704865
+    },
+    "value": 1012186.49
+  },
+  {
+    "number": 5,
+    "params": {
+      "batch_size": 128,
+      "buffer_size": 51700,
+      "exploration_final_eps": 0.09881982429404657,
+      "exploration_fraction": 0.12982025747190834,
+      "gamma": 1.0,
+      "learning_rate": 5.9890036722543034e-05,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 4819,
+      "train_freq": 1
+    },
+    "seconds": 272.000239,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 51700,
+        "exploration_final_eps": 0.09881982429404657,
+        "exploration_fraction": 0.12982025747190834,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 5.9890036722543034e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 4819,
+        "train_freq": 1
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 271.9781385830138
+    },
+    "value": 2474833.17
+  },
+  {
+    "number": 6,
+    "params": {
+      "batch_size": 128,
+      "buffer_size": 52110,
+      "exploration_final_eps": 0.0379884089544096,
+      "exploration_fraction": 0.12542334011440945,
+      "gamma": 0.99,
+      "learning_rate": 0.0002870875348195468,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 846,
+      "train_freq": 4
+    },
+    "seconds": 93.578805,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 52110,
+        "exploration_final_eps": 0.0379884089544096,
+        "exploration_fraction": 0.12542334011440945,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0002870875348195468,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 846,
+        "train_freq": 4
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 93.55877016694285
+    },
+    "value": 2444038.93
+  },
+  {
+    "number": 7,
+    "params": {
+      "batch_size": 64,
+      "buffer_size": 132600,
+      "exploration_final_eps": 0.019710228429397403,
+      "exploration_fraction": 0.11016765069763808,
+      "gamma": 1.0,
+      "learning_rate": 1.7345566642360933e-05,
+      "net_arch": "[256, 256]",
+      "target_update_interval": 1209,
+      "train_freq": 4
+    },
+    "seconds": 123.635305,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 100000,
+      "effective_hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 132600,
+        "exploration_final_eps": 0.019710228429397403,
+        "exploration_fraction": 0.11016765069763808,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 1.7345566642360933e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1209,
+        "train_freq": 4
+      },
+      "obs_mode": "hist",
+      "protocol": "direct",
+      "runtime_seconds": 123.61040112492628
+    },
+    "value": 153746.07
+  },
+  {
+    "number": 8,
+    "params": {
+      "batch_size": 128,
+      "buffer_size": 28680,
+      "exploration_final_eps": 0.06700633808593812,
+      "exploration_fraction": 0.4232481518257668,
+      "gamma": 1.0,
+      "learning_rate": 3.151987295193886e-05,
+      "net_arch": "[128, 128]",
+      "target_update_interval": 7715,
+      "train_freq": 1
+    },
+    "seconds": 84.715293,
+    "state": "TrialState.FAIL",
+    "user_attrs": {},
+    "value": null
+  }
+]

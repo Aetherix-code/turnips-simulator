@@ -66,20 +66,36 @@ TRAIN_METRIC_KEYS: tuple[str, ...] = (
 )
 
 
-def make_train_env(level: str = "L1", *, obs_mode: str | None = None) -> TurnipEnv:
-    """Online training environment for one-week L1 or four-week L2.
+def make_train_env(
+    level: str = "L1",
+    *,
+    obs_mode: str | None = None,
+    belief_provider=None,
+    seed: int | None = None,
+) -> TurnipEnv:
+    """Online training environment for L0, L1, L2 (4 weeks), or L2 (12 weeks).
 
-    Parameters come from ``configs/env.yaml`` (``L1`` or ``L2_4``). ``obs_mode``
-    replaces the configured observation when an algorithm needs another view.
+    Parameters come from ``configs/env.yaml`` (``L0``, ``L1``, ``L2_4``,
+    ``L2_12``). ``"L2"`` is an alias for ``L2_4``. ``obs_mode`` replaces the
+    configured observation when an algorithm needs another view.
+    ``belief_provider`` is forwarded for the ``belief`` observation ablation.
     ``reset`` draws new weeks; it does not replay a saved set.
     """
-    keys = {"L1": "L1", "L2": "L2_4"}
+    keys = {
+        "L0": "L0",
+        "L1": "L1",
+        "L2": "L2_4",
+        "L2_4": "L2_4",
+        "L2_12": "L2_12",
+    }
     if level not in keys:
-        raise ValueError(f"training level must be 'L1' or 'L2', got {level!r}")
+        raise ValueError(
+            f"training level must be one of {sorted(keys)}, got {level!r}"
+        )
     config = env_config_for(keys[level])
     if obs_mode is not None:
         config = replace(config, obs_mode=obs_mode)
-    return config.to_env()
+    return config.to_env(seed=seed, belief_provider=belief_provider)
 
 
 def build_ppo(
