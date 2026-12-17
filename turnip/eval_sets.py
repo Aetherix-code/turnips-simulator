@@ -35,7 +35,8 @@ from turnip.price_generator import (
 
 #: Disjoint seed ranges per split. Train seeds are for *learning*; the
 #: validation split is for tuning, the test split only for the final report.
-SPLIT_SEEDS: dict[str, int] = {"train": 1_000, "validation": 2_000, "test": 9_001}
+#: The test seed was 9001 for versions 1 and 2; version 3 uses unseen weeks.
+SPLIT_SEEDS: dict[str, int] = {"train": 1_000, "validation": 2_000, "test": 7_301}
 
 DEFAULT_N_EPISODES: dict[str, int] = {"L0": 10_000, "L1": 10_000, "L2": 2_000}
 

@@ -17,6 +17,7 @@ step() {
 }
 
 step tuning scripts/tune_all.py --workers "$WORKERS"
+step selection scripts/select_configs.py --workers "$WORKERS"
 step threshold_sweep scripts/threshold_sweep.py
 step training scripts/train_all.py --phase all --workers "$WORKERS"
 step kappa -m turnip.bayes.tune_kappa --workers "$WORKERS"

@@ -28,7 +28,9 @@ CURVE_EVERY = 20_000
 
 
 def _best_config(level: str, algorithm: str) -> dict[str, Any]:
-    path = TUNING / level / algorithm / "best_config.json"
+    path = TUNING / level / algorithm / "selected_config.json"
+    if not path.exists():  # written by select_configs.py
+        path = TUNING / level / algorithm / "best_config.json"
     if not path.exists():
         raise FileNotFoundError(f"missing tuning result {path}")
     return json.loads(path.read_text(encoding="utf-8"))

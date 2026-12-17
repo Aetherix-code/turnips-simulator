@@ -23,3 +23,6 @@ tensorboard/
 
 # macOS
 .DS_Store
+
+# Final and ablation checkpoints are small and kept, so a clone can evaluate.
+!results/train/**/model.zip
