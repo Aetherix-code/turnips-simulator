@@ -4,9 +4,9 @@ A reinforcement-learning project on the *Animal Crossing: New Horizons* turnip m
 
 The agent decides how many turnips to buy on Sunday and when to sell them across twelve selling slots, Monday morning through Saturday afternoon. The week's price pattern is hidden, and unsold turnips spoil after Saturday afternoon. Learned policies are compared with a threshold rule, a Bayesian filter that knows the price rules, and a privileged hindsight policy that sees future prices.
 
-The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 2) are in `results/final/`. The first full run (version 1) and earlier pilots are kept under `archive/`. **The report and slides in `report/` describe version 1 and do not match the current results.**
+The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 3) are in `results/final/`. Versions 1 and 2 and earlier pilots are kept under `archive/`. **The report and slides in `report/` describe version 1 and do not match the current results.**
 
-Reading the saved results does not require training or tuning. The commands below are for reproducing the final run or starting new experiments. Model files are not in git, so evaluation needs training first.
+Reading the saved results does not require training or tuning. The commands below are for reproducing the final run or starting new experiments. The final and ablation model checkpoints are in git under `results/train/`.
 
 ## Project summary
 
@@ -17,7 +17,7 @@ Two horizons are reported:
 - **Week level (L0, L1).** One week. The primary metric is mean weekly trading profit. L0 reveals the hidden pattern and is a sanity level.
 - **Multi-week (L2_4, L2_12).** Four or twelve consecutive weeks. Wealth and the pattern transition carry across weeks. The primary metric is mean terminal wealth; trading profit is reported separately as terminal wealth minus the 100,000 starting cash minus external income.
 
-The repository contains the simulator and its validation checks, the reference policies, Double DQN, memoryless PPO and Recurrent PPO, Optuna tuning and its saved studies, Bayesian kappa tuning and calibration/ABC validation, a threshold sweep, five-seed final training, full-size held-out test evaluation, paired bootstrap analysis, and L1 observation ablations.
+The repository contains the simulator and its validation checks, the reference policies, Double DQN, memoryless PPO and Recurrent PPO, Optuna tuning and its saved studies, Bayesian kappa tuning and calibration/ABC validation, a threshold sweep, multi-seed configuration selection, five-seed final training, full-size held-out test evaluation, paired bootstrap analysis, and L1 observation ablations.
 
 ## Simulator and validation
 
@@ -33,7 +33,7 @@ The generator follows the reverse-engineered game procedure: Ninji's reverse eng
 
 - **Reference check (`turnip/reference_check.py`, Gate 1).** On 200,000 generated weeks (default seed 12345), it checks the per-slot mean price-to-base ratios, the hindsight bound, the share of weeks with a price of at least twice the base, the fixed-Wednesday rule, the best threshold rule, the stationary pattern frequencies, the transition-row sums, the maximum price ceiling, monotonicity of the constantly-decreasing pattern, and that the environment, policies, and metrics reproduce the analytic values on a fixed evaluation set. Ratio checks use tolerance ±0.02 (stationary shares ±0.006; best theta ±0.1; environment consistency 1e-6). Run with `make reference` or `.venv/bin/python -m turnip.reference_check`.
 - **Pytest suite (`tests/`).** Covers generator invariants, Gymnasium `check_env`, determinism, L0/L1/L2 environments, observations, evaluation sets, metrics, baselines, the Bayesian filter and policy, Double DQN and PPO wrappers, tuning-sampling rules, and the spec extensions. Run with `make test`.
-- **Fixed splits.** Scenario sets are built deterministically from disjoint split bases: train 1000, validation 2000, test 9001. A scenario seed is `split_base * 100 + n_weeks`; for example test seeds are 900101 (L0/L1), 900104 (L2, 4 weeks) and 900112 (L2, 12 weeks), and validation seeds are 200001, 200004 and 200012. Every policy is evaluated on the same fixed episodes (common random numbers).
+- **Fixed splits.** Scenario sets are built deterministically from disjoint split bases: train 1000, validation 2000, test 7301 (versions 1 and 2 used 9001). A scenario seed is `split_base * 100 + n_weeks`; for example test seeds are 730101 (L0/L1), 730104 (L2, 4 weeks) and 730112 (L2, 12 weeks), and validation seeds are 200001, 200004 and 200012. Every policy is evaluated on the same fixed episodes (common random numbers).
 - **Bayesian filter validation.** Calibration over 20,000 weeks and an ABC comparison, plus a unit test that the posterior is sharp after a full week; see [Bayesian kappa, calibration, and ABC](#bayesian-kappa-calibration-and-abc).
 
 ## Levels
@@ -55,9 +55,9 @@ Report keys are `L0`, `L1`, `L2_4` and `L2_12`; they are the keys in `configs/en
 
 ### RL agents
 
-- **Double DQN** (`turnip/agents/double_dqn.py`, `dqn.py`). A subclass of Stable-Baselines3 `DQN` whose bootstrap target is `y = r + gamma * Q_target(s', argmax_a Q_online(s', a))`: the online network selects the next action and the target network evaluates it. The replay buffer, target network, epsilon-greedy decay, Huber loss, Adam, and target update interval remain the library implementations. The main observation is `hist`; `min` is an ablation. Tuned gamma is 0.99 on L0/L1 and 1.0 on L2.
+- **Double DQN** (`turnip/agents/double_dqn.py`, `dqn.py`). A subclass of Stable-Baselines3 `DQN` whose bootstrap target is `y = r + gamma * Q_target(s', argmax_a Q_online(s', a))`: the online network selects the next action and the target network evaluates it. The replay buffer, target network, epsilon-greedy decay, Huber loss, Adam, and target update interval remain the library implementations. The main observation is `hist`; `min` is an ablation. The selected gamma is 0.99 on L0, L1 and L2_4 and 1.0 on L2_12.
 - **Memoryless PPO** (`turnip/agents/ppo.py`). Stable-Baselines3 `PPO` with `MlpPolicy` and the `min` observation.
-- **Recurrent PPO** (`turnip/agents/ppo_recurrent.py`). `sb3_contrib.RecurrentPPO` with `MlpLstmPolicy` and the same `min` observation as memoryless PPO. LSTM hidden size, layer count, and the critic-LSTM switch are tuned; the tuned configurations are saved in each `best_config.json`. The recurrent state is reset at the start of an episode and carried across week boundaries inside an L2 episode. Save/load includes a predict-integrity guard.
+- **Recurrent PPO** (`turnip/agents/ppo_recurrent.py`). `sb3_contrib.RecurrentPPO` with `MlpLstmPolicy` and the same `min` observation as memoryless PPO. LSTM hidden size, layer count, and the critic-LSTM switch are tuned; the tuned configurations are saved in each `selected_config.json`. The recurrent state is reset at the start of an episode and carried across week boundaries inside an L2 episode. Save/load includes a predict-integrity guard.
 
 Training runs use CPU, one environment, and one torch thread. Evaluation uses deterministic actions (`predict(..., deterministic=True)`), and the recurrent state is reset at the start of each evaluation episode. Each worker replays one episode at a time; the final runner parallelizes across policies and Bayesian chunks with worker processes.
 
@@ -94,14 +94,14 @@ The reported training uses `risk_mode=neutral` and a step reward of `delta_bells
 
 `sum of rewards * B0 = terminal wealth - B0 - income`
 
-A `log` reward mode (weekly log-return on wealth) exists in the environment but was not the final training objective. Gamma was tuned over `{0.99, 1.0}`: the selected DQN configurations use 0.99 on L0 and L1 and 1.0 on L2; all PPO and Recurrent PPO runs use 1.0.
+A `log` reward mode (weekly log-return on wealth) exists in the environment but was not the final training objective. Gamma was tuned over `{0.99, 1.0}`: the selected DQN configurations use 0.99 on L0, L1 and L2_4 and 1.0 on L2_12; all PPO and Recurrent PPO runs use 1.0.
 
 ## Full experiment protocol
 
 `scripts/run_pipeline.sh` runs the whole experiment. All numbers below come from `results/final/tables/`.
 
-- **Final training.** 4 levels × 3 algorithms × 5 training seeds (42–46) = 60 runs from the tuned configurations. Every level uses a two-stage curriculum of equal halves (selling-only, then unrestricted): 200,000 steps in total, 100,000 on L0. PPO step counters round up to a whole rollout. Outputs are in `results/train/final/<level>/<algorithm>/seed<seed>/`.
-- **Held-out test.** L0 and L1: 10,000 weeks; L2_4 and L2_12: 2,000 episodes. Evaluation is deterministic and every policy replays the same episodes (scenario seeds 900101, 900104, 900112). Before evaluating, the runner writes a manifest with policy specs, model hashes, test sizes and bootstrap settings.
+- **Final training.** 4 levels × 3 algorithms × 5 training seeds (42–46) = 60 runs from the selected configurations (see [Configuration selection](#configuration-selection)). Every level uses a two-stage curriculum of equal halves (selling-only, then unrestricted): 200,000 steps in total, 100,000 on L0. PPO step counters round up to a whole rollout. Outputs are in `results/train/final/<level>/<algorithm>/seed<seed>/`.
+- **Held-out test.** L0 and L1: 10,000 weeks; L2_4 and L2_12: 2,000 episodes. Evaluation is deterministic and every policy replays the same episodes (scenario seeds 730101, 730104, 730112). Before evaluating, the runner writes a manifest with policy specs, model hashes, test sizes and bootstrap settings.
 - **References on the test.** Random, hindsight, all 12 fixed-slot policies, the threshold rule, and the Bayesian policy (`bayesian_known` on L0, B1 on L1, A and B on L2).
 - **Metrics and inference.** Mean, median, SD, losing-episode share, CVaR 5%, purchase frequency, ROI, ratios to the Bayesian and hindsight references, and paired episode differences with 95% bootstrap intervals (2,000 resamples). Learning efficiency is the first step at which a validation curve reaches 95% of its own final value and of the Bayesian validation value.
 - **Checks written by analysis.** `ordering_check.json` (`random < best fixed < threshold <= Bayesian < hindsight` holds on every level) and `gate2_checks.json`.
@@ -112,24 +112,35 @@ Each RL cell is the mean over five training seeds of the test mean, with the mea
 
 | Policy | L0 | L1 | L2_4 | L2_12 |
 | --- | --- | --- | --- | --- |
-| Double DQN | 87,309 (35,810) | 89,110 (38,342) | 678,345 (480,353) | 4,723,081 (2,315,172) |
-| PPO | 73,152 (31,240) | 63,232 (31,270) | 449,297 (308,907) | 2,430,642 (1,708,642) |
-| Recurrent PPO | 95,027 (39,711) | 45,909 (27,713) | 629,139 (400,990) | 9,738,161 (4,603,183) |
-| Threshold 2.0 | 55,108 | 55,108 | 384,880 | 2,566,756 |
-| Bayesian | 101,849 | 97,320 | 1,240,316 | 122,307,912 |
-| Hindsight (privileged) | 102,848 | 102,848 | 1,444,958 | 201,484,675 |
+| Double DQN | 85,846 (35,344) | 86,428 (37,596) | 662,477 (491,814) | 8,601,871 (4,650,870) |
+| PPO | 76,810 (35,148) | 61,265 (30,708) | 452,900 (281,846) | 2,401,292 (1,608,192) |
+| Recurrent PPO | 91,868 (39,133) | 59,278 (31,771) | 596,675 (392,397) | 9,758,084 (4,631,341) |
+| Threshold 2.0 | 52,442 | 52,442 | 352,345 | 3,920,655 |
+| Bayesian | 99,180 | 94,573 | 1,158,290 | 141,728,026 |
+| Hindsight (privileged) | 100,303 | 100,303 | 1,354,386 | 226,042,775 |
 
-- **L0 sanity check.** Ratios to the known-pattern Bayesian policy: Recurrent PPO 93%, DQN 86%, PPO 72%. PPO misses the 80% target because seed 45 earns only 4,129; its other seeds earn 87,110–95,458.
-- **L1.** DQN reaches 92% of the Bayesian policy and beats the threshold rule by 34,001 [33,046, 34,947]. Recurrent PPO does **not** beat memoryless PPO (difference −17,323 [−18,320, −16,317]): seed 45 never buys.
-- **L2.** Every seed of every algorithm buys. DQN leads on four weeks and Recurrent PPO on twelve. All agents stay far below the Bayesian policy, especially over twelve weeks. PPO on L2_12 averages slightly below the threshold rule.
-- **L2 medians.** Wealth compounds without an inventory limit, so means are dominated by rare large episodes (Bayesian B on L2_12: mean 122M, median 36M).
-- **Ablations (L1, seeds 42–44, paired differences).** PPO+`hist` − PPO = +13,974 [13,252, 14,730]; DQN `min` − DQN `hist` = −59,157 [−60,717, −57,638]; PPO+`belief` − PPO = +27,837 [27,020, 28,683]; DQN `belief` − DQN `hist` = −21,599 [−22,644, −20,562].
+- **L0 sanity check.** Ratios to the known-pattern Bayesian policy: Recurrent PPO 93%, DQN 87%, PPO 77%. PPO misses the 80% target because seed 44 earns only 21,221; its other seeds earn 90,323–91,513.
+- **L1.** DQN reaches 91% of the Bayesian policy and beats the threshold rule by 33,987 [32,966, 34,906]. Recurrent PPO does **not** beat memoryless PPO (difference −1,987 [−2,666, −1,338]).
+- **L2.** Every seed of every algorithm buys. DQN leads on four weeks and Recurrent PPO on twelve. All agents stay far below the Bayesian policy, especially over twelve weeks. PPO on L2_12 averages below the threshold rule (difference −1,519,363 [−4,057,751, −28,250]).
+- **L2 medians.** Wealth compounds without an inventory limit, so means are dominated by rare large episodes (Bayesian B on L2_12: mean 142M, median 37M).
+- **Ablations (L1, seeds 42–44, paired differences).** PPO+`hist` − PPO = +14,050 [13,333, 14,786]; DQN `min` − DQN `hist` = −57,742 [−59,236, −56,180]; PPO+`belief` − PPO = +26,744 [25,938, 27,630]; DQN `belief` − DQN `hist` = −21,026 [−22,028, −19,972].
 
-### What changed from version 1
+### What changed between versions
 
-The first run (`archive/v1/`) was reviewed and these were fixed: L2 now uses the curriculum (in version 1 most L2 PPO seeds never bought); all 12 tuning studies reached 50 trials; the belief feature is now a price ratio (it was clipped to a constant); the L0 Bayesian reference receives the known pattern; kappa is searched up to 1.10.
+- **Version 2** fixed problems found in a review of version 1 (`archive/v1/`): L2 uses the curriculum (in version 1 most L2 PPO seeds never bought); all 12 tuning studies reached 50 trials; the belief feature is now a price ratio; the L0 Bayesian reference receives the known pattern; kappa is searched up to 1.10. Version 2 is in `archive/v2/`.
+- **Version 3** adds [configuration selection](#configuration-selection) on three seeds with the full training budget, evaluates on test weeks that no earlier version or pilot used (split 7301), and commits the model checkpoints. The Bayesian filter was also made faster, without changing its outputs.
 
-**The test set is not fresh for version 2.** Version 1 was already evaluated on it, and the fixes were prompted partly by those results. The curriculum choice was checked on validation episodes and tuning used validation only, but the version 2 numbers should be read with this in mind. Longer tuning did not help everywhere: Recurrent PPO on L1 fell from 78,801 to 45,909. A possible cause, not tested, is that its 20,000-step trials do not predict 200,000-step behaviour.
+The changes in version 3 were prompted by the version 2 test results, but selection uses validation only and the test weeks are new.
+
+Each agent as a share of the Bayesian policy, version 2 → version 3. The two versions use different test weeks, so read this as approximate:
+
+| Agent | L0 | L1 | L2_4 | L2_12 |
+| --- | --- | --- | --- | --- |
+| Double DQN | 86% → 87% | 92% → 91% | 55% → 57% | 3.9% → 6.1% |
+| PPO | 72% → 77% | 65% → 65% | 36% → 39% | 2.0% → 1.7% |
+| Recurrent PPO | 93% → 93% | 47% → 63% | 51% → 52% | 8.0% → 6.9% |
+
+The clearest gain is Recurrent PPO on L1, where all five seeds now buy. Selection did not help everywhere.
 
 ### Ablations
 
@@ -156,6 +167,10 @@ Each of the 12 level × algorithm combinations has an Optuna TPE study with **50
 - Interrupted or crashed trials are recorded as failed and do not count towards 50.
 
 Studies are in `results/tuning/<level>/<algorithm>/`.
+
+### Configuration selection
+
+A tuning trial uses one seed and, for most algorithms, a shorter budget than final training. `scripts/select_configs.py` therefore retrains the three best distinct trials of each study with the final budget and curriculum on seeds 47, 48 and 49 (108 runs), and scores them on validation (2,000 weeks on L0/L1, 500 episodes on L2). The configuration with the highest mean over the three seeds is written to `selected_config.json` and used for final training; it differs from the study's best trial in 8 of the 12 cases. The test split is not read. Runs are saved in `results/selection/`.
 
 ## Bayesian kappa, calibration, and ABC
 
@@ -196,13 +211,13 @@ If you are not using `make`:
 
 ## Reproducing experiments
 
-Full pipeline (tuning → threshold sweep → training → kappa → validation references → evaluation → analysis):
+Full pipeline (tuning → configuration selection → threshold sweep → training → kappa → validation references → evaluation → analysis):
 
 ```bash
 make pipeline
 ```
 
-It took about five to six hours on an 8-core laptop. `WORKERS` sets the number of processes (default 8). Tuning resumes, and finished training runs and evaluations are skipped, so it is safe to run again. Because the 50-trial studies are committed, a clone skips tuning; to tune from scratch, move `results/tuning/` away first. A clone has no model files, so it retrains; it still reuses the saved evaluation results unless you also move `results/final/` away. To retrain in this checkout, move `results/train/` and `results/final/` away. On a small disk, `bash scripts/disk_guard.sh 3000 bash scripts/run_pipeline.sh` stops the run if free space drops below 3,000 MB. Logs are in `results/final/logs/`.
+With the saved studies, the version 3 run took 2 h 40 min on an 8-core laptop with `WORKERS=6` (about 1 h selection, 45 min training, 45 min evaluation); tuning from scratch takes additional hours. `WORKERS` sets the number of processes (default 8). Tuning resumes, and finished selection runs, training runs and evaluations are skipped, so it is safe to run again. The studies, selection runs, models and results are committed, so a clone skips them; to recompute a stage, move `results/tuning/`, `results/selection/`, `results/train/` or `results/final/` away first. On a small disk, `bash scripts/disk_guard.sh 3000 bash scripts/run_pipeline.sh` stops the run if free space drops below 3,000 MB. Logs are in `results/final/logs/`.
 
 Single steps:
 
@@ -211,6 +226,7 @@ make sweep                                   # threshold sweep (validation)
 make kappa                                   # Bayesian kappa sweep (validation)
 make train ALGO=ppo LEVEL=L1 SEED=42         # one policy with the tuned config
 .venv/bin/python scripts/tune_all.py         # all studies up to 50 trials
+.venv/bin/python scripts/select_configs.py   # top-3 configurations on 3 seeds
 .venv/bin/python scripts/train_all.py --phase all
 make evaluate                                # needs the trained models
 .venv/bin/python scripts/validation_references.py
@@ -231,16 +247,17 @@ Bayesian calibration and ABC are not part of the pipeline:
 
 - **Current results:** `results/final/` with `tables/`, `figures/`, `policies/<level>/<policy>/`, the frozen manifest and logs.
 - **Tuning:** `results/tuning/<level>/<algorithm>/`.
-- **Training:** `results/train/`. Model `.zip` files are gitignored.
+- **Selection:** `results/selection/` and each study's `selected_config.json`.
+- **Training:** `results/train/`, including the final and ablation `model.zip` files.
 - **Validation artifacts:** `results/bayes_kappa/`, `results/threshold_sweep/`, `results/bayes_validation/`.
-- **Archive:** `archive/v1/` (first full run) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
+- **Archive:** `archive/v1/` (first full run), `archive/v2/` (second run; its model files are not in git) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
 - **Report and slides:** `report/` describes version 1. The builders read from `archive/v1/`.
 
 ## Known limitations
 
-- **Test set reuse.** See [What changed from version 1](#what-changed-from-version-1). Earlier pilots also used the first 500 L1 weeks and first 200 L2_4 episodes.
-- **Training is unstable for some seeds.** L1 Recurrent PPO seed 45 never buys and L0 PPO seed 45 is far below its other seeds. No seed is dropped.
-- **Tuning uses one training seed and short trials.** The validation objective is noisy, and short trials may not rank configurations as the full budget would.
+- **Design choices saw earlier test results.** See [What changed between versions](#what-changed-between-versions). The version 3 test weeks are new.
+- **Training is unstable for some seeds.** L0 PPO seed 44 is far below its other seeds, and L2 seed means differ by large factors. No seed is dropped.
+- **Tuning uses one training seed and short trials.** Selection re-checks only the three best trials, on three seeds, so the choice is still noisy.
 - **Five training seeds is a small sample.** Paired bootstrap intervals cover episode variation for the saved policies, not training-seed variation.
 - **Algorithm comparisons are not a single controlled contrast.** DQN uses `hist` while PPO variants use `min`; tuned hyperparameters differ; L2 observations log-scale inventory and cash; all runs use one environment.
 - **No inventory limit.** Multi-week wealth compounds far beyond what the game allows, so L2 means are heavy-tailed. Read medians alongside means.
@@ -259,8 +276,8 @@ turnips-simulator/
 ├── tests/
 ├── results/
 │   ├── final/            # current held-out test, tables, figures
-│   ├── tuning/  train/  bayes_kappa/  threshold_sweep/  bayes_validation/
-├── archive/              # version 1 and pilots
+│   ├── tuning/  selection/  train/  bayes_kappa/  threshold_sweep/  bayes_validation/
+├── archive/              # versions 1 and 2, pilots
 ├── report/               # version 1 report and slides
 └── Documents/            # implementation spec
 ```

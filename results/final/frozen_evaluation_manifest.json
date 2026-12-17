@@ -1,0 +1,3658 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 9001
+  },
+  "created": "2026-12-17T19:42:12Z",
+  "models": {
+    "l0_dqn_seed42": {
+      "path": "results/train/final/L0/dqn/seed42/model.zip",
+      "sha256": "fa0204408f5febe4cc6c21d57bc4f477321c4adbd811d4b135e9d4e533b29bf5"
+    },
+    "l0_dqn_seed43": {
+      "path": "results/train/final/L0/dqn/seed43/model.zip",
+      "sha256": "e4b55d7491c372a9f3e1b51201ceecafcacfd3ee4937affd9c4d519077fefd94"
+    },
+    "l0_dqn_seed44": {
+      "path": "results/train/final/L0/dqn/seed44/model.zip",
+      "sha256": "cad2d402faa475ed01f76acdd2cfcbcc40852b72f0b7aa45564cfd61ff3fe496"
+    },
+    "l0_dqn_seed45": {
+      "path": "results/train/final/L0/dqn/seed45/model.zip",
+      "sha256": "f9d9c501472d475aa80c574df594c2e2a30daaf3857df7ff0eb2909ce7b0708d"
+    },
+    "l0_dqn_seed46": {
+      "path": "results/train/final/L0/dqn/seed46/model.zip",
+      "sha256": "6386cb9bafa151c6c602a084725d2ecd507075360d8de50b05987dfc0651027e"
+    },
+    "l0_ppo_recurrent_seed42": {
+      "path": "results/train/final/L0/ppo_recurrent/seed42/model.zip",
+      "sha256": "371bbbe4ea26bbcda03454d977d8ee8b5d474a69246f20a268b2bd9a952b2c9d"
+    },
+    "l0_ppo_recurrent_seed43": {
+      "path": "results/train/final/L0/ppo_recurrent/seed43/model.zip",
+      "sha256": "5cdccdf60f675769c3bea7be91480acc4640692f9e280046b717b0ece11d1bdf"
+    },
+    "l0_ppo_recurrent_seed44": {
+      "path": "results/train/final/L0/ppo_recurrent/seed44/model.zip",
+      "sha256": "3b1663c1f5db4a794145b0144a78ebcc9d14dcbd5af5a27ae7f2c375e2396c1b"
+    },
+    "l0_ppo_recurrent_seed45": {
+      "path": "results/train/final/L0/ppo_recurrent/seed45/model.zip",
+      "sha256": "369d5979d8360e2730c38594ee2edeb8cd13b8e51ae085c3550b1aabe9ba94b6"
+    },
+    "l0_ppo_recurrent_seed46": {
+      "path": "results/train/final/L0/ppo_recurrent/seed46/model.zip",
+      "sha256": "c91c62e6abb0cf40b3b677422a9f40cf3cae20243355dd44be1cd997565ede22"
+    },
+    "l0_ppo_seed42": {
+      "path": "results/train/final/L0/ppo/seed42/model.zip",
+      "sha256": "00e0df540479c022b3d4b6d09c402033de985af1c2cdb92b34cf50a09b3fe061"
+    },
+    "l0_ppo_seed43": {
+      "path": "results/train/final/L0/ppo/seed43/model.zip",
+      "sha256": "c87f6cc024a2113ffee000871195c2d063064f7ff13fe3afff2235fc32008b61"
+    },
+    "l0_ppo_seed44": {
+      "path": "results/train/final/L0/ppo/seed44/model.zip",
+      "sha256": "4e12b2ab36f9b2b1ce25493671043524440c6eab4ce11d5e7abeaa7c1165e512"
+    },
+    "l0_ppo_seed45": {
+      "path": "results/train/final/L0/ppo/seed45/model.zip",
+      "sha256": "ee0db0fa5b286e8ea71723bd65a86283cce7f4ee99cfedb92cef9caa69446b02"
+    },
+    "l0_ppo_seed46": {
+      "path": "results/train/final/L0/ppo/seed46/model.zip",
+      "sha256": "81e0fee9faa5cdb960fd21284ea6c561eef9d1e297601b33e6711104008ed206"
+    },
+    "l1_abl_dqn_belief_seed42": {
+      "path": "results/train/ablations/dqn_belief/seed42/model.zip",
+      "sha256": "5461eeafd3344c5f169638104e35cbe6706c47f45a7b8baa0e82cc2f1cc494f3"
+    },
+    "l1_abl_dqn_belief_seed43": {
+      "path": "results/train/ablations/dqn_belief/seed43/model.zip",
+      "sha256": "4ba2dfb76e6e0ee1031c2e94b7ef22f4409f70f2866fd2515ff05c1b8c70af01"
+    },
+    "l1_abl_dqn_belief_seed44": {
+      "path": "results/train/ablations/dqn_belief/seed44/model.zip",
+      "sha256": "4c0a598c960c96a12db4be0babec6da4c484171e872a09714fa9eab233afdbad"
+    },
+    "l1_abl_dqn_min_seed42": {
+      "path": "results/train/ablations/dqn_min/seed42/model.zip",
+      "sha256": "3f06eaad0c2dcf17704f21a70ea171a36e10524b76a333db6c25874d16463206"
+    },
+    "l1_abl_dqn_min_seed43": {
+      "path": "results/train/ablations/dqn_min/seed43/model.zip",
+      "sha256": "9be5cd1232c067ada8f42d9305a6ff7ca9828993416d5adaf18d339306db32e5"
+    },
+    "l1_abl_dqn_min_seed44": {
+      "path": "results/train/ablations/dqn_min/seed44/model.zip",
+      "sha256": "fa86858e7690a57459992d5f81aac29b2c2124d96e9ee4628edc76122d08a5cc"
+    },
+    "l1_abl_ppo_belief_seed42": {
+      "path": "results/train/ablations/ppo_belief/seed42/model.zip",
+      "sha256": "cf5f39954f73955c8bfdbe35f76ef89e144edc3137ada78926021a1fd2451a5e"
+    },
+    "l1_abl_ppo_belief_seed43": {
+      "path": "results/train/ablations/ppo_belief/seed43/model.zip",
+      "sha256": "bf031cde22f74062c150a20d2e4c0fe1a75e89bb78af5448461eb9bb93e859fa"
+    },
+    "l1_abl_ppo_belief_seed44": {
+      "path": "results/train/ablations/ppo_belief/seed44/model.zip",
+      "sha256": "eddf73a6ee467c0b731bb2e1786a4fd500dc82f87e405c6bef9101267578e498"
+    },
+    "l1_abl_ppo_hist_seed42": {
+      "path": "results/train/ablations/ppo_hist/seed42/model.zip",
+      "sha256": "02b5c939d71caba8da43594eb1700376c3c3b0c8a13dbd7c171f8f7067c0443e"
+    },
+    "l1_abl_ppo_hist_seed43": {
+      "path": "results/train/ablations/ppo_hist/seed43/model.zip",
+      "sha256": "064e4ab09f6f667cfc1cc483f8fe8e8ab810c5e3327a59fd7ee22409ee80f725"
+    },
+    "l1_abl_ppo_hist_seed44": {
+      "path": "results/train/ablations/ppo_hist/seed44/model.zip",
+      "sha256": "f50ec9e2e5d96f69322625a0e2a4f9ba97489b6f549b6cb3acb34f9c72cceac2"
+    },
+    "l1_dqn_seed42": {
+      "path": "results/train/final/L1/dqn/seed42/model.zip",
+      "sha256": "56132ebe2548ebac503d1ccb3d9e941fc271f5e7eeedde059c45873f8d0b4b04"
+    },
+    "l1_dqn_seed43": {
+      "path": "results/train/final/L1/dqn/seed43/model.zip",
+      "sha256": "d4008fea9ff38e8c16709b64ef4dad166fce98bc1d3cf273e6154e1407ec9836"
+    },
+    "l1_dqn_seed44": {
+      "path": "results/train/final/L1/dqn/seed44/model.zip",
+      "sha256": "a6e49589113ef8979dcae7c2c09e0f7480e46bd1f3be474bd1cfc037314bf695"
+    },
+    "l1_dqn_seed45": {
+      "path": "results/train/final/L1/dqn/seed45/model.zip",
+      "sha256": "3cc0eee0bd45a0258c8456fd6e3e60a30a3732aae7f0a3ec4ef59f1c9c55ca9e"
+    },
+    "l1_dqn_seed46": {
+      "path": "results/train/final/L1/dqn/seed46/model.zip",
+      "sha256": "afea1c5be0f717205b6fcda124bbb2a807b04ce8adb4997311e14e732861855f"
+    },
+    "l1_ppo_recurrent_seed42": {
+      "path": "results/train/final/L1/ppo_recurrent/seed42/model.zip",
+      "sha256": "b0962195d10e0f6f4eaa9816ab1aea6b9997b43a497d0d797f131e982c1440fe"
+    },
+    "l1_ppo_recurrent_seed43": {
+      "path": "results/train/final/L1/ppo_recurrent/seed43/model.zip",
+      "sha256": "cd55b85970fd777a32c75131180f0e6f49f8c1dc0d9d55a0e3bb8a292fd9458d"
+    },
+    "l1_ppo_recurrent_seed44": {
+      "path": "results/train/final/L1/ppo_recurrent/seed44/model.zip",
+      "sha256": "cc4211846a4affcd9d12b4a252cf7a7e34e1ee9e72d0def0fb7893dc5df84999"
+    },
+    "l1_ppo_recurrent_seed45": {
+      "path": "results/train/final/L1/ppo_recurrent/seed45/model.zip",
+      "sha256": "d93eb8bb5794f13c215ecfa18d4d2dc9b53dd09e72404dca79855c8209f3f3a9"
+    },
+    "l1_ppo_recurrent_seed46": {
+      "path": "results/train/final/L1/ppo_recurrent/seed46/model.zip",
+      "sha256": "16be5d61040db0ccfbb287fee059974857eacdfa292c5749239d16ecb035d100"
+    },
+    "l1_ppo_seed42": {
+      "path": "results/train/final/L1/ppo/seed42/model.zip",
+      "sha256": "79c7ed9b13a496fa6658f1f8cde50882ca4821529b4a66232168f08d16488412"
+    },
+    "l1_ppo_seed43": {
+      "path": "results/train/final/L1/ppo/seed43/model.zip",
+      "sha256": "9dd0af4915af0fbc12cfb2c754e76932f0f3b107b2e1cb6f74980feacfb6b679"
+    },
+    "l1_ppo_seed44": {
+      "path": "results/train/final/L1/ppo/seed44/model.zip",
+      "sha256": "1d6c8f48f73b2db349dd04bb0f40aeabf8d18cf1ff5804e71e9e4330ed300235"
+    },
+    "l1_ppo_seed45": {
+      "path": "results/train/final/L1/ppo/seed45/model.zip",
+      "sha256": "f0e1e801d85ee10e2361b15d30b8a8ecfcdf2ddc1a00da2dcb63da16883766f5"
+    },
+    "l1_ppo_seed46": {
+      "path": "results/train/final/L1/ppo/seed46/model.zip",
+      "sha256": "b41a7725cfefd44de4f2543c2083d0e8a0ef01f5d813bfbda30a99018f6a9c0d"
+    },
+    "l2_12w_dqn_seed42": {
+      "path": "results/train/final/L2_12/dqn/seed42/model.zip",
+      "sha256": "19b2341a34203f572c58a62d05cc4991ff67b45653a27d8eb03daec90f174e96"
+    },
+    "l2_12w_dqn_seed43": {
+      "path": "results/train/final/L2_12/dqn/seed43/model.zip",
+      "sha256": "ccfd45f46cc11c50ad12c2087b07f5df71399e1cd1083d1e8d6a3dff5cef375b"
+    },
+    "l2_12w_dqn_seed44": {
+      "path": "results/train/final/L2_12/dqn/seed44/model.zip",
+      "sha256": "8e2a19504dea110932567e9b8ff806f86b87897e3093d9810f733ab36f9a40ce"
+    },
+    "l2_12w_dqn_seed45": {
+      "path": "results/train/final/L2_12/dqn/seed45/model.zip",
+      "sha256": "0db36f06278ac2de17fbdd0834c4b655608c7476e37b3c06d50115efe4131a07"
+    },
+    "l2_12w_dqn_seed46": {
+      "path": "results/train/final/L2_12/dqn/seed46/model.zip",
+      "sha256": "18d43587ed7a196c2cc6314c19bc5836feca8a8a09afa63769bf34ce4053a9d9"
+    },
+    "l2_12w_ppo_recurrent_seed42": {
+      "path": "results/train/final/L2_12/ppo_recurrent/seed42/model.zip",
+      "sha256": "a33fb57600b4543fbe1550aa99b57b1b6ecccb1ec41ab73bad818ef7f4afe5ea"
+    },
+    "l2_12w_ppo_recurrent_seed43": {
+      "path": "results/train/final/L2_12/ppo_recurrent/seed43/model.zip",
+      "sha256": "178d1d5b7dd8008f750b33b4f510a1ce2a480b00a827827a0594c551d716a8e3"
+    },
+    "l2_12w_ppo_recurrent_seed44": {
+      "path": "results/train/final/L2_12/ppo_recurrent/seed44/model.zip",
+      "sha256": "4678482d5a4b366e990c05fa5d8c67f23fdfd2ce06a7fe322853b5234f5367c7"
+    },
+    "l2_12w_ppo_recurrent_seed45": {
+      "path": "results/train/final/L2_12/ppo_recurrent/seed45/model.zip",
+      "sha256": "7e20ea5a7356f5d36bbedae85611db8c6b0c1eacd3f4cf48848e71895b0c3630"
+    },
+    "l2_12w_ppo_recurrent_seed46": {
+      "path": "results/train/final/L2_12/ppo_recurrent/seed46/model.zip",
+      "sha256": "06e216cd7989f768c06ccd5370e2450a4e2043eced1d42b8e9b61fa67e41f237"
+    },
+    "l2_12w_ppo_seed42": {
+      "path": "results/train/final/L2_12/ppo/seed42/model.zip",
+      "sha256": "643e596b39c5890026fe051b49562ddc40d24eb534ea15185f143737e4bf05ca"
+    },
+    "l2_12w_ppo_seed43": {
+      "path": "results/train/final/L2_12/ppo/seed43/model.zip",
+      "sha256": "16d9907e90f369c3b5bfef3dc766d85bc260b25b197256cc719b920fe80104a4"
+    },
+    "l2_12w_ppo_seed44": {
+      "path": "results/train/final/L2_12/ppo/seed44/model.zip",
+      "sha256": "e709918208260615a9911cb622fc75d547948c9a89dbefde2a04cf3661bca5e4"
+    },
+    "l2_12w_ppo_seed45": {
+      "path": "results/train/final/L2_12/ppo/seed45/model.zip",
+      "sha256": "3d59f94414e93d33964149ee1e6eaaeafe5eec54b2176b13d32699332fdf859d"
+    },
+    "l2_12w_ppo_seed46": {
+      "path": "results/train/final/L2_12/ppo/seed46/model.zip",
+      "sha256": "f7590f9a6b47f2e7aa2817eef368723befcb6a4c830e476d386fe2e11cbadce1"
+    },
+    "l2_4w_dqn_seed42": {
+      "path": "results/train/final/L2_4/dqn/seed42/model.zip",
+      "sha256": "e1542e7dd3adacb027878d0a121969a197f2d96adca3acddc8604497734473b7"
+    },
+    "l2_4w_dqn_seed43": {
+      "path": "results/train/final/L2_4/dqn/seed43/model.zip",
+      "sha256": "0942a4559e808143c5b8d91d5bd1e0a1230d48890bd728e3819b69e6da0f6456"
+    },
+    "l2_4w_dqn_seed44": {
+      "path": "results/train/final/L2_4/dqn/seed44/model.zip",
+      "sha256": "e392e91c8246aae852a182300e2bceddfba6dd406ee356c502ac45ac7839b4bd"
+    },
+    "l2_4w_dqn_seed45": {
+      "path": "results/train/final/L2_4/dqn/seed45/model.zip",
+      "sha256": "86303b9d07b8049b078e3ae08be5c042e47099ab5f9c4df31cf7c0dc13da7863"
+    },
+    "l2_4w_dqn_seed46": {
+      "path": "results/train/final/L2_4/dqn/seed46/model.zip",
+      "sha256": "49c091e9f5571c0eb0d244d4ae57578fa31bc0ed71e20fc4046e2b0a9898b6ba"
+    },
+    "l2_4w_ppo_recurrent_seed42": {
+      "path": "results/train/final/L2_4/ppo_recurrent/seed42/model.zip",
+      "sha256": "44696e891989b15f4b95a1224a099a41692369353e885565decc0defb948c4c1"
+    },
+    "l2_4w_ppo_recurrent_seed43": {
+      "path": "results/train/final/L2_4/ppo_recurrent/seed43/model.zip",
+      "sha256": "227a49fb28be3f9630a3274ce8e2d90be48472fd4888a90f4f7e0c883619abbe"
+    },
+    "l2_4w_ppo_recurrent_seed44": {
+      "path": "results/train/final/L2_4/ppo_recurrent/seed44/model.zip",
+      "sha256": "813ca42889bbdd36143695e5508c2cd8e6d8e4398cc99bdacad27189a036c3cf"
+    },
+    "l2_4w_ppo_recurrent_seed45": {
+      "path": "results/train/final/L2_4/ppo_recurrent/seed45/model.zip",
+      "sha256": "08edc27a9485e57d6327a46e868c4fe85daa87f0c892a39c373fd0051eb771e9"
+    },
+    "l2_4w_ppo_recurrent_seed46": {
+      "path": "results/train/final/L2_4/ppo_recurrent/seed46/model.zip",
+      "sha256": "cf650b44ffa5b0ab49ef225069ca726f6f4a9ace4eda65138c57f63655c7f61a"
+    },
+    "l2_4w_ppo_seed42": {
+      "path": "results/train/final/L2_4/ppo/seed42/model.zip",
+      "sha256": "9773327aa20847087501457d5e9b74ce21a08be7e87b587123b51ee4026da550"
+    },
+    "l2_4w_ppo_seed43": {
+      "path": "results/train/final/L2_4/ppo/seed43/model.zip",
+      "sha256": "25c3afebebfdf132a72d93bb77d990a1fc49a0acb2ec1a98b1277c6330cea4a8"
+    },
+    "l2_4w_ppo_seed44": {
+      "path": "results/train/final/L2_4/ppo/seed44/model.zip",
+      "sha256": "4d2d1c159bd133e0a52d2e1dbbd59938fe0845a1f824839c773ddd225e1f2c20"
+    },
+    "l2_4w_ppo_seed45": {
+      "path": "results/train/final/L2_4/ppo/seed45/model.zip",
+      "sha256": "162221232694574bf8a2d19958f8dd0d847ad7766348d88891f02ae061648af0"
+    },
+    "l2_4w_ppo_seed46": {
+      "path": "results/train/final/L2_4/ppo/seed46/model.zip",
+      "sha256": "d2111fd154a138c1101f5359bf05588001b4c755246a7ceab50598c7862980a4"
+    }
+  },
+  "specs": [
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/dqn/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 26595,
+        "exploration_final_eps": 0.07314465892038138,
+        "exploration_fraction": 0.29800968623111596,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 9.346516793560414e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 336,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/dqn/seed42/model.zip",
+      "name": "l0_dqn_seed42",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/dqn/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 26595,
+        "exploration_final_eps": 0.07314465892038138,
+        "exploration_fraction": 0.29800968623111596,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 9.346516793560414e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 336,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/dqn/seed43/model.zip",
+      "name": "l0_dqn_seed43",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/dqn/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 26595,
+        "exploration_final_eps": 0.07314465892038138,
+        "exploration_fraction": 0.29800968623111596,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 9.346516793560414e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 336,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/dqn/seed44/model.zip",
+      "name": "l0_dqn_seed44",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/dqn/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 26595,
+        "exploration_final_eps": 0.07314465892038138,
+        "exploration_fraction": 0.29800968623111596,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 9.346516793560414e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 336,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/dqn/seed45/model.zip",
+      "name": "l0_dqn_seed45",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/dqn/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 26595,
+        "exploration_final_eps": 0.07314465892038138,
+        "exploration_fraction": 0.29800968623111596,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 9.346516793560414e-05,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 336,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/dqn/seed46/model.zip",
+      "name": "l0_dqn_seed46",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.1674282033727783,
+        "ent_coef": 1.4322817911558453e-08,
+        "gae_lambda": 0.9945962381805012,
+        "gamma": 1.0,
+        "learning_rate": 0.0004879368073895054,
+        "max_grad_norm": 0.5,
+        "n_epochs": 8,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.9867920443413979
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo/seed42/model.zip",
+      "name": "l0_ppo_seed42",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.1674282033727783,
+        "ent_coef": 1.4322817911558453e-08,
+        "gae_lambda": 0.9945962381805012,
+        "gamma": 1.0,
+        "learning_rate": 0.0004879368073895054,
+        "max_grad_norm": 0.5,
+        "n_epochs": 8,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.9867920443413979
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo/seed43/model.zip",
+      "name": "l0_ppo_seed43",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.1674282033727783,
+        "ent_coef": 1.4322817911558453e-08,
+        "gae_lambda": 0.9945962381805012,
+        "gamma": 1.0,
+        "learning_rate": 0.0004879368073895054,
+        "max_grad_norm": 0.5,
+        "n_epochs": 8,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.9867920443413979
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo/seed44/model.zip",
+      "name": "l0_ppo_seed44",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.1674282033727783,
+        "ent_coef": 1.4322817911558453e-08,
+        "gae_lambda": 0.9945962381805012,
+        "gamma": 1.0,
+        "learning_rate": 0.0004879368073895054,
+        "max_grad_norm": 0.5,
+        "n_epochs": 8,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.9867920443413979
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo/seed45/model.zip",
+      "name": "l0_ppo_seed45",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.1674282033727783,
+        "ent_coef": 1.4322817911558453e-08,
+        "gae_lambda": 0.9945962381805012,
+        "gamma": 1.0,
+        "learning_rate": 0.0004879368073895054,
+        "max_grad_norm": 0.5,
+        "n_epochs": 8,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.9867920443413979
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo/seed46/model.zip",
+      "name": "l0_ppo_seed46",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo_recurrent/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.1478695236945102,
+        "enable_critic_lstm": false,
+        "ent_coef": 2.4265703710293806e-08,
+        "gae_lambda": 0.947588780323773,
+        "gamma": 1.0,
+        "learning_rate": 0.00034722544430547934,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 19,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6634962562217402
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo_recurrent/seed42/model.zip",
+      "name": "l0_ppo_recurrent_seed42",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo_recurrent/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.1478695236945102,
+        "enable_critic_lstm": false,
+        "ent_coef": 2.4265703710293806e-08,
+        "gae_lambda": 0.947588780323773,
+        "gamma": 1.0,
+        "learning_rate": 0.00034722544430547934,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 19,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6634962562217402
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo_recurrent/seed43/model.zip",
+      "name": "l0_ppo_recurrent_seed43",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo_recurrent/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.1478695236945102,
+        "enable_critic_lstm": false,
+        "ent_coef": 2.4265703710293806e-08,
+        "gae_lambda": 0.947588780323773,
+        "gamma": 1.0,
+        "learning_rate": 0.00034722544430547934,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 19,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6634962562217402
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo_recurrent/seed44/model.zip",
+      "name": "l0_ppo_recurrent_seed44",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo_recurrent/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.1478695236945102,
+        "enable_critic_lstm": false,
+        "ent_coef": 2.4265703710293806e-08,
+        "gae_lambda": 0.947588780323773,
+        "gamma": 1.0,
+        "learning_rate": 0.00034722544430547934,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 19,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6634962562217402
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo_recurrent/seed45/model.zip",
+      "name": "l0_ppo_recurrent_seed45",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L0/ppo_recurrent/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.1478695236945102,
+        "enable_critic_lstm": false,
+        "ent_coef": 2.4265703710293806e-08,
+        "gae_lambda": 0.947588780323773,
+        "gamma": 1.0,
+        "learning_rate": 0.00034722544430547934,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 19,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6634962562217402
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L0",
+      "model_path": "results/train/final/L0/ppo_recurrent/seed46/model.zip",
+      "name": "l0_ppo_recurrent_seed46",
+      "obs_mode": "pattern_known",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/dqn/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/dqn/seed42/model.zip",
+      "name": "l1_dqn_seed42",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/dqn/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/dqn/seed43/model.zip",
+      "name": "l1_dqn_seed43",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/dqn/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/dqn/seed44/model.zip",
+      "name": "l1_dqn_seed44",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/dqn/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/dqn/seed45/model.zip",
+      "name": "l1_dqn_seed45",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/dqn/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/dqn/seed46/model.zip",
+      "name": "l1_dqn_seed46",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo/seed42/model.zip",
+      "name": "l1_ppo_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo/seed43/model.zip",
+      "name": "l1_ppo_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo/seed44/model.zip",
+      "name": "l1_ppo_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo/seed45/model.zip",
+      "name": "l1_ppo_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo/seed46/model.zip",
+      "name": "l1_ppo_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo_recurrent/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.19660845747975225,
+        "enable_critic_lstm": true,
+        "ent_coef": 3.715312604599875e-05,
+        "gae_lambda": 0.9090765055272703,
+        "gamma": 1.0,
+        "learning_rate": 0.0007420441719530391,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6256966520267231
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo_recurrent/seed42/model.zip",
+      "name": "l1_ppo_recurrent_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo_recurrent/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.19660845747975225,
+        "enable_critic_lstm": true,
+        "ent_coef": 3.715312604599875e-05,
+        "gae_lambda": 0.9090765055272703,
+        "gamma": 1.0,
+        "learning_rate": 0.0007420441719530391,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6256966520267231
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo_recurrent/seed43/model.zip",
+      "name": "l1_ppo_recurrent_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo_recurrent/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.19660845747975225,
+        "enable_critic_lstm": true,
+        "ent_coef": 3.715312604599875e-05,
+        "gae_lambda": 0.9090765055272703,
+        "gamma": 1.0,
+        "learning_rate": 0.0007420441719530391,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6256966520267231
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo_recurrent/seed44/model.zip",
+      "name": "l1_ppo_recurrent_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo_recurrent/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.19660845747975225,
+        "enable_critic_lstm": true,
+        "ent_coef": 3.715312604599875e-05,
+        "gae_lambda": 0.9090765055272703,
+        "gamma": 1.0,
+        "learning_rate": 0.0007420441719530391,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6256966520267231
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo_recurrent/seed45/model.zip",
+      "name": "l1_ppo_recurrent_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L1/ppo_recurrent/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.19660845747975225,
+        "enable_critic_lstm": true,
+        "ent_coef": 3.715312604599875e-05,
+        "gae_lambda": 0.9090765055272703,
+        "gamma": 1.0,
+        "learning_rate": 0.0007420441719530391,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.6256966520267231
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L1",
+      "model_path": "results/train/final/L1/ppo_recurrent/seed46/model.zip",
+      "name": "l1_ppo_recurrent_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/dqn/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/dqn/seed42/model.zip",
+      "name": "l2_4w_dqn_seed42",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/dqn/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/dqn/seed43/model.zip",
+      "name": "l2_4w_dqn_seed43",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/dqn/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/dqn/seed44/model.zip",
+      "name": "l2_4w_dqn_seed44",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/dqn/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/dqn/seed45/model.zip",
+      "name": "l2_4w_dqn_seed45",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/dqn/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/dqn/seed46/model.zip",
+      "name": "l2_4w_dqn_seed46",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo/seed42/model.zip",
+      "name": "l2_4w_ppo_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo/seed43/model.zip",
+      "name": "l2_4w_ppo_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo/seed44/model.zip",
+      "name": "l2_4w_ppo_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo/seed45/model.zip",
+      "name": "l2_4w_ppo_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo/seed46/model.zip",
+      "name": "l2_4w_ppo_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo_recurrent/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.11638358433007401,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0018339548541375119,
+        "gae_lambda": 0.9381376589061444,
+        "gamma": 1.0,
+        "learning_rate": 0.0005417389269491031,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 7,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.47708030880575597
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo_recurrent/seed42/model.zip",
+      "name": "l2_4w_ppo_recurrent_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo_recurrent/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.11638358433007401,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0018339548541375119,
+        "gae_lambda": 0.9381376589061444,
+        "gamma": 1.0,
+        "learning_rate": 0.0005417389269491031,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 7,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.47708030880575597
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo_recurrent/seed43/model.zip",
+      "name": "l2_4w_ppo_recurrent_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo_recurrent/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.11638358433007401,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0018339548541375119,
+        "gae_lambda": 0.9381376589061444,
+        "gamma": 1.0,
+        "learning_rate": 0.0005417389269491031,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 7,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.47708030880575597
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo_recurrent/seed44/model.zip",
+      "name": "l2_4w_ppo_recurrent_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo_recurrent/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.11638358433007401,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0018339548541375119,
+        "gae_lambda": 0.9381376589061444,
+        "gamma": 1.0,
+        "learning_rate": 0.0005417389269491031,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 7,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.47708030880575597
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo_recurrent/seed45/model.zip",
+      "name": "l2_4w_ppo_recurrent_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_4/ppo_recurrent/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 256,
+        "clip_range": 0.11638358433007401,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.0018339548541375119,
+        "gae_lambda": 0.9381376589061444,
+        "gamma": 1.0,
+        "learning_rate": 0.0005417389269491031,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 7,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.47708030880575597
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_4",
+      "model_path": "results/train/final/L2_4/ppo_recurrent/seed46/model.zip",
+      "name": "l2_4w_ppo_recurrent_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/dqn/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 60544,
+        "exploration_final_eps": 0.03493424235568471,
+        "exploration_fraction": 0.1676402089056505,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0004026475444101788,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1504,
+        "train_freq": 1
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/dqn/seed42/model.zip",
+      "name": "l2_12w_dqn_seed42",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/dqn/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 60544,
+        "exploration_final_eps": 0.03493424235568471,
+        "exploration_fraction": 0.1676402089056505,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0004026475444101788,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1504,
+        "train_freq": 1
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/dqn/seed43/model.zip",
+      "name": "l2_12w_dqn_seed43",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/dqn/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 60544,
+        "exploration_final_eps": 0.03493424235568471,
+        "exploration_fraction": 0.1676402089056505,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0004026475444101788,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1504,
+        "train_freq": 1
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/dqn/seed44/model.zip",
+      "name": "l2_12w_dqn_seed44",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/dqn/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 60544,
+        "exploration_final_eps": 0.03493424235568471,
+        "exploration_fraction": 0.1676402089056505,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0004026475444101788,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1504,
+        "train_freq": 1
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/dqn/seed45/model.zip",
+      "name": "l2_12w_dqn_seed45",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/dqn/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 60544,
+        "exploration_final_eps": 0.03493424235568471,
+        "exploration_fraction": 0.1676402089056505,
+        "exploration_initial_eps": 1.0,
+        "gamma": 1.0,
+        "gradient_steps": 1,
+        "learning_rate": 0.0004026475444101788,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1504,
+        "train_freq": 1
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/dqn/seed46/model.zip",
+      "name": "l2_12w_dqn_seed46",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo/seed42/model.zip",
+      "name": "l2_12w_ppo_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo/seed43/model.zip",
+      "name": "l2_12w_ppo_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo/seed44/model.zip",
+      "name": "l2_12w_ppo_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo/seed45/model.zip",
+      "name": "l2_12w_ppo_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo/seed46/model.zip",
+      "name": "l2_12w_ppo_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo_recurrent/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 512,
+        "clip_range": 0.10142274664650378,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.008803809212815613,
+        "gae_lambda": 0.9236743071277286,
+        "gamma": 1.0,
+        "learning_rate": 0.0006507822727572647,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 14,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.576953079652738
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo_recurrent/seed42/model.zip",
+      "name": "l2_12w_ppo_recurrent_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo_recurrent/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 512,
+        "clip_range": 0.10142274664650378,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.008803809212815613,
+        "gae_lambda": 0.9236743071277286,
+        "gamma": 1.0,
+        "learning_rate": 0.0006507822727572647,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 14,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.576953079652738
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo_recurrent/seed43/model.zip",
+      "name": "l2_12w_ppo_recurrent_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo_recurrent/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 512,
+        "clip_range": 0.10142274664650378,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.008803809212815613,
+        "gae_lambda": 0.9236743071277286,
+        "gamma": 1.0,
+        "learning_rate": 0.0006507822727572647,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 14,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.576953079652738
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo_recurrent/seed44/model.zip",
+      "name": "l2_12w_ppo_recurrent_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo_recurrent/seed45/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 512,
+        "clip_range": 0.10142274664650378,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.008803809212815613,
+        "gae_lambda": 0.9236743071277286,
+        "gamma": 1.0,
+        "learning_rate": 0.0006507822727572647,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 14,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.576953079652738
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo_recurrent/seed45/model.zip",
+      "name": "l2_12w_ppo_recurrent_seed45",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 45
+    },
+    {
+      "algorithm": "ppo_recurrent",
+      "belief_settings": null,
+      "config_path": "results/train/final/L2_12/ppo_recurrent/seed46/config.json",
+      "hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 512,
+        "clip_range": 0.10142274664650378,
+        "enable_critic_lstm": true,
+        "ent_coef": 0.008803809212815613,
+        "gae_lambda": 0.9236743071277286,
+        "gamma": 1.0,
+        "learning_rate": 0.0006507822727572647,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 14,
+        "n_lstm_layers": 1,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.576953079652738
+      },
+      "kind": "rl",
+      "label": "main",
+      "level": "L2_12",
+      "model_path": "results/train/final/L2_12/ppo_recurrent/seed46/model.zip",
+      "name": "l2_12w_ppo_recurrent_seed46",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 46
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/ppo_hist/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_hist",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_hist/seed42/model.zip",
+      "name": "l1_abl_ppo_hist_seed42",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/ppo_hist/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_hist",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_hist/seed43/model.zip",
+      "name": "l1_abl_ppo_hist_seed43",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/ppo_hist/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_hist",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_hist/seed44/model.zip",
+      "name": "l1_abl_ppo_hist_seed44",
+      "obs_mode": "hist",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/dqn_min/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_min",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_min/seed42/model.zip",
+      "name": "l1_abl_dqn_min_seed42",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/dqn_min/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_min",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_min/seed43/model.zip",
+      "name": "l1_abl_dqn_min_seed43",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": null,
+      "config_path": "results/train/ablations/dqn_min/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_min",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_min/seed44/model.zip",
+      "name": "l1_abl_dqn_min_seed44",
+      "obs_mode": "min",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/ppo_belief/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_belief/seed42/model.zip",
+      "name": "l1_abl_ppo_belief_seed42",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/ppo_belief/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_belief/seed43/model.zip",
+      "name": "l1_abl_ppo_belief_seed43",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "ppo",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/ppo_belief/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.14804606712895,
+        "ent_coef": 0.018141035143768382,
+        "gae_lambda": 0.9448181452587807,
+        "gamma": 1.0,
+        "learning_rate": 0.00040649412289264005,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.7110295349034728
+      },
+      "kind": "rl",
+      "label": "ppo_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/ppo_belief/seed44/model.zip",
+      "name": "l1_abl_ppo_belief_seed44",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/dqn_belief/seed42/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_belief/seed42/model.zip",
+      "name": "l1_abl_dqn_belief_seed42",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 42
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/dqn_belief/seed43/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_belief/seed43/model.zip",
+      "name": "l1_abl_dqn_belief_seed43",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 43
+    },
+    {
+      "algorithm": "dqn",
+      "belief_settings": {
+        "n_trajectories": 32,
+        "seed": 0
+      },
+      "config_path": "results/train/ablations/dqn_belief/seed44/config.json",
+      "hyperparams": {
+        "algorithm": "dqn",
+        "batch_size": 64,
+        "buffer_size": 519934,
+        "exploration_final_eps": 0.06314182272589744,
+        "exploration_fraction": 0.48058321092971307,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0008827795101525411,
+        "learning_starts": 1000,
+        "net_arch": [
+          128,
+          128
+        ],
+        "target_update_interval": 327,
+        "train_freq": 4
+      },
+      "kind": "rl",
+      "label": "dqn_belief",
+      "level": "L1",
+      "model_path": "results/train/ablations/dqn_belief/seed44/model.zip",
+      "name": "l1_abl_dqn_belief_seed44",
+      "obs_mode": "belief",
+      "protocol": "curriculum",
+      "reference": null,
+      "seed": 44
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_random",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "random",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_hindsight",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "hindsight",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_01",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_01",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_02",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_02",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_03",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_03",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_04",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_04",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_05",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_05",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_06",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_06",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_07",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_07",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_08",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_08",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_09",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_09",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_10",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_10",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_fixed_slot_11",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_11",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_threshold_2.00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "threshold_2.00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L0",
+      "model_path": null,
+      "name": "l0_bayesian_known",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_known",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_random",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "random",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_hindsight",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "hindsight",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_01",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_01",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_02",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_02",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_03",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_03",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_04",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_04",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_05",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_05",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_06",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_06",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_07",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_07",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_08",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_08",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_09",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_09",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_10",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_10",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_fixed_slot_11",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_11",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_threshold_2.00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "threshold_2.00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L1",
+      "model_path": null,
+      "name": "l1_bayesian_b1",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_b1",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_random",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "random",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_hindsight",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "hindsight",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_01",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_01",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_02",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_02",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_03",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_03",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_04",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_04",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_05",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_05",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_06",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_06",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_07",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_07",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_08",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_08",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_09",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_09",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_10",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_10",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_fixed_slot_11",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_11",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_threshold_2.00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "threshold_2.00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_bayesian_a",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_a",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_4",
+      "model_path": null,
+      "name": "l2_4w_bayesian_b",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_b",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_random",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "random",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_hindsight",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "hindsight",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_01",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_01",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_02",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_02",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_03",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_03",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_04",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_04",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_05",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_05",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_06",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_06",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_07",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_07",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_08",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_08",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_09",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_09",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_10",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_10",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_fixed_slot_11",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "fixed_slot_11",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_threshold_2.00",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "threshold_2.00",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_bayesian_a",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_a",
+      "seed": null
+    },
+    {
+      "algorithm": null,
+      "belief_settings": null,
+      "config_path": null,
+      "hyperparams": null,
+      "kappa": 1.0,
+      "kind": "reference",
+      "label": "reference",
+      "level": "L2_12",
+      "model_path": null,
+      "name": "l2_12w_bayesian_b",
+      "obs_mode": null,
+      "protocol": null,
+      "reference": "bayesian_b",
+      "seed": null
+    }
+  ],
+  "test_episodes": {
+    "L0": 10000,
+    "L1": 10000,
+    "L2_12": 2000,
+    "L2_4": 2000
+  },
+  "threshold_theta": 2.0
+}

@@ -1,0 +1,121 @@
+RUNNING 108 selection runs
+OK L0/ppo_recurrent/trial43/seed47
+OK L0/ppo_recurrent/trial43/seed49
+OK L0/ppo_recurrent/trial43/seed48
+OK L0/ppo_recurrent/trial41/seed48
+OK L0/ppo_recurrent/trial41/seed49
+OK L0/ppo_recurrent/trial41/seed47
+OK L0/ppo_recurrent/trial38/seed47
+OK L0/ppo_recurrent/trial38/seed48
+OK L0/ppo_recurrent/trial38/seed49
+OK L1/ppo_recurrent/trial40/seed47
+OK L1/ppo_recurrent/trial40/seed48
+OK L1/ppo_recurrent/trial40/seed49
+OK L1/ppo_recurrent/trial48/seed47
+OK L1/ppo_recurrent/trial48/seed48
+OK L1/ppo_recurrent/trial48/seed49
+OK L2_4/ppo_recurrent/trial43/seed47
+OK L2_4/ppo_recurrent/trial43/seed48
+OK L2_4/ppo_recurrent/trial43/seed49
+OK L1/ppo_recurrent/trial49/seed47
+OK L1/ppo_recurrent/trial49/seed48
+OK L1/ppo_recurrent/trial49/seed49
+OK L2_4/ppo_recurrent/trial42/seed47
+OK L2_4/ppo_recurrent/trial42/seed48
+OK L2_4/ppo_recurrent/trial42/seed49
+OK L2_4/ppo_recurrent/trial34/seed47
+OK L2_4/ppo_recurrent/trial34/seed48
+OK L2_4/ppo_recurrent/trial34/seed49
+OK L2_12/ppo_recurrent/trial36/seed47
+OK L2_12/ppo_recurrent/trial36/seed48
+OK L2_12/ppo_recurrent/trial36/seed49
+OK L2_12/ppo_recurrent/trial18/seed48
+OK L2_12/ppo_recurrent/trial18/seed47
+OK L2_12/ppo_recurrent/trial18/seed49
+OK L0/dqn/trial48/seed47
+OK L0/dqn/trial48/seed48
+OK L0/dqn/trial48/seed49
+OK L0/dqn/trial41/seed47
+OK L0/dqn/trial41/seed48
+OK L0/dqn/trial41/seed49
+OK L0/dqn/trial24/seed47
+OK L0/dqn/trial24/seed48
+OK L0/dqn/trial24/seed49
+OK L0/ppo/trial43/seed47
+OK L0/ppo/trial43/seed48
+OK L0/ppo/trial43/seed49
+OK L0/ppo/trial7/seed47
+OK L0/ppo/trial7/seed48
+OK L0/ppo/trial7/seed49
+OK L0/ppo/trial44/seed47
+OK L0/ppo/trial44/seed48
+OK L0/ppo/trial44/seed49
+OK L1/dqn/trial35/seed48
+OK L1/dqn/trial35/seed47
+OK L1/dqn/trial35/seed49
+OK L1/dqn/trial19/seed47
+OK L1/dqn/trial19/seed48
+OK L1/dqn/trial19/seed49
+OK L2_12/ppo_recurrent/trial28/seed47
+OK L2_12/ppo_recurrent/trial28/seed48
+OK L2_12/ppo_recurrent/trial28/seed49
+OK L1/ppo/trial28/seed47
+OK L1/dqn/trial41/seed47
+OK L1/dqn/trial41/seed48
+OK L1/ppo/trial28/seed48
+OK L1/ppo/trial28/seed49
+OK L1/dqn/trial41/seed49
+OK L1/ppo/trial31/seed47
+OK L1/ppo/trial31/seed48
+OK L1/ppo/trial31/seed49
+OK L1/ppo/trial32/seed47
+OK L1/ppo/trial32/seed48
+OK L1/ppo/trial32/seed49
+OK L2_4/dqn/trial24/seed47
+OK L2_4/dqn/trial24/seed48
+OK L2_4/dqn/trial24/seed49
+OK L2_4/dqn/trial49/seed47
+OK L2_4/dqn/trial49/seed48
+OK L2_4/dqn/trial49/seed49
+OK L2_4/dqn/trial50/seed47
+OK L2_4/dqn/trial50/seed48
+OK L2_4/ppo/trial0/seed47
+OK L2_4/dqn/trial50/seed49
+OK L2_4/ppo/trial0/seed48
+OK L2_4/ppo/trial0/seed49
+OK L2_4/ppo/trial18/seed47
+OK L2_4/ppo/trial18/seed48
+OK L2_4/ppo/trial18/seed49
+OK L2_4/ppo/trial19/seed47
+OK L2_4/ppo/trial19/seed48
+OK L2_4/ppo/trial19/seed49
+OK L2_12/dqn/trial27/seed47
+OK L2_12/dqn/trial27/seed48
+OK L2_12/dqn/trial27/seed49
+OK L2_12/dqn/trial22/seed47
+OK L2_12/dqn/trial22/seed48
+OK L2_12/dqn/trial22/seed49
+OK L2_12/ppo/trial7/seed47
+OK L2_12/ppo/trial7/seed48
+OK L2_12/ppo/trial7/seed49
+OK L2_12/ppo/trial28/seed47
+OK L2_12/ppo/trial28/seed48
+OK L2_12/ppo/trial28/seed49
+OK L2_12/dqn/trial23/seed47
+OK L2_12/dqn/trial23/seed48
+OK L2_12/dqn/trial23/seed49
+OK L2_12/ppo/trial19/seed47
+OK L2_12/ppo/trial19/seed48
+OK L2_12/ppo/trial19/seed49
+SELECTED L0 dqn 41 86079
+SELECTED L0 ppo 44 90806
+SELECTED L0 ppo_recurrent 43 93690
+SELECTED L1 dqn 35 79799
+SELECTED L1 ppo 28 64376
+SELECTED L1 ppo_recurrent 49 61395
+SELECTED L2_4 dqn 49 714981
+SELECTED L2_4 ppo 18 471706
+SELECTED L2_4 ppo_recurrent 43 633386
+SELECTED L2_12 dqn 23 9960490
+SELECTED L2_12 ppo 19 4914663
+SELECTED L2_12 ppo_recurrent 36 8017079
