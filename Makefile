@@ -1,5 +1,5 @@
 # Turnip RL. This Makefile installs the package, runs tests/reference checks,
-# trains or tunes one policy, and rebuilds the report artifacts.
+# trains or tunes one policy, and runs the experiment pipeline.
 
 PY ?= .venv/bin/python
 export OMP_NUM_THREADS ?= 1
@@ -15,7 +15,7 @@ WORKERS ?= 8
 TRIAL_STEPS ?=
 HYPERPARAMS ?= results/tuning/$(LEVEL)/$(ALGO)/best_config.json
 
-.PHONY: help install install-agents test lint format reference eval-sets baselines sweep kappa train tune evaluate report clean
+.PHONY: help install install-agents test lint format reference eval-sets baselines sweep kappa train tune evaluate pipeline clean
 
 help:
 	@echo "make install        - create .venv and install the simulator (Phase 1)"
@@ -30,7 +30,7 @@ help:
 	@echo "make train ALGO=ppo LEVEL=L1 SEED=42 - train one policy (Uses the tuned config)"
 	@echo "make tune ALGO=ppo LEVEL=L1 N_TRIALS=50 - run the Optuna search"
 	@echo "make evaluate       - evaluate the frozen full-test policies in parallel"
-	@echo "make report         - rebuild the report and slide deck"
+	@echo "make pipeline       - tune, train, evaluate and analyse everything (hours)"
 
 install:
 	uv venv --python 3.12 .venv
@@ -65,11 +65,11 @@ baselines:
 		$(if $(N_EPISODES),--n-episodes $(N_EPISODES),)
 
 sweep:
-	$(PY) results/eval/threshold_sweep_20261216/run_sweep.py
+	$(PY) scripts/threshold_sweep.py
 
 kappa:
 	$(PY) -m turnip.bayes.tune_kappa --workers $(WORKERS) \
-		--output-dir results/eval/bayes_kappa_20261216
+		--output-dir results/bayes_kappa
 
 train:
 	@test -f "$(HYPERPARAMS)" || (echo "Missing $(HYPERPARAMS); run 'make tune ALGO=$(ALGO) LEVEL=$(LEVEL)' first or pass HYPERPARAMS=..."; exit 1)
@@ -83,12 +83,10 @@ tune:
 		--output-dir results/tuning/$(LEVEL)/$(ALGO)
 
 evaluate:
-	$(PY) results/eval/final_full_spec_20261216/run_final_eval.py --workers $(WORKERS)
+	$(PY) scripts/evaluate_all.py --workers $(WORKERS)
 
-report:
-	$(PY) report/build_figures.py
-	$(PY) report/build_report.py
-	$(PY) report/build_slides.py
+pipeline:
+	bash scripts/run_pipeline.sh
 
 clean:
 	rm -rf .pytest_cache .ruff_cache results/eval/*.npz

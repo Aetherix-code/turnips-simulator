@@ -15,8 +15,8 @@ import pandas as pd
 
 from turnip.metrics import paired_episode_difference
 
-REPO = Path(__file__).resolve().parents[3]
-ROOT = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "results" / "final"
 TABLES = ROOT / "tables"
 FIGURES = ROOT / "figures"
 TABLES.mkdir(parents=True, exist_ok=True)
@@ -276,17 +276,13 @@ def _paired_comparisons(
 
 
 def _bayes_name(level: str) -> str:
-    prefix = PREFIX[level]
-    return (
-        f"{prefix}_bayesian_b1"
-        if level in {"L0", "L1"}
-        else f"{prefix}_bayesian_b"
-    )
+    suffix = {"L0": "bayesian_known", "L1": "bayesian_b1"}.get(level, "bayesian_b")
+    return f"{PREFIX[level]}_{suffix}"
 
 
 def _threshold_name(level: str) -> str:
     prefix = PREFIX[level]
-    sweep = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    sweep = REPO / "results" / "threshold_sweep" / "summary.json"
     theta = 2.0
     if sweep.exists():
         theta = float(json.loads(sweep.read_text(encoding="utf-8"))["best_theta"])
@@ -313,6 +309,7 @@ def _across_seeds(frame: pd.DataFrame) -> dict[str, Any]:
                 "min": float(values.min()),
                 "max": float(values.max()),
                 "mean_trading_profit": float(profit.mean()),
+                "mean_of_seed_medians": float(rows["median_primary"].mean()),
                 "seeds_that_purchase": int(
                     (rows["purchase_frequency"].to_numpy(dtype=np.float64) > 0).sum()
                 ),
@@ -335,7 +332,7 @@ def _learning_efficiency(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
         primary = PRIMARY_KEY[level]
         bayes_value = None
         level_validation = validation.get(level, {})
-        bayes_suffix = "bayesian_b1" if level in {"L0", "L1"} else "bayesian_b"
+        bayes_suffix = _bayes_name(level).removeprefix(PREFIX[level] + "_")
         for key, summary in level_validation.items():
             if key.endswith(bayes_suffix):
                 bayes_value = summary.get(primary)

@@ -22,13 +22,13 @@ from turnip.evaluate import (
     write_policy_result,
 )
 
-REPO = Path(__file__).resolve().parents[3]
-ROOT = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "results" / "final"
 VAL_N = {"L0": 500, "L1": 500, "L2_4": 100, "L2_12": 100}
 
 
 def _theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         return float(json.loads(path.read_text(encoding="utf-8"))["best_theta"])
     return 2.0
@@ -43,7 +43,7 @@ def _tasks() -> list[dict[str, Any]]:
         names = ["random", "hindsight", f"threshold_{_theta():.2f}"]
         names += [f"fixed_slot_{slot:02d}" for slot in range(12)]
         if level == "L1":
-            names.append("bayesian_b1")
+            names += ["bayesian_b1", "bayesian_known"]
         else:
             names += ["bayesian_a", "bayesian_b"]
         for reference in names:
@@ -61,8 +61,10 @@ def _run(task: dict[str, Any]) -> dict[str, Any]:
     level = task["level"]
     eval_set = build_eval_set(level, "validation", n_episodes=VAL_N[level])
     started = time.perf_counter()
+    # The known-pattern reference belongs to L0; L0 and L1 share these weeks.
+    reference_level = "L0" if task["reference"] == "bayesian_known" else level
     frame, _display, stats = evaluate_reference(
-        task["reference"], level, eval_set, policy_name=task["name"]
+        task["reference"], reference_level, eval_set, policy_name=task["name"]
     )
     episodes, summary = score_frame(frame, level)
     extra = {
@@ -82,7 +84,7 @@ def _run(task: dict[str, Any]) -> dict[str, Any]:
             "zero_posterior_events": int(stats.zero_posterior_events),
         }
     if task["reference"].startswith("bayesian"):
-        extra["kappa"] = bayesian_kappa(level)
+        extra["kappa"] = bayesian_kappa(reference_level)
     write_policy_result(
         ROOT / "validation_policies" / level / task["name"],
         policy_name=task["name"],
@@ -105,7 +107,8 @@ def main() -> int:
             result = future.result()
             results[task["level"]][task["name"]] = result["summary"]
             print("SAVED", task["name"], flush=True)
-    results["L0"] = dict(results["L1"])
+    results["L0"] = {k: v for k, v in results["L1"].items() if not k.endswith("bayesian_b1")}
+    results["L1"].pop("l1_bayesian_known", None)
     for level in LEVELS:
         entries = results[level]
         fixed = {
@@ -120,6 +123,7 @@ def main() -> int:
                 "name": best_name,
                 "mean_primary": fixed[best_name][key],
             }
+    ROOT.mkdir(parents=True, exist_ok=True)
     (ROOT / "validation_references.json").write_text(
         json.dumps(results, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",

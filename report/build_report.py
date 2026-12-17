@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "results" / "eval" / "final_full_spec_20261216"
+FINAL = REPO / "archive" / "v1" / "final_eval"
 FIGURES = Path(__file__).resolve().parent / "figures"
 OUT = Path(__file__).resolve().parent / "report.docx"
 
@@ -199,16 +199,16 @@ def _load_data() -> dict[str, Any]:
             REPO / "results" / "bayes_validation" / "abc_validation.json"
         ),
         "kappa": _load_json(
-            REPO / "results" / "eval" / "bayes_kappa_20261216" / "summary.json"
+            REPO / "archive" / "v1" / "bayes_kappa" / "summary.json"
         ),
         "threshold": _load_json(
-            REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+            REPO / "results" / "threshold_sweep" / "summary.json"
         ),
     }
 
 
 def _threshold_theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         return float(json.loads(path.read_text(encoding="utf-8"))["best_theta"])
     return 2.0

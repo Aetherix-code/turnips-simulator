@@ -32,8 +32,8 @@ from turnip.evaluate import (
 )
 from turnip.train import load_model
 
-REPO = Path(__file__).resolve().parents[3]
-ROOT = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "results" / "final"
 TRAIN = REPO / "results" / "train"
 TUNING = REPO / "results" / "tuning"
 SEEDS = (42, 43, 44, 45, 46)
@@ -75,8 +75,8 @@ def _specs() -> list[dict[str, Any]]:
                         "level": level,
                         "algorithm": algorithm,
                         "seed": seed,
-                        "model_path": str(model_path),
-                        "config_path": str(run_dir / "config.json"),
+                        "model_path": str(model_path.relative_to(REPO)),
+                        "config_path": str((run_dir / "config.json").relative_to(REPO)),
                         "obs_mode": config["obs_mode"],
                         "protocol": config["protocol"],
                         "hyperparams": config["hyperparams"],
@@ -85,13 +85,12 @@ def _specs() -> list[dict[str, Any]]:
                         "reference": None,
                     }
                 )
-    # L1 ablations (three seeds each). The two belief-observation ablations
-    # were trained and saved, but their full-test evaluation was excluded
-    # because the belief provider made ten thousand episodes prohibitively
-    # slow and the saved first pass had a saturated expected-maximum feature.
+    # L1 ablations (three seeds each).
     for label, algorithm in (
         ("ppo_hist", "ppo"),
         ("dqn_min", "dqn"),
+        ("ppo_belief", "ppo"),
+        ("dqn_belief", "dqn"),
     ):
         for seed in (42, 43, 44):
             run_dir = TRAIN / "ablations" / label / f"seed{seed}"
@@ -106,8 +105,8 @@ def _specs() -> list[dict[str, Any]]:
                     "level": "L1",
                     "algorithm": algorithm,
                     "seed": seed,
-                    "model_path": str(model_path),
-                    "config_path": str(run_dir / "config.json"),
+                    "model_path": str(model_path.relative_to(REPO)),
+                    "config_path": str((run_dir / "config.json").relative_to(REPO)),
                     "obs_mode": config["obs_mode"],
                     "protocol": config["protocol"],
                     "hyperparams": config["hyperparams"],
@@ -155,9 +154,9 @@ def _specs() -> list[dict[str, Any]]:
             }
         )
         bayes = (
-            ("bayesian_b1",)
-            if level in {"L0", "L1"}
-            else ("bayesian_a", "bayesian_b")
+            {"L0": ("bayesian_known",), "L1": ("bayesian_b1",)}.get(
+                level, ("bayesian_a", "bayesian_b")
+            )
         )
         for reference in bayes:
             specs.append(
@@ -172,7 +171,7 @@ def _specs() -> list[dict[str, Any]]:
 
 
 def _threshold_theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         payload = json.loads(path.read_text(encoding="utf-8"))
         return float(payload["best_theta"])
@@ -189,7 +188,7 @@ def _write_specs(specs: list[dict[str, Any]]) -> None:
         "models": {
             spec["name"]: {
                 "path": spec["model_path"],
-                "sha256": _sha256(Path(spec["model_path"]))
+                "sha256": _sha256(REPO / spec["model_path"])
                 if spec.get("model_path")
                 else None,
             }
@@ -281,7 +280,7 @@ def _task(payload: dict[str, Any]) -> dict[str, Any]:
             belief_settings=spec.get("belief_settings"),
         )
         model = load_model(
-            spec["algorithm"], Path(spec["model_path"]), env
+            spec["algorithm"], REPO / spec["model_path"], env
         )
         frame = evaluate_model(
             model,
@@ -313,6 +312,7 @@ def _chunk_ranges(spec: dict[str, Any]) -> list[tuple[int, int]]:
     n_episodes = TEST_EPISODES[level]
     chunks = 1
     if spec["kind"] == "reference" and spec.get("reference") in {
+        "bayesian_known",
         "bayesian_b1",
         "bayesian_a",
         "bayesian_b",
@@ -344,6 +344,7 @@ def main() -> int:
     parser.add_argument("--only-prefix", default=None)
     args = parser.parse_args()
 
+    ROOT.mkdir(parents=True, exist_ok=True)
     specs = _specs()
     if args.only_prefix is not None:
         specs = [spec for spec in specs if spec["name"].startswith(args.only_prefix)]
@@ -364,7 +365,7 @@ def main() -> int:
         key=lambda spec: (
             not (
                 spec["kind"] == "reference"
-                and spec.get("reference") in {"bayesian_b1", "bayesian_a", "bayesian_b"}
+                and str(spec.get("reference")).startswith("bayesian")
             ),
             spec["level"] != "L2_12",
         )

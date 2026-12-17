@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "results" / "eval" / "final_full_spec_20261216"
+FINAL = REPO / "archive" / "v1" / "final_eval"
 TABLES = FINAL / "tables"
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -38,7 +38,7 @@ def _style() -> None:
 
 
 def _threshold_theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         return float(json.loads(path.read_text(encoding="utf-8"))["best_theta"])
     return 2.0
@@ -125,7 +125,8 @@ def _curves() -> None:
             for seed in (42, 43, 44, 45, 46):
                 path = (
                     REPO
-                    / "results"
+                    / "archive"
+                    / "v1"
                     / "train"
                     / "final"
                     / level
@@ -242,7 +243,7 @@ def _tuning() -> None:
     fig.savefig(OUT / "tuning_best_values.pdf")
     plt.close(fig)
     # Copy a representative importance plot.
-    importance = REPO / "results" / "tuning" / "L1" / "ppo" / "parameter_importance.png"
+    importance = REPO / "archive" / "v1" / "tuning" / "L1" / "ppo" / "parameter_importance.png"
     if importance.exists():
         shutil.copy2(importance, OUT / "tuning_importance_L1_ppo.png")
 
@@ -251,8 +252,8 @@ def _copy_existing() -> None:
     mappings = {
         REPO / "results" / "bayes_validation" / "calibration_curves.png": OUT / "bayesian_calibration.png",
         REPO / "results" / "bayes_validation" / "abc_comparison.png": OUT / "bayesian_abc.png",
-        REPO / "results" / "eval" / "bayes_kappa_20261216" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
-        REPO / "results" / "eval" / "threshold_sweep_20261216" / "threshold_sweep.png": OUT / "threshold_sweep.png",
+        REPO / "archive" / "v1" / "bayes_kappa" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
+        REPO / "results" / "threshold_sweep" / "threshold_sweep.png": OUT / "threshold_sweep.png",
         FINAL / "figures" / "l1_ablations.png": OUT / "l1_ablations.png",
         FINAL / "figures" / "l1_paired_effects.png": OUT / "l1_paired_effects.png",
         FINAL / "figures" / "l2_4w_paired_effects.png": OUT / "l2_4w_paired_effects.png",

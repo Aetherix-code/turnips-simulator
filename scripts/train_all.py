@@ -16,7 +16,7 @@ from typing import Any
 
 from turnip.train import train_run
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 TUNING = REPO / "results" / "tuning"
 TRAIN = REPO / "results" / "train"
 LEVELS = ("L0", "L1", "L2_4", "L2_12")

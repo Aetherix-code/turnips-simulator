@@ -15,8 +15,7 @@ from turnip.agents.ppo import make_train_env
 from turnip.baselines.compare import sweep_thresholds
 from turnip.eval_sets import build_split_set
 
-ROOT = Path(__file__).resolve().parent
-REPO = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1] / "results" / "threshold_sweep"
 
 
 def main() -> int:
