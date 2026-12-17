@@ -19,6 +19,21 @@ from stable_baselines3 import DQN
 from torch.nn import functional as F
 
 
+def double_dqn_target(
+    q_online: th.nn.Module,
+    q_target: th.nn.Module,
+    next_observations: th.Tensor,
+    rewards: th.Tensor,
+    dones: th.Tensor,
+    discounts: th.Tensor | float,
+) -> th.Tensor:
+    """``r + gamma * Q_target(s', argmax_a Q_online(s', a))``, zero after terminal."""
+    with th.no_grad():
+        next_actions = q_online(next_observations).argmax(dim=1, keepdim=True)
+        next_values = q_target(next_observations).gather(1, next_actions)
+        return rewards + (1 - dones) * discounts * next_values
+
+
 class DoubleDQN(DQN):
     """SB3 ``DQN`` whose bootstrap target is computed with Double DQN."""
 
@@ -35,17 +50,14 @@ class DoubleDQN(DQN):
                 replay_data.discounts if replay_data.discounts is not None else self.gamma
             )
 
-            with th.no_grad():
-                # Double DQN: the online network selects the next action, the
-                # target network evaluates it.
-                online_next_q = self.q_net(replay_data.next_observations)
-                next_actions = online_next_q.argmax(dim=1, keepdim=True)
-                target_next_q = self.q_net_target(replay_data.next_observations)
-                next_q_values = target_next_q.gather(1, next_actions)
-                target_q_values = (
-                    replay_data.rewards
-                    + (1 - replay_data.dones) * discounts * next_q_values
-                )
+            target_q_values = double_dqn_target(
+                self.q_net,
+                self.q_net_target,
+                replay_data.next_observations,
+                replay_data.rewards,
+                replay_data.dones,
+                discounts,
+            )
 
             current_q_values = self.q_net(replay_data.observations)
             current_q_values = th.gather(
@@ -64,4 +76,4 @@ class DoubleDQN(DQN):
         self.logger.record("train/loss", float(np.mean(losses)))
 
 
-__all__ = ["DoubleDQN"]
+__all__ = ["DoubleDQN", "double_dqn_target"]

@@ -1,10 +1,10 @@
 """Train one DQN, PPO, or Recurrent PPO policy for a report level.
 
 The module is the single training entry point used by the Optuna search, the
-multi-seed confirmation, and the ablation runs. Training is either direct
-(one ``learn`` call) or, for L1, the curriculum used by the frozen project:
-100k steps on the selling-only environment followed by 100k unrestricted
-steps. Every run saves its configuration next to its results.
+multi-seed confirmation, and the ablation runs. The default protocol on
+every level is a curriculum: half of the steps on the selling-only environment
+(Sunday buys everything), then half unrestricted. ``direct`` (one ``learn``
+call) remains available for comparison. Every run saves its configuration next to its results.
 """
 
 from __future__ import annotations
@@ -55,7 +55,6 @@ DEFAULT_STEPS: dict[str, int] = {
     "L2_4": 200_000,
     "L2_12": 200_000,
 }
-CURRICULUM_LEVELS = frozenset({"L0", "L1"})
 DEFAULT_CURVE_EVERY = 20_000
 DEFAULT_CURVE_EPISODES = 50
 HYPERPARAM_CLASSES = {
@@ -232,10 +231,6 @@ class CurveCallback(BaseCallback):
             self._record(step)
 
 
-def _protocol_default(level_key: str) -> str:
-    return "curriculum" if level_key in CURRICULUM_LEVELS else "direct"
-
-
 def train_run(
     *,
     algorithm: str,
@@ -254,8 +249,7 @@ def train_run(
     """Train one policy and return its model, final metrics, and learning curve.
 
     ``curve_every=0`` disables the validation callback (used by the Optuna
-    search). ``protocol`` is normally ``curriculum`` for L1 and ``direct``
-    elsewhere.
+    search). ``protocol`` defaults to ``curriculum``.
     """
     if algorithm not in ALGORITHMS:
         raise ValueError(f"algorithm must be one of {ALGORITHMS}, got {algorithm!r}")
@@ -277,13 +271,9 @@ def train_run(
             )
         )
     )
-    training_protocol = _protocol_default(level_key) if protocol is None else protocol
+    training_protocol = "curriculum" if protocol is None else protocol
     if training_protocol not in {"direct", "curriculum"}:
         raise ValueError(f"protocol must be direct or curriculum, got {training_protocol!r}")
-    if training_protocol == "curriculum" and level_key not in CURRICULUM_LEVELS:
-        raise ValueError(
-            f"the curriculum protocol is not defined for {level_key!r}"
-        )
 
     started = time.perf_counter()
     torch.set_num_threads(1)
