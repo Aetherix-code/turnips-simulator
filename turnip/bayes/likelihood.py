@@ -31,11 +31,16 @@ the shared peak-scale draw.
 
 from __future__ import annotations
 
+from functools import cache
+
+import numpy as np
+
 from turnip.price_generator import intceil
 
 _SPEC_BELOW = 0.99999
 _SPEC_ABOVE = 0.00001
 _SEARCH_STEPS = 80
+_SEARCH_LIMIT = 16.0
 
 
 def spec_multiplier_interval(price: int, base: int, *, shift: int = 0) -> tuple[float, float]:
@@ -53,17 +58,22 @@ def spec_multiplier_interval(price: int, base: int, *, shift: int = 0) -> tuple[
     return ((unshifted - _SPEC_BELOW) / base, (unshifted + _SPEC_ABOVE) / base)
 
 
-def _first_reaching(price: int, base: int, shift: int, low: float, high: float) -> float | None:
-    """Smallest ``m`` in ``[low, high]`` whose generated price is at least ``price``."""
+@cache
+def price_threshold(price: int, base: int) -> float:
+    """Smallest multiplier whose ``intceil(m * base)`` is at least ``price``.
+
+    ``intceil`` never decreases in ``m``, so this one number per price and base
+    bounds every interval. It is searched once and cached.
+    """
 
     def reached(multiplier: float) -> bool:
-        return intceil(multiplier * base) + shift >= price
+        return intceil(multiplier * base) >= price
 
-    if not reached(high):
-        return None
-    if reached(low):
-        return low
-    left, right = low, high
+    left, right = -_SEARCH_LIMIT, _SEARCH_LIMIT
+    if not reached(right):
+        return float("inf")
+    if reached(left):
+        return left
     for _ in range(_SEARCH_STEPS):
         mid = (left + right) / 2.0
         if reached(mid):
@@ -71,6 +81,23 @@ def _first_reaching(price: int, base: int, shift: int, low: float, high: float) 
         else:
             left = mid
     return right
+
+
+def _first_reaching(price: int, base: int, shift: int, low: float, high: float) -> float | None:
+    """Smallest ``m`` in ``[low, high]`` whose generated price is at least ``price``."""
+    threshold = price_threshold(price - shift, base)
+    if threshold > high:
+        return None
+    return max(low, threshold)
+
+
+def price_fractions(price: int, base: int, lows: np.ndarray, highs: np.ndarray) -> np.ndarray:
+    """Share of each ``[low, high)`` bin that ``intceil`` maps to ``price``."""
+    lower = np.maximum(lows, price_threshold(int(price), int(base)))
+    upper = np.minimum(highs, price_threshold(int(price) + 1, int(base)))
+    widths = highs - lows
+    overlap = np.maximum(upper - lower, 0.0)
+    return np.divide(overlap, widths, out=np.zeros_like(widths), where=widths > 0.0)
 
 
 def uniform_price_likelihood(

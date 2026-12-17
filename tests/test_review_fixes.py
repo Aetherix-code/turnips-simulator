@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import numpy as np
+import pytest
 import torch as th
 
 from turnip.agents.double_dqn import double_dqn_target
+from turnip.bayes.likelihood import price_fractions
 from turnip.evaluate import build_eval_set, evaluate_reference, make_env, score_frame
+from turnip.price_generator import intceil
 from turnip.train import train_run
 
 
@@ -47,3 +51,14 @@ def test_multi_week_training_uses_the_curriculum_by_default() -> None:
     result = train_run(algorithm="dqn", level_key="L2_4", seed=0, steps=128, curve_episodes=1)
     assert result["protocol"] == "curriculum"
     assert result["actual_steps"] == 128
+
+
+def test_price_fractions_match_the_generator() -> None:
+    """The cached thresholds give the same bin shares as evaluating the generator."""
+    base, price = 97, 81
+    edges = np.linspace(0.8, 0.9, 21)
+    shares = price_fractions(price, base, edges[:-1], edges[1:])
+    for low, high, share in zip(edges[:-1], edges[1:], shares, strict=True):
+        points = low + (high - low) * (np.arange(20_000) + 0.5) / 20_000
+        counted = np.mean([intceil(point * base) == price for point in points])
+        assert share == pytest.approx(counted, abs=1e-4)
