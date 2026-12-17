@@ -63,7 +63,7 @@ def main() -> int:
     for key in keys:
         completed[key], failed_before[key] = _counts(*key)
     remaining = {key: max(args.n_trials - completed[key], 0) for key in keys}
-    print("REMAINING", {f"{a}_{l}": n for (l, a), n in remaining.items()}, flush=True)
+    print("REMAINING", {f"{a}_{level}": n for (level, a), n in remaining.items()}, flush=True)
     serial = 0
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         running: dict = {}
