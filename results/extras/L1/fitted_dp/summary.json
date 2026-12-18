@@ -1,0 +1,63 @@
+{
+  "cvar5": -42327.662,
+  "cvar5_terminal_wealth": 57672.338,
+  "cvar5_trading_profit": -42327.662,
+  "does_not_purchase": false,
+  "level": "L1",
+  "losing_episode_share": 0.1576,
+  "mean_primary": 94668.5542,
+  "mean_purchase_fraction": 0.9995008630000001,
+  "mean_purchase_frequency": 1.0,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 194668.5542,
+  "mean_trading_profit": 94668.5542,
+  "mean_weekly_trading_profit": 94668.5542,
+  "median_primary": 39996.0,
+  "median_terminal_wealth": 139996.0,
+  "median_trading_profit": 39996.0,
+  "n_episodes": 10000,
+  "n_trajectories": 128,
+  "paired": {
+    "vs_bayesian": {
+      "ci95_hi": 175.85923249999996,
+      "ci95_lo": 16.2552225,
+      "mean_diff": 95.7444,
+      "n_pairs": 10000,
+      "share_a_better": 0.0348
+    },
+    "vs_dqn_five_seed_average": {
+      "ci95_hi": 8495.672351000001,
+      "ci95_lo": 8011.3015080000005,
+      "mean_diff": 8240.103,
+      "n_pairs": 10000,
+      "share_a_better": 0.7855
+    }
+  },
+  "policy": "fitted_dp",
+  "positive_mean_trading_profit": true,
+  "purchase_fraction": 0.9995008630000001,
+  "purchase_frequency": 1.0,
+  "ridge": 30.0,
+  "roi": 0.947158303754261,
+  "sd_primary": 132569.6081282244,
+  "sd_terminal_wealth": 132569.6081282244,
+  "sd_trading_profit": 132569.6081282244,
+  "seconds": 355.93346786499023,
+  "total_profit": 946685542.0,
+  "total_spent": 999500863.0,
+  "train_episodes": 6000,
+  "validation_choices": [
+    {
+      "ridge": 1.0,
+      "validation_primary": 96354.916
+    },
+    {
+      "ridge": 30.0,
+      "validation_primary": 96406.465
+    },
+    {
+      "ridge": 300.0,
+      "validation_primary": 96225.659
+    }
+  ]
+}

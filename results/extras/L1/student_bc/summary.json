@@ -1,0 +1,78 @@
+{
+  "cvar5": -59871.898,
+  "cvar5_terminal_wealth": 40128.102,
+  "cvar5_trading_profit": -59871.898,
+  "does_not_purchase": false,
+  "level": "L1",
+  "losing_episode_share": 0.1924,
+  "mean_primary": 89993.5482,
+  "mean_purchase_fraction": 0.9995008630000001,
+  "mean_purchase_frequency": 1.0,
+  "mean_spoiled": 14.8793,
+  "mean_terminal_wealth": 189993.5482,
+  "mean_trading_profit": 89993.5482,
+  "mean_weekly_trading_profit": 89993.5482,
+  "median_primary": 40180.0,
+  "median_terminal_wealth": 140180.0,
+  "median_trading_profit": 40180.0,
+  "n_episodes": 10000,
+  "paired": {
+    "vs_bayesian": {
+      "ci95_hi": -4149.8089549999995,
+      "ci95_lo": -5023.5744,
+      "mean_diff": -4579.2616,
+      "n_pairs": 10000,
+      "share_a_better": 0.0369
+    },
+    "vs_dqn_five_seed_average": {
+      "ci95_hi": 4065.9788614999993,
+      "ci95_lo": 3046.274413,
+      "mean_diff": 3565.097,
+      "n_pairs": 10000,
+      "share_a_better": 0.711
+    }
+  },
+  "policy": "student_bc",
+  "positive_mean_trading_profit": true,
+  "purchase_fraction": 0.9995008630000001,
+  "purchase_frequency": 1.0,
+  "roi": 0.9003848974165418,
+  "rounds": [
+    {
+      "examples": 19500,
+      "round": 0,
+      "student_share": 0.0,
+      "validation_primary": 97651.494
+    },
+    {
+      "examples": 29250,
+      "round": 1,
+      "student_share": 1.0,
+      "validation_primary": 99781.208
+    },
+    {
+      "examples": 39000,
+      "round": 2,
+      "student_share": 1.0,
+      "validation_primary": 100246.768
+    },
+    {
+      "examples": 48750,
+      "round": 3,
+      "student_share": 1.0,
+      "validation_primary": 100776.654
+    },
+    {
+      "examples": 58500,
+      "round": 4,
+      "student_share": 1.0,
+      "validation_primary": 101065.204
+    }
+  ],
+  "sd_primary": 135067.31181390316,
+  "sd_terminal_wealth": 135067.31181390316,
+  "sd_trading_profit": 135067.31181390316,
+  "seconds": 113.01345467567444,
+  "total_profit": 899935482.0,
+  "total_spent": 999500863.0
+}

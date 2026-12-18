@@ -142,6 +142,27 @@ Each agent as a share of the Bayesian policy, version 2 → version 3. The two v
 
 The clearest gain is Recurrent PPO on L1, where all five seeds now buy. Selection did not help everywhere.
 
+### Course-inspired additions
+
+Two methods from the course were added after the main run (`scripts/extras.py`, results in `results/extras/`). They are scored on the same test weeks as everything else, and the settings they need (ridge strength, number of DAgger rounds) were fixed in advance or chosen on validation episodes. They do not change the main tables.
+
+- **Fitted backward induction** (`turnip/fitted_dp.py`; dynamic programming and function approximation lectures). The Bayesian rule sells when `price >= kappa * E[later maximum]`. This keeps the same filter but replaces that test with a continuation value fitted by ridge regression, working backwards from Saturday to Monday on 6,000 simulated training weeks (500 twelve-week episodes on L2_12). It is an approximate DP, not a proof of optimality.
+- **Behaviour cloning and DAgger** (`turnip/imitation.py`; learning-from-people lectures). A 128×128 network on the same `hist` observation as Double DQN is trained to copy the Bayesian policy. Behaviour cloning trains on the expert's own trajectories. DAgger lets the student drive, asks the expert what it would have done in each visited state, and trains on all answers (four rounds). The expert reads public prices only.
+
+Mean test result, with the paired difference to the Bayesian policy and a 95% bootstrap interval:
+
+| Policy | L1 | L2_4 | L2_12 |
+| --- | --- | --- | --- |
+| Bayesian | 94,573 | 1,158,290 | 141,728,026 |
+| Fitted backward induction | 94,669 (+96 [16, 176]) | 1,154,453 (−3,837 [−14,009, +4,224]) | 143,990,309 (+2,262,283 [−1,177,554, +7,454,594]) |
+| Student, behaviour cloning | 89,994 (−4,579 [−5,024, −4,150]) | 979,738 (−178,552 [−201,633, −157,605]) | – |
+| Student, DAgger | 93,665 (−908 [−1,031, −789]) | 1,062,536 (−95,755 [−115,123, −77,514]) | – |
+| Double DQN, five-seed average | 86,428 | 662,477 | 8,601,871 |
+
+- **The Bayesian rule is already close to the best stopping rule for these beliefs.** The fitted rule matches it within noise (on L1 it is ahead by 0.1%), using 128 forecast paths instead of 512.
+- **DAgger beats behaviour cloning on both levels, as the lecture predicts.** On L1 the validation score rose from 97,651 to 101,065 over four rounds; on L2_4 it rose from 1.08M to 1.16–1.19M and was not monotone (the last round dipped).
+- **Double DQN's gap is a learning gap, not missing information.** A network on the same observation reaches 99% of the Bayesian policy on L1 and 92% on L2_4 from about 60,000 labelled steps, where Double DQN gets 91% and 57% from 200,000 steps of reward. The student needs the expensive expert, so this is not a like-for-like RL result.
+
 ### Ablations
 
 The L1 ablation study uses seeds 42, 43, 44 (12 runs), the same 200,000-step curriculum and the tuned L1 hyperparameters of the corresponding algorithm. All four are evaluated on the full test:
@@ -178,6 +199,21 @@ A tuning trial uses one seed and, for most algorithms, a shorter budget than fin
 - **Calibration.** `turnip/bayes/validation.py` simulates 20,000 weeks, runs the filter at every price prefix length 0..12, and compares mean predicted probability with empirical frequency in 10 bins. It reports expected calibration error per prefix in `results/bayes_validation/` (`calibration_summary.json`, `calibration_points.csv`, `calibration_ece.csv`, `calibration_curves.*`).
 - **ABC comparison.** The same module runs exact-match rejection sampling on the first two selling prices with base 100, targeting 100,000 base-matched simulations, and compares the ABC posterior with the exact filter posterior on five observed prefixes (`results/bayes_validation/abc_validation.json`, `abc_comparison.*`). Posterior-sharpness checks are in the pytest suite.
 - **Scope.** The Bayesian policy is a rule-aware heuristic, not an optimal-stopping solution. L3 (shared information between players), B2 (Longstaff–Schwartz approximation), and Bayesian purchase sizing are not part of the final comparison.
+
+## Course connections
+
+How the course topics appear in this project. "Not used" means a deliberate omission, not an oversight.
+
+| Lectures | Used | Not used |
+| --- | --- | --- |
+| 1–2 Reward hypothesis, exploration | Step reward `delta_bells / B0`; the return identity; ε-greedy in DQN, entropy in PPO | UCB and Thompson sampling: each week has one stopping decision with a known structure, not a bandit |
+| 3–4 MDPs, dynamic programming | γ tuned and compared; fitted backward induction (added) | Exact DP: the belief state is continuous |
+| 5–6 Model-free prediction and control | Double DQN (Double Q-learning); off-policy replay | Tabular methods and eligibility traces |
+| 7–8 Function approximation, deep RL | Target network, replay buffer, Double DQN, the deadly triad as a reason for seed spread | Prioritised replay, dueling heads, n-step targets |
+| 9 Planning and models | The Bayesian policy plans by simulating 512 futures from a known model | Learned models, Dyna, MCTS |
+| 10 Policy gradients | PPO (clipped trust region, learned baseline), Recurrent PPO | Continuous-action methods |
+| 11 Learning about many things | The belief observation (a prediction as state); the belief ablations | Auxiliary losses, PopArt, distributional RL (e.g. QR-DQN for the heavy L2 tails) |
+| 12 Learning from people | Behaviour cloning and DAgger from the Bayesian policy (added) | Inverse RL and RLHF: there is a reward and no human labeller |
 
 ## Installation and checks
 
@@ -233,6 +269,12 @@ make evaluate                                # needs the trained models
 .venv/bin/python scripts/analyze.py
 ```
 
+The course-inspired additions run separately (about 25 minutes with six workers) and skip finished results:
+
+```bash
+.venv/bin/python scripts/extras.py --workers 6
+```
+
 Bayesian calibration and ABC are not part of the pipeline:
 
 ```bash
@@ -249,6 +291,7 @@ Bayesian calibration and ABC are not part of the pipeline:
 - **Tuning:** `results/tuning/<level>/<algorithm>/`.
 - **Selection:** `results/selection/` and each study's `selected_config.json`.
 - **Training:** `results/train/`, including the final and ablation `model.zip` files.
+- **Extras:** `results/extras/<level>/<policy>/` and `results/extras/summary.csv`.
 - **Validation artifacts:** `results/bayes_kappa/`, `results/threshold_sweep/`, `results/bayes_validation/`.
 - **Archive:** `archive/v1/` (first full run), `archive/v2/` (second run; its model files are not in git) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
 - **Report and slides:** `report/` (DOCX and PPTX built from `results/final/`).
@@ -272,7 +315,8 @@ turnips-simulator/
 ├── configs/              # environment, agents, Bayesian, Optuna spaces, warm starts
 ├── turnip/               # package: generator, env, metrics, train, tune, evaluate
 │   ├── baselines/  bayes/  agents/
-├── scripts/              # experiment pipeline
+├── scripts/              # experiment pipeline, extras.py
+
 ├── tests/
 ├── results/
 │   ├── final/            # current held-out test, tables, figures

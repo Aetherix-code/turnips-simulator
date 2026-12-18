@@ -1,0 +1,78 @@
+{
+  "cvar5": 110955.0,
+  "cvar5_terminal_wealth": 110955.0,
+  "cvar5_trading_profit": -4045.0,
+  "does_not_purchase": false,
+  "level": "L2_4",
+  "losing_episode_share": 0.025,
+  "mean_primary": 1062535.5795,
+  "mean_purchase_fraction": 0.9996940554438679,
+  "mean_purchase_frequency": 1.0,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 1062535.5795,
+  "mean_trading_profit": 947535.5795,
+  "mean_weekly_trading_profit": null,
+  "median_primary": 654201.0,
+  "median_terminal_wealth": 654201.0,
+  "median_trading_profit": 539201.0,
+  "n_episodes": 2000,
+  "paired": {
+    "vs_bayesian": {
+      "ci95_hi": -77514.0133875,
+      "ci95_lo": -115123.1049125,
+      "mean_diff": -95754.697,
+      "n_pairs": 2000,
+      "share_a_better": 0.0845
+    },
+    "vs_dqn_five_seed_average": {
+      "ci95_hi": 436735.4068775,
+      "ci95_lo": 361755.4475199999,
+      "mean_diff": 400058.11029999994,
+      "n_pairs": 2000,
+      "share_a_better": 0.893
+    }
+  },
+  "policy": "student_dagger",
+  "positive_mean_trading_profit": true,
+  "purchase_fraction": 0.9996940554438679,
+  "purchase_frequency": 1.0,
+  "roi": 0.7585458467862275,
+  "rounds": [
+    {
+      "examples": 20800,
+      "round": 0,
+      "student_share": 0.0,
+      "validation_primary": 1077499.3733333333
+    },
+    {
+      "examples": 31200,
+      "round": 1,
+      "student_share": 1.0,
+      "validation_primary": 1112593.3866666667
+    },
+    {
+      "examples": 41600,
+      "round": 2,
+      "student_share": 1.0,
+      "validation_primary": 1164380.4733333334
+    },
+    {
+      "examples": 52000,
+      "round": 3,
+      "student_share": 1.0,
+      "validation_primary": 1187487.2
+    },
+    {
+      "examples": 62400,
+      "round": 4,
+      "student_share": 1.0,
+      "validation_primary": 1155297.9133333333
+    }
+  ],
+  "sd_primary": 1240857.7593725016,
+  "sd_terminal_wealth": 1240857.7593725016,
+  "sd_trading_profit": 1240857.7593725016,
+  "seconds": 129.83300304412842,
+  "total_profit": 1895071159.0,
+  "total_spent": 2498294819.0
+}
