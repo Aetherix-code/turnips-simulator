@@ -1,0 +1,108 @@
+{
+  "candidates": [
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.22866717523360194,
+        "ent_coef": 0.0006874173213017618,
+        "gae_lambda": 0.9819893819434544,
+        "gamma": 1.0,
+        "learning_rate": 0.00022575239806226765,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.4492307212289917
+      },
+      "mean_score": 795974.3373333333,
+      "seed_scores": [
+        218535.228,
+        573924.69,
+        1595463.094
+      ],
+      "trial": 7,
+      "tuning_value": 4128367.042
+    },
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.21360445032223283,
+        "ent_coef": 0.00015633879580538685,
+        "gae_lambda": 0.9648605055589881,
+        "gamma": 1.0,
+        "learning_rate": 0.0004985475841518405,
+        "max_grad_norm": 0.5,
+        "n_epochs": 17,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.3629186883619682
+      },
+      "mean_score": 3213059.822666667,
+      "seed_scores": [
+        1605417.156,
+        1779882.422,
+        6253879.89
+      ],
+      "trial": 28,
+      "tuning_value": 3831452.776
+    },
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 128,
+        "clip_range": 0.2238872638621239,
+        "ent_coef": 0.00017728722035489501,
+        "gae_lambda": 0.9784783303154615,
+        "gamma": 1.0,
+        "learning_rate": 0.00022152787964709533,
+        "max_grad_norm": 0.5,
+        "n_epochs": 20,
+        "n_steps": 512,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.38991058115689226
+      },
+      "mean_score": 4914663.463333334,
+      "seed_scores": [
+        8154961.686,
+        155000.0,
+        6434028.704
+      ],
+      "trial": 19,
+      "tuning_value": 3524769.892
+    }
+  ],
+  "effective": {
+    "algorithm": "ppo",
+    "batch_size": 128,
+    "clip_range": 0.2238872638621239,
+    "ent_coef": 0.00017728722035489501,
+    "gae_lambda": 0.9784783303154615,
+    "gamma": 1.0,
+    "learning_rate": 0.00022152787964709533,
+    "max_grad_norm": 0.5,
+    "n_epochs": 20,
+    "n_steps": 512,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.38991058115689226
+  },
+  "seeds": [
+    47,
+    48,
+    49
+  ],
+  "trial_number": 19
+}

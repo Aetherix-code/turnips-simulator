@@ -1,0 +1,53 @@
+{
+  "algorithm": "ppo_recurrent",
+  "best_params": {
+    "clip_range": 0.2,
+    "enable_critic_lstm": true,
+    "ent_coef": 1e-08,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "lstm_hidden_size": 64,
+    "n_epochs": 10,
+    "n_lstm_layers": 1,
+    "n_steps_batch": "128x64",
+    "net_arch": "[64, 64]",
+    "vf_coef": 0.5
+  },
+  "effective": {
+    "algorithm": "ppo_recurrent",
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "enable_critic_lstm": true,
+    "ent_coef": 1e-08,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "learning_rate": 0.0003,
+    "lstm_hidden_size": 64,
+    "max_grad_norm": 0.5,
+    "n_epochs": 10,
+    "n_lstm_layers": 1,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "shared_lstm": false,
+    "vf_coef": 0.5
+  },
+  "level": "L2_4",
+  "n_trials": 50,
+  "n_trials_completed": 1,
+  "n_trials_planned": 50,
+  "n_trials_total": 2,
+  "n_validation_episodes": 100,
+  "obs_mode": "min",
+  "primary_key": "mean_terminal_wealth",
+  "protocol": "direct",
+  "time_limited": true,
+  "training_seed": 42,
+  "trial_number": 0,
+  "trial_steps": 50000,
+  "value": 108256.37,
+  "warmstart": true
+}

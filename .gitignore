@@ -11,6 +11,7 @@ dist/
 # Heavy artefacts (regenerable from seeds; see README)
 results/eval/*.npz
 results/*_rows.csv
+archive/**/*_rows.csv
 results/*_threshold_sweep.csv
 results/models/
 results/plots/
@@ -22,3 +23,6 @@ tensorboard/
 
 # macOS
 .DS_Store
+
+# Final and ablation checkpoints are small and kept, so a clone can evaluate.
+!results/train/**/model.zip

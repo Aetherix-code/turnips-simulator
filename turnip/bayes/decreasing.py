@@ -41,8 +41,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from turnip.bayes.likelihood import uniform_price_likelihood
-from turnip.price_generator import intceil
+from turnip.bayes.likelihood import price_fractions
 
 DEFAULT_GRID_SPACING = 0.0005
 
@@ -69,60 +68,18 @@ def _grid_edges(low: float, high: float, spacing: float) -> np.ndarray:
     return np.linspace(low, high, count + 1)
 
 
-def _price_fraction(price: int, base: int, low: float, high: float) -> float:
-    """Share of ``[low, high)`` that ``intceil`` maps to ``price``.
+def _decrement_cdf(
+    points: np.ndarray, low: np.ndarray, high: np.ndarray, fixed: float, extra: float
+) -> np.ndarray:
+    """CDF of ``U - V`` at ``points``, one row per source bin.
 
-    Nonnegative intervals use ``uniform_price_likelihood``. A bin that reaches
-    below zero is split there, because that primitive rejects negative multipliers.
+    ``U`` is uniform on ``[low, high)`` and ``V`` on ``[fixed, fixed + extra)``.
     """
-    if high <= low:
-        return 0.0
-    if low >= 0.0:
-        return uniform_price_likelihood(price, base, low, high)
-    if high <= 0.0:
-        return _signed_price_fraction(price, base, low, high)
-    width = high - low
-    negative = (0.0 - low) * _signed_price_fraction(price, base, low, 0.0)
-    positive = high * uniform_price_likelihood(price, base, 0.0, high)
-    return (negative + positive) / width
-
-
-def _signed_price_fraction(price: int, base: int, low: float, high: float) -> float:
-    """Same overlap as ``uniform_price_likelihood``, without its nonnegative check."""
-
-    def reached(multiplier: float, target: int) -> bool:
-        return intceil(multiplier * base) >= target
-
-    def first(target: int) -> float | None:
-        if not reached(high, target):
-            return None
-        if reached(low, target):
-            return low
-        left, right = low, high
-        for _ in range(80):
-            mid = (left + right) / 2.0
-            if reached(mid, target):
-                right = mid
-            else:
-                left = mid
-        return right
-
-    lower = first(price)
-    if lower is None or intceil(lower * base) != price:
-        return 0.0
-    upper = first(price + 1)
-    if upper is None:
-        upper = high
-    return max(0.0, upper - lower) / (high - low)
-
-
-def _decrement_cdf(points: np.ndarray, low: float, high: float, fixed: float, extra: float) -> np.ndarray:
-    """CDF of ``U - V`` at ``points``, for ``U`` uniform on ``[low, high)`` and ``V`` uniform on ``[fixed, fixed + extra)``."""
     decrement_low = fixed
     decrement_high = fixed + extra
     width = decrement_high - decrement_low
-    shifted_high = high - points
-    shifted_low = low - points
+    shifted_high = high[:, None] - points[None, :]
+    shifted_low = low[:, None] - points[None, :]
 
     def antiderivative(x: np.ndarray) -> np.ndarray:
         below = x - decrement_low
@@ -133,9 +90,9 @@ def _decrement_cdf(points: np.ndarray, low: float, high: float, fixed: float, ex
         above = 0.5 * width
         return np.where(x <= decrement_low, below, np.where(x <= decrement_high, middle, above))
 
-    cdf = (antiderivative(shifted_high) - antiderivative(shifted_low)) / (high - low)
+    cdf = (antiderivative(shifted_high) - antiderivative(shifted_low)) / (high - low)[:, None]
     cdf = np.clip(cdf, 0.0, 1.0)
-    return np.maximum.accumulate(cdf)
+    return np.maximum.accumulate(cdf, axis=1)
 
 
 @dataclass
@@ -171,12 +128,11 @@ class DecreasingRateDistribution:
             raise ValueError(f"base must be positive, got {base}")
         if self.total_mass() <= 0.0:
             return 0.0
-        evidence = 0.0
-        for left, right, weight in zip(self.edges[:-1], self.edges[1:], self.mass, strict=True):
-            if weight <= 0.0:
-                continue
-            evidence += float(weight) * _price_fraction(int(price), base, float(left), float(right))
-        return evidence
+        return float(np.sum(self._weighted_fractions(int(price), base)))
+
+    def _weighted_fractions(self, price: int, base: int) -> np.ndarray:
+        fractions = price_fractions(price, base, self.edges[:-1], self.edges[1:])
+        return np.where(self.mass > 0.0, self.mass * fractions, 0.0)
 
     def condition(self, price: int, base: int) -> DecreasingRateDistribution:
         """Reweight the current multiplier by the observed price, without normalizing.
@@ -187,13 +143,7 @@ class DecreasingRateDistribution:
         base = int(base)
         if base <= 0:
             raise ValueError(f"base must be positive, got {base}")
-        updated = np.zeros_like(self.mass)
-        for index, (left, right, weight) in enumerate(
-            zip(self.edges[:-1], self.edges[1:], self.mass, strict=True)
-        ):
-            if weight <= 0.0:
-                continue
-            updated[index] = float(weight) * _price_fraction(int(price), base, float(left), float(right))
+        updated = self._weighted_fractions(int(price), base)
         return DecreasingRateDistribution(
             self.edges.copy(),
             np.maximum(updated, 0.0),
@@ -215,22 +165,17 @@ class DecreasingRateDistribution:
         new_low = float(self.edges[0] - (self.fixed + self.extra))
         new_high = float(self.edges[-1] - self.fixed)
         edges = _grid_edges(new_low, new_high, self.spacing)
-        updated = np.zeros(edges.size - 1)
-        for left, right, weight in zip(self.edges[:-1], self.edges[1:], self.mass, strict=True):
-            if weight <= 0.0:
-                continue
-            cdf = _decrement_cdf(edges, float(left), float(right), self.fixed, self.extra)
-            piece = np.maximum(np.diff(cdf), 0.0)
-            piece_total = float(piece.sum())
-            if piece_total <= 0.0:
-                continue
-            # A covering grid loses only roundoff. A short grid must not be
-            # scaled back up to the full source mass.
-            if piece_total >= 1.0 - 1e-8:
-                piece = piece * (float(weight) / piece_total)
-            else:
-                piece = piece * float(weight)
-            updated += piece
+        live = self.mass > 0.0
+        weights = self.mass[live]
+        cdf = _decrement_cdf(
+            edges, self.edges[:-1][live], self.edges[1:][live], self.fixed, self.extra
+        )
+        pieces = np.maximum(np.diff(cdf, axis=1), 0.0)
+        totals = pieces.sum(axis=1)
+        # A covering grid loses only roundoff. A short grid must not be
+        # scaled back up to the full source mass.
+        scale = np.where(totals >= 1.0 - 1e-8, weights / np.maximum(totals, 1e-300), weights)
+        updated = scale @ pieces
         return DecreasingRateDistribution(
             edges,
             np.maximum(updated, 0.0),

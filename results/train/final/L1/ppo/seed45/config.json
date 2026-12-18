@@ -52,6 +52,6 @@
   "output_dir": "/Users/dalit/Developer/turnips-simulator/results/train/final/L1/ppo/seed45",
   "protocol": "curriculum",
   "requested_steps": 200000,
-  "runtime_seconds": 137.55216262489557,
+  "runtime_seconds": 117.22959512495436,
   "seed": 45
 }

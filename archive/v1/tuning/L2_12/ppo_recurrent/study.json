@@ -1,0 +1,173 @@
+[
+  {
+    "number": 0,
+    "params": {
+      "clip_range": 0.2,
+      "enable_critic_lstm": true,
+      "ent_coef": 1e-08,
+      "gae_lambda": 0.95,
+      "gamma": 1.0,
+      "learning_rate": 0.0003,
+      "lstm_hidden_size": 64,
+      "n_epochs": 10,
+      "n_lstm_layers": 1,
+      "n_steps_batch": "256x64",
+      "net_arch": "[64, 64]",
+      "vf_coef": 0.5
+    },
+    "seconds": 298.757994,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 50176,
+      "batch_size": 64,
+      "effective_hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 64,
+        "clip_range": 0.2,
+        "enable_critic_lstm": true,
+        "ent_coef": 1e-08,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "lstm_hidden_size": 64,
+        "max_grad_norm": 0.5,
+        "n_epochs": 10,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.5
+      },
+      "n_steps": 256,
+      "obs_mode": "min",
+      "protocol": "direct",
+      "runtime_seconds": 298.71758966706693
+    },
+    "value": 155000.0
+  },
+  {
+    "number": 1,
+    "params": {
+      "clip_range": 0.26648852816008434,
+      "enable_critic_lstm": false,
+      "ent_coef": 3.0645998412411426e-07,
+      "gae_lambda": 0.9969909852161994,
+      "gamma": 0.99,
+      "learning_rate": 0.0005399484409787432,
+      "lstm_hidden_size": 32,
+      "n_epochs": 13,
+      "n_lstm_layers": 1,
+      "n_steps_batch": "256x128",
+      "net_arch": "[128, 128]",
+      "vf_coef": 0.42727747704497043
+    },
+    "seconds": 242.24937,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 50176,
+      "batch_size": 128,
+      "effective_hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 128,
+        "clip_range": 0.26648852816008434,
+        "enable_critic_lstm": false,
+        "ent_coef": 3.0645998412411426e-07,
+        "gae_lambda": 0.9969909852161994,
+        "gamma": 0.99,
+        "learning_rate": 0.0005399484409787432,
+        "lstm_hidden_size": 32,
+        "max_grad_norm": 0.5,
+        "n_epochs": 13,
+        "n_lstm_layers": 1,
+        "n_steps": 256,
+        "net_arch": [
+          128,
+          128
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.42727747704497043
+      },
+      "n_steps": 256,
+      "obs_mode": "min",
+      "protocol": "direct",
+      "runtime_seconds": 242.22133183316328
+    },
+    "value": 154125.31
+  },
+  {
+    "number": 2,
+    "params": {
+      "clip_range": 0.16092275383467414,
+      "enable_critic_lstm": false,
+      "ent_coef": 4.827305651975693e-08,
+      "gae_lambda": 0.9808397348116461,
+      "gamma": 1.0,
+      "learning_rate": 2.1930485556643678e-05,
+      "lstm_hidden_size": 128,
+      "n_epochs": 4,
+      "n_lstm_layers": 2,
+      "n_steps_batch": "256x128",
+      "net_arch": "[64, 64]",
+      "vf_coef": 0.7789631185585097
+    },
+    "seconds": 171.65426,
+    "state": "TrialState.COMPLETE",
+    "user_attrs": {
+      "actual_steps": 50176,
+      "batch_size": 128,
+      "effective_hyperparams": {
+        "algorithm": "ppo_recurrent",
+        "batch_size": 128,
+        "clip_range": 0.16092275383467414,
+        "enable_critic_lstm": false,
+        "ent_coef": 4.827305651975693e-08,
+        "gae_lambda": 0.9808397348116461,
+        "gamma": 1.0,
+        "learning_rate": 2.1930485556643678e-05,
+        "lstm_hidden_size": 128,
+        "max_grad_norm": 0.5,
+        "n_epochs": 4,
+        "n_lstm_layers": 2,
+        "n_steps": 256,
+        "net_arch": [
+          64,
+          64
+        ],
+        "shared_lstm": false,
+        "vf_coef": 0.7789631185585097
+      },
+      "n_steps": 256,
+      "obs_mode": "min",
+      "protocol": "direct",
+      "runtime_seconds": 171.62404770893045
+    },
+    "value": 129661.84
+  },
+  {
+    "number": 3,
+    "params": {
+      "clip_range": 0.1777354579378964,
+      "enable_critic_lstm": true,
+      "ent_coef": 7.933105363733006e-07,
+      "gae_lambda": 0.9325330330763264,
+      "gamma": 0.99,
+      "learning_rate": 0.0006978281265126031,
+      "lstm_hidden_size": 128,
+      "n_epochs": 4,
+      "n_lstm_layers": 2,
+      "n_steps_batch": "256x256",
+      "net_arch": "[64, 64]",
+      "vf_coef": 0.8801162564063505
+    },
+    "seconds": 145.977585,
+    "state": "TrialState.FAIL",
+    "user_attrs": {
+      "batch_size": 256,
+      "n_steps": 256
+    },
+    "value": null
+  }
+]

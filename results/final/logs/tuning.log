@@ -1,0 +1,13 @@
+REMAINING {'dqn_L0': 0, 'ppo_L0': 0, 'ppo_recurrent_L0': 0, 'dqn_L1': 0, 'ppo_L1': 0, 'ppo_recurrent_L1': 0, 'dqn_L2_4': 0, 'ppo_L2_4': 0, 'ppo_recurrent_L2_4': 0, 'dqn_L2_12': 0, 'ppo_L2_12': 0, 'ppo_recurrent_L2_12': 0}
+STUDY dqn L0 completed=50 failed=1
+STUDY ppo L0 completed=50 failed=1
+STUDY ppo_recurrent L0 completed=50 failed=1
+STUDY dqn L1 completed=50 failed=2
+STUDY ppo L1 completed=50 failed=1
+STUDY ppo_recurrent L1 completed=50 failed=1
+STUDY dqn L2_4 completed=50 failed=1
+STUDY ppo L2_4 completed=50 failed=1
+STUDY ppo_recurrent L2_4 completed=50 failed=3
+STUDY dqn L2_12 completed=50 failed=1
+STUDY ppo L2_12 completed=50 failed=1
+STUDY ppo_recurrent L2_12 completed=50 failed=4

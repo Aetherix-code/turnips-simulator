@@ -1,0 +1,112 @@
+{
+  "candidates": [
+    {
+      "effective": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24235,
+        "exploration_final_eps": 0.02084911973301929,
+        "exploration_fraction": 0.4135084365627604,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003933231319580704,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1065,
+        "train_freq": 4
+      },
+      "mean_score": 666961.0713333334,
+      "seed_scores": [
+        752881.878,
+        690781.828,
+        557219.508
+      ],
+      "trial": 24,
+      "tuning_value": 756940.768
+    },
+    {
+      "effective": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 24017,
+        "exploration_final_eps": 0.01592905486850709,
+        "exploration_fraction": 0.38848980143546746,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.0003191094993079024,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 749,
+        "train_freq": 4
+      },
+      "mean_score": 714980.6633333334,
+      "seed_scores": [
+        731747.964,
+        573793.076,
+        839400.95
+      ],
+      "trial": 49,
+      "tuning_value": 722334.978
+    },
+    {
+      "effective": {
+        "algorithm": "dqn",
+        "batch_size": 128,
+        "buffer_size": 33555,
+        "exploration_final_eps": 0.012642350081920667,
+        "exploration_fraction": 0.49050166203454126,
+        "exploration_initial_eps": 1.0,
+        "gamma": 0.99,
+        "gradient_steps": 1,
+        "learning_rate": 0.00042565035287136713,
+        "learning_starts": 1000,
+        "net_arch": [
+          256,
+          256
+        ],
+        "target_update_interval": 1363,
+        "train_freq": 4
+      },
+      "mean_score": 644918.6026666667,
+      "seed_scores": [
+        641482.158,
+        636427.104,
+        656846.546
+      ],
+      "trial": 50,
+      "tuning_value": 713751.072
+    }
+  ],
+  "effective": {
+    "algorithm": "dqn",
+    "batch_size": 128,
+    "buffer_size": 24017,
+    "exploration_final_eps": 0.01592905486850709,
+    "exploration_fraction": 0.38848980143546746,
+    "exploration_initial_eps": 1.0,
+    "gamma": 0.99,
+    "gradient_steps": 1,
+    "learning_rate": 0.0003191094993079024,
+    "learning_starts": 1000,
+    "net_arch": [
+      256,
+      256
+    ],
+    "target_update_interval": 749,
+    "train_freq": 4
+  },
+  "seeds": [
+    47,
+    48,
+    49
+  ],
+  "trial_number": 49
+}

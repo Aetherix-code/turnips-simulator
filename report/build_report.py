@@ -15,7 +15,9 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "results" / "eval" / "final_full_spec_20261216"
+FINAL = REPO / "results" / "final"
+V2_TABLES = REPO / "archive" / "v2" / "final" / "tables"
+TUNING = REPO / "results" / "tuning"
 FIGURES = Path(__file__).resolve().parent / "figures"
 OUT = Path(__file__).resolve().parent / "report.docx"
 
@@ -142,7 +144,7 @@ def _table(
     doc.add_paragraph()
 
 
-def _figure(doc: Document, path: Path, caption: str, *, width: float = 6.3) -> None:
+def _figure(doc: Document, path: Path, caption: str, *, width: float = 5.4) -> None:
     if not path.exists():
         raise FileNotFoundError(f"missing report figure: {path}")
     doc.add_picture(str(path), width=Inches(width))
@@ -199,16 +201,18 @@ def _load_data() -> dict[str, Any]:
             REPO / "results" / "bayes_validation" / "abc_validation.json"
         ),
         "kappa": _load_json(
-            REPO / "results" / "eval" / "bayes_kappa_20261216" / "summary.json"
+            REPO / "results" / "bayes_kappa" / "summary.json"
         ),
         "threshold": _load_json(
-            REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+            REPO / "results" / "threshold_sweep" / "summary.json"
         ),
+        "v2_across": _load_json(V2_TABLES / "across_seeds.json"),
+        "v2_ordering": _load_json(V2_TABLES / "ordering_check.json"),
     }
 
 
 def _threshold_theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         return float(json.loads(path.read_text(encoding="utf-8"))["best_theta"])
     return 2.0
@@ -217,11 +221,9 @@ def _threshold_theta() -> float:
 def _ref_name(level: str, kind: str) -> str:
     prefix = PREFIX[level]
     if kind == "bayes":
-        return (
-            f"{prefix}_bayesian_b1"
-            if level in {"L0", "L1"}
-            else f"{prefix}_bayesian_b"
-        )
+        if level == "L0":
+            return f"{prefix}_bayesian_known"
+        return f"{prefix}_bayesian_b1" if level == "L1" else f"{prefix}_bayesian_b"
     if kind == "bayes_reset":
         return f"{prefix}_bayesian_a"
     if kind == "threshold":
@@ -300,7 +302,9 @@ def _main_result_rows(level: str, data: dict[str, Any]) -> list[list[str]]:
     reference_specs = [
         ("Threshold", _ref_name(level, "threshold")),
         (
-            "Bayesian B1" if level in {"L0", "L1"} else "Bayesian B (prop.)",
+            {"L0": "Bayesian (known pattern)", "L1": "Bayesian B1"}.get(
+                level, "Bayesian B (prop.)"
+            ),
             bayes,
         ),
     ]
@@ -421,62 +425,77 @@ def _ablation_rows(data: dict[str, Any]) -> list[list[str]]:
 
 
 def _tuning_rows(data: dict[str, Any]) -> list[list[str]]:
+    """Selected configurations: Optuna best trial, selected trial, and its validation score."""
     tuning = data.get("tuning")
     if tuning is None or tuning.empty:
         return []
-    tuning = tuning.copy()
-    tuning["_level"] = tuning["level"].map(
-        {level: index for index, level in enumerate(LEVELS)}
-    )
-    tuning["_algorithm"] = tuning["algorithm"].map(
-        {algorithm: index for index, algorithm in enumerate(ALGORITHMS)}
-    )
+    best_trial = {
+        (row["level"], row["algorithm"]): int(row["best_trial"])
+        for _, row in tuning.iterrows()
+    }
     rows = [
         [
             "Lvl",
             "Algo",
-            "Best",
-            "Trial d/p",
+            "Optuna best",
+            "Selected",
+            "Sel. score",
             "LR",
             "Gamma",
             "Steps",
             "Batch",
-            "Entropy",
             "Net/LSTM",
         ]
     ]
-    for _, record in tuning.sort_values(["_level", "_algorithm"]).iterrows():
-        net = record.get("net_arch")
-        if (
-            record.get("lstm_hidden_size") is not None
-            and str(record["algorithm"]) == "ppo_recurrent"
-        ):
-            net_text = f"{net}/h{record.get('lstm_hidden_size')}"
-        else:
-            net_text = str(net)
-        rows.append(
-            [
-                str(record["level"]),
-                {
-                    "dqn": "DQN",
-                    "ppo": "PPO",
-                    "ppo_recurrent": "Recurrent",
-                }.get(str(record["algorithm"]), str(record["algorithm"])),
-                _fmt(
-                    record["best_value"],
-                    0 if abs(float(record["best_value"])) >= 100_000 else 1,
-                ),
-                f"{record['best_trial']} "
-                f"({int(record.get('n_trials_completed', 0))}/"
-                f"{int(record.get('n_trials_planned', 0))})",
-                _fmt(record.get("learning_rate"), 5),
-                str(record.get("gamma")),
-                _fmt(record.get("n_steps"), 0),
-                _fmt(record.get("batch_size"), 0),
-                _fmt(record.get("ent_coef"), 5),
-                net_text,
-            ]
-        )
+    names = {"dqn": "DQN", "ppo": "PPO", "ppo_recurrent": "Recurrent"}
+    for level in LEVELS:
+        for algorithm in ALGORITHMS:
+            path = TUNING / level / algorithm / "selected_config.json"
+            if not path.exists():
+                raise FileNotFoundError(f"missing selected configuration: {path}")
+            record = json.loads(path.read_text(encoding="utf-8"))
+            effective = record["effective"]
+            score = next(
+                candidate["mean_score"]
+                for candidate in record["candidates"]
+                if candidate["trial"] == record["trial_number"]
+            )
+            net = str(effective.get("net_arch"))
+            if algorithm == "ppo_recurrent":
+                net = f"{net}/h{effective.get('lstm_hidden_size')}"
+            rows.append(
+                [
+                    level,
+                    names[algorithm],
+                    str(best_trial[(level, algorithm)]),
+                    str(record["trial_number"]),
+                    _fmt(score, 0),
+                    _fmt(effective.get("learning_rate"), 5),
+                    str(effective.get("gamma")),
+                    _fmt(effective.get("n_steps"), 0) if "n_steps" in effective else "—",
+                    _fmt(effective.get("batch_size"), 0),
+                    net,
+                ]
+            )
+    return rows
+
+
+def _version_rows(data: dict[str, Any]) -> list[list[str]]:
+    """Share of the Bayesian policy: version 2 test weeks versus version 3 test weeks."""
+    old_across = data.get("v2_across")
+    old_ordering = data.get("v2_ordering")
+    new_across = data.get("across")
+    new_ordering = data.get("ordering")
+    if not (old_across and old_ordering and new_across and new_ordering):
+        return []
+    rows = [["Agent", "L0", "L1", "L2 (4 weeks)", "L2 (12 weeks)"]]
+    for algorithm in ALGORITHMS:
+        cells = []
+        for level in LEVELS:
+            old = old_across[level][algorithm]["mean"] / old_ordering[level]["bayesian"]
+            new = new_across[level][algorithm]["mean"] / new_ordering[level]["bayesian"]
+            cells.append(f"{100 * old:.1f}% -> {100 * new:.1f}%")
+        rows.append([algorithm.replace("_", " "), *cells])
     return rows
 
 
@@ -611,6 +630,13 @@ def _static_front_matter(doc: Document) -> None:
         "heuristic selling rule, and a privileged hindsight policy that sees the week's future "
         "prices.",
     )
+    _p(
+        doc,
+        "This report describes the third full run of the experiment (version 3). The first "
+        "two runs were reviewed and re-run after fixes; their results are kept in the "
+        "repository. The Methodology and Discussion sections state what changed between "
+        "versions and what the changes can and cannot show.",
+    )
     _bullets(
         doc,
         [
@@ -618,10 +644,12 @@ def _static_front_matter(doc: Document) -> None:
             "reference values and a transition matrix.",
             "Implement Double DQN, PPO, and Recurrent PPO, plus threshold, random, fixed-slot, "
             "Bayesian, and privileged hindsight references.",
-            "Tune each RL algorithm on every level with an Optuna TPE search and a fixed "
-            "validation split.",
+            "Tune each RL algorithm on every level with an Optuna TPE search (50 trials per "
+            "study), then choose among the three best trials by retraining each on three "
+            "further seeds at the full budget and scoring it on a fixed validation split.",
             "Retrain each selected configuration on five training seeds and evaluate every policy "
-            "on the same full held-out test sets.",
+            "on the same full held-out test sets, which were not used by any earlier version of "
+            "the project.",
             "Report paired bootstrap comparisons, risk metrics, learning efficiency, and the "
             "observation ablations.",
         ],
@@ -664,7 +692,8 @@ def _static_front_matter(doc: Document) -> None:
         "base b and cash w, the agent buys floor(w a / (4 b)) turnips. On a selling slot, with "
         "inventory h, it sells floor(h a / 4) turnips at the current price. Every action is "
         "legal: selling with no inventory does nothing. The step reward is the change in cash "
-        "divided by B0 = 100,000 and gamma is 1 for the reported training runs. A logarithmic "
+        "divided by B0 = 100,000. The discount factor is tuned over {0.99, 1.0}; it is 1.0 for all "
+        "PPO and Recurrent PPO runs and for DQN on L2 (12 weeks), and 0.99 for DQN on the other levels. A logarithmic "
         "weekly reward mode exists in the environment but was not the training objective. "
         "The L1 objective is mean weekly trading profit; the L2 objective is mean terminal "
         "wealth. Trading profit is terminal wealth minus initial wealth minus external income.",
@@ -696,13 +725,14 @@ def _static_front_matter(doc: Document) -> None:
     )
     _p(
         doc,
-        "The split bases are train 1000, validation 2000, and test 9001; the scenario seed is "
-        "split_base × 100 + n_weeks. The final evaluation uses 10,000 L1 weeks and 2,000 "
-        "episodes for each L2 horizon (four and twelve weeks). The L0 test uses the same "
-        "one-week test weeks as L1. Every policy is evaluated on the same episodes, which "
-        "provides common random numbers. Five training seeds (42–46) are retained for every "
-        "algorithm and level; no seed is removed after the test. The original pilot experiment "
-        "is still present under results/eval/final_heldout_test_l1_l2_20261213/.",
+        "The split bases are train 1000, validation 2000, and test 7301; the scenario seed is "
+        "split_base × 100 + n_weeks (test seeds 730101, 730104 and 730112). The final "
+        "evaluation uses 10,000 L1 weeks and 2,000 episodes for each L2 horizon (four and "
+        "twelve weeks). The L0 test uses the same one-week test weeks as L1. Every policy is "
+        "evaluated on the same episodes, which provides common random numbers. Five training "
+        "seeds (42–46) are retained for every algorithm and level; no seed is removed after "
+        "the test. Versions 1 and 2 used test split 9001; version 3 uses new weeks that "
+        "no earlier run or pilot has evaluated.",
     )
     _p(
         doc,
@@ -710,7 +740,7 @@ def _static_front_matter(doc: Document) -> None:
         "L2), median and sample standard deviation, the share of losing episodes, CVaR of the "
         "worst 5%, purchase frequency, purchase fraction, ROI (total profit / total spent), "
         "ratio to the Bayesian baseline and to hindsight, and paired episode differences with "
-        "2,000 bootstrap resamples (seed 9001). Learning efficiency is the first environment "
+        "2,000 bootstrap resamples (seed 9001, the bootstrap random seed). Learning efficiency is the first environment "
         "step at which a validation curve reaches 95% of its final validation value and 95% of "
         "the Bayesian validation value.",
     )
@@ -720,7 +750,7 @@ def _static_front_matter(doc: Document) -> None:
         "The threshold rule buys the full budget on Sunday and sells everything at the first "
         "slot where price/base >= theta, otherwise on Saturday afternoon. Theta was selected "
         "by a grid search from 1.0 to 3.0 in steps of 0.05 on the 10,000-week L1 validation "
-        "split; the selected theta is stored in results/eval/threshold_sweep_20261216/. The "
+        "split; the selected value is stored in results/threshold_sweep/summary.json. The "
         "random policy chooses a uniform action at each decision point. The fixed-slot "
         "policies buy the full budget and sell everything at one of the twelve slots. The "
         "hindsight policy buys the full budget and sells at the week's maximum future price; "
@@ -742,9 +772,11 @@ def _static_front_matter(doc: Document) -> None:
         "The selling policy is the heuristic B1 from the implementation plan: on a selling "
         "slot, sell everything if price >= kappa × E[maximum of strictly later slots], where "
         "the expectation is a Monte Carlo forecast from the posterior. Kappa is selected per "
-        "level on the validation split from 0.70 to 1.00 in steps of 0.05; the other settings "
+        "level on the validation split from 0.70 to 1.10 in steps of 0.05 (1.0 was selected on "
+        "every level); the other settings "
         "are 512 predictive trajectories, prediction seed 0, and full-budget Sunday purchases. "
-        "On L1 the policy is B1. On L2, Bayesian A resets to the stationary prior every week "
+        "On L0 the same policy starts from the true pattern, so it has the same information "
+        "as the L0 agents; on L1 it is B1. On L2, Bayesian A resets to the stationary prior every week "
         "and Bayesian B propagates the pattern posterior through the transition matrix. The "
         "heuristic is not proven optimal and is not claimed to be a dynamic programming "
         "solution.",
@@ -767,52 +799,77 @@ def _static_front_matter(doc: Document) -> None:
         "network selects the next action and the target network evaluates it; the replay "
         "buffer, target network, epsilon-greedy exploration, Huber loss, and Adam are the "
         "library mechanisms. Recurrent PPO uses sb3_contrib RecurrentPPO with MlpLstmPolicy; "
-        "the hidden size is selected by tuning and recorded in Table 1; all selected recurrent "
-        "configurations use one LSTM layer and no critic LSTM. The recurrent state is carried "
-        "across week boundaries inside "
-        "an L2 episode. Memoryless PPO uses the same min observation so that the recurrent "
-        "architecture is the intended memory difference. L1 and L0 use the curriculum protocol "
-        "from the earlier phase: a selling-only stage followed by unrestricted fine-tuning. "
-        "L2 uses direct training. The final budget is 100,000 steps for L0, 200,000 for L1, "
+        "the hidden size and the critic-LSTM switch are selected by tuning and recorded in "
+        "Table 1; the recurrent state is reset at the start of an episode and carried across "
+        "week boundaries inside an L2 episode. Memoryless PPO uses the same min observation "
+        "so that the recurrent architecture is the intended memory difference. Every level "
+        "uses the same two-stage curriculum of equal halves: a selling-only stage followed by "
+        "unrestricted training. (Versions 1 trained L2 directly, and most L2 PPO seeds then "
+        "never bought.) The final budget is 100,000 steps for L0, 200,000 for L1, "
         "and 200,000 for each L2 horizon; PPO step counters are rounded up to a whole rollout. "
         "The final DQN, PPO, and Recurrent PPO runs use one environment; the plan's suggestion "
         "of 16–64 parallel PPO environments was not used because of the CPU budget.",
     )
-    doc.add_heading("Hyperparameter tuning", level=2)
+    doc.add_heading("Hyperparameter tuning and configuration selection", level=2)
     _p(
         doc,
-        "Optuna's TPE sampler was configured for 50 trials per algorithm and level. The "
-        "search ranges are the ranges in sections 5.3–5.5 of the implementation plan and are "
-        "stored in configs/optuna/. One trial per study was enqueued from the frozen manual "
-        "configuration of the earlier project phase; the remaining trials were chosen by "
-        "TPE. Because the full search exceeded the available CPU budget, the studies were "
-        "time-limited; Table 1 records the completed and planned counts. Each trial used a limited "
-        "budget: 100,000 environment steps for DQN and PPO, 20,000 for Recurrent PPO on "
-        "L0/L1, and 50,000 for Recurrent PPO on the L2 horizons. The selected configurations "
-        "were retrained at the full final budgets reported below. The objective is the "
-        "primary validation metric on 500 episodes for L0/L1 and 100 episodes for L2. Each "
-        "study, its trial table, best effective configuration, optimization history, and "
-        "parameter-importance plot are saved under results/tuning/<level>/<algorithm>/.",
+        "Optuna's TPE sampler ran 50 completed trials for each of the 12 algorithm-by-level "
+        "studies. The search ranges are the ranges in sections 5.3–5.5 of the implementation "
+        "plan and are stored in configs/optuna/. One trial per study is enqueued from a fixed "
+        "manual configuration (configs/warmstart.json); the remaining trials were chosen by "
+        "TPE. Each trial trains from scratch with seed 42 using the same code as final "
+        "training, on a limited budget: 100,000 environment steps for DQN and PPO, 20,000 "
+        "for Recurrent PPO on L0/L1, and 50,000 for Recurrent PPO on the L2 horizons. The "
+        "objective is the primary validation metric on 500 episodes. Each study, its trial "
+        "table, optimization history and parameter-importance plot are saved under "
+        "results/tuning/<level>/<algorithm>/. The test split is never used for tuning.",
     )
     _p(
         doc,
-        "After the search, the best effective configuration was retrained from scratch on "
-        "seeds 42–46. The final seed-level configurations, model hashes, test scenario hashes, "
-        "and the exact evaluation contract are recorded in "
-        "results/eval/final_full_spec_20261216/frozen_evaluation_manifest.json.",
+        "A single seed and a shortened budget make the best trial of a study a noisy and "
+        "possibly biased choice. A selection step therefore retrains the three best distinct "
+        "trials of each study at the full final budget and with the full curriculum, each on "
+        "three new seeds (47, 48 and 49; 108 runs in total), and scores them on validation "
+        "(2,000 weeks for L0/L1, 500 episodes for L2). The candidate with the highest mean over "
+        "the three seeds is the selected configuration. It differs from the study's best "
+        "trial in 8 of the 12 studies (Table 1). The selected configurations were then "
+        "retrained from scratch on the five final seeds 42–46, so no selection run is reused. "
+        "The seed-level configurations, model hashes, test-scenario hashes and the exact "
+        "evaluation contract are recorded in results/final/frozen_evaluation_manifest.json.",
+    )
+    doc.add_heading("What changed between versions", level=2)
+    _p(
+        doc,
+        "Version 1 was reviewed and re-run as version 2 with these fixes: the curriculum is "
+        "used on every level; all 12 tuning studies were extended to 50 trials; the belief "
+        "feature is a price ratio (in version 1 it was clipped to a constant); the L0 "
+        "Bayesian reference receives the known pattern; the kappa search extends to 1.10. "
+        "Version 3 added the multi-seed configuration selection above, new test weeks, and "
+        "a faster implementation of the Bayesian filter that gives the same outputs.",
+    )
+    _p(
+        doc,
+        "The version 3 changes were prompted by the version 2 test results: the "
+        "weak Recurrent PPO result on L1 and the high variance between seeds motivated the "
+        "selection step. The selection itself uses validation data only, and the version 3 "
+        "test weeks were never used before, so the test numbers in this report were not seen "
+        "when the changes were designed. The decision to add selection was, however, "
+        "informed by earlier test results, and the report states this rather than treating "
+        "the protocol as fixed in advance.",
     )
     doc.add_heading("Ablations", level=2)
     _p(
         doc,
-        "On L1, three seeds (42–44) compare PPO with the hist observation and DQN with the "
-        "min observation against the matching main configuration. The two belief-observation "
-        "ablations (PPO and DQN) were also trained and saved, but they were not included in "
-        "the full-test comparison: the belief provider made ten thousand episodes prohibitively "
-        "slow and the first provider pass returned the expected-maximum feature in price units "
-        "instead of a ratio. The saved training summaries for those runs remain under "
-        "results/train/ablations/. The ablations use the same curriculum protocol and tuned "
-        "hyperparameters as the corresponding main algorithm. L0 is itself the known-pattern "
-        "sanity check for all three agents.",
+        "On L1, three seeds (42–44) are trained for four ablations and evaluated on the full "
+        "test: PPO with the hist observation, DQN with the min observation, PPO with the "
+        "belief observation, and DQN with the belief observation, each compared with the "
+        "matching main configuration. The belief observation is min plus the four-pattern "
+        "posterior and the expected future maximum from the Bayesian filter, which runs on "
+        "public prices only; it uses 32 predictive trajectories, below the 512 used by the "
+        "Bayesian policy, because it tests whether a belief feature helps an RL agent rather "
+        "than whether a precise forecast does. The ablations use the same curriculum "
+        "protocol and selected hyperparameters as the corresponding main algorithm. L0 is "
+        "itself the known-pattern sanity check for all three agents.",
     )
 
 
@@ -829,50 +886,32 @@ def _results_section(doc: Document, data: dict[str, Any]) -> None:
         f"= {_fmt((data.get('threshold') or {}).get('best_theta'), 2)} on the 10,000-week L1 "
         "validation split.",
     )
-    _figure(
-        doc,
-        FIGURES / "threshold_sweep.png",
-        "Figure 1. Threshold-rule validation sweep on 10,000 L1 weeks.",
-    )
     doc.add_heading("Hyperparameter search", level=2)
     tuning = data.get("tuning")
-    if tuning is not None and not tuning.empty:
-        completed = tuning["n_trials_completed"].dropna()
-        planned = tuning["n_trials_planned"].dropna()
-        if len(completed) and len(planned):
-            count_text = (
-                f"Because the searches were time-limited, the twelve studies completed "
-                f"{int(completed.min())}–{int(completed.max())} of the planned "
-                f"{int(planned.max())} trials. "
-            )
-        else:
-            count_text = ""
-    else:
-        count_text = ""
+    completed = (
+        int(tuning["n_trials_completed"].min())
+        if tuning is not None and not tuning.empty
+        else 0
+    )
     _p(
         doc,
-        "Each of the twelve algorithm-by-level studies started with the enqueued frozen "
-        "configuration from the earlier project phase and continued with TPE. "
-        + count_text
-        + "Table 1 lists the best effective configurations and the completed/planned counts. "
-        "The trial tables, optimization histories, and parameter-importance plots are stored "
-        "under results/tuning/. In Table 1, trial d/p is the best trial number with "
-        "completed/planned trials in parentheses.",
+        f"All twelve studies completed at least {completed} trials. Table 1 lists, for each "
+        "study, the best Optuna trial, the trial chosen by the multi-seed selection, its "
+        "mean validation score over the three selection seeds, and the main selected "
+        "hyperparameters (Net/LSTM is the layer sizes and, for Recurrent PPO, the LSTM "
+        "hidden size). The trial tables, optimization histories and parameter-importance "
+        "plots are stored under results/tuning/.",
     )
     _table_caption(
         doc,
-        "Table 1. Best Optuna configurations (recurrent runs: one LSTM layer, no critic LSTM).",
+        "Table 1. Selected configurations. Sel. score is the mean validation score over three "
+        "selection seeds.",
     )
     _table(
         doc,
         _tuning_rows(data),
         font_size=7.8,
-        widths=[0.5, 0.75, 0.9, 0.7, 0.6, 0.55, 0.45, 0.48, 0.55, 0.84],
-    )
-    _figure(
-        doc,
-        FIGURES / "tuning_best_values.png",
-        "Figure 2. Best validation objective in each Optuna study.",
+        widths=[0.5, 0.75, 0.75, 0.65, 0.8, 0.65, 0.5, 0.5, 0.5, 0.9],
     )
 
     doc.add_heading("Full held-out test", level=2)
@@ -899,20 +938,13 @@ def _results_section(doc: Document, data: dict[str, Any]) -> None:
     _figure(
         doc,
         FIGURES / "test_primary_2x2.png",
-        "Figure 3. Held-out test primary metric by level. RL bars are the mean across five "
+        "Figure 1. Held-out test primary metric by level. RL bars are the mean across five "
         "seeds; error bars are the sample SD across seeds.",
     )
-    _table_caption(doc, "Table 6. Expected reference ordering on the test set.")
-    _table(doc, _ordering_rows(data), font_size=8.2)
-    doc.add_paragraph(
-        "Table 6 checks the expected reference ordering random < best fixed < threshold ≤ "
-        "Bayesian < hindsight on the test set. The table reports the primary outcome for each "
-        "reference; the last column states whether the ordering held for that level."
-    ).style = doc.styles["Caption"] if "Caption" in [s.name for s in doc.styles] else doc.styles["Normal"]
-    _table_caption(doc, "Table 7. Paired equal-weight RL differences versus reference policies.")
+    _table_caption(doc, "Table 6. Paired equal-weight RL differences versus reference policies.")
     _table(doc, _paired_rows(data), font_size=8.2)
     doc.add_paragraph(
-        "Table 7 reports paired episode differences for the equal-weight average of the five "
+        "Table 6 reports paired episode differences for the equal-weight average of the five "
         "seeds of each algorithm. A positive difference means the RL policy had the higher mean "
         "outcome; the interval is a 95% percentile bootstrap of 2,000 paired resamples (seed "
         "9001)."
@@ -920,35 +952,27 @@ def _results_section(doc: Document, data: dict[str, Any]) -> None:
     _figure(
         doc,
         FIGURES / "learning_curves_2x2.png",
-        "Figure 4. Validation learning curves for the final policies (mean ± SD over five seeds).",
+        "Figure 2. Validation learning curves for the final policies (mean ± SD over five seeds).",
     )
-    _table_caption(doc, "Table 8. Learning efficiency.")
-    _table(doc, _learning_rows(data), font_size=8.2)
-    doc.add_paragraph(
-        "Table 8 reports learning efficiency: the first environment step at which a seed's "
-        "validation curve reaches 95% of its final validation value and 95% of the Bayesian "
-        "validation value. The denominators are the number of seeds (out of five) that reached "
-        "the threshold."
-    ).style = doc.styles["Caption"] if "Caption" in [s.name for s in doc.styles] else doc.styles["Normal"]
-    _table_caption(doc, "Table 9. Training and evaluation cost.")
-    _table(doc, _training_cost_rows(data), font_size=8.2)
-
     doc.add_heading("Ablations", level=2)
     _p(
         doc,
-        "The full-test L1 ablations compare PPO with the hist observation and DQN with the min "
-        "observation against the matching main algorithm on seeds 42–44. Table 10 reports the "
-        "equal-weight paired differences; the ablation and the main policy share the curriculum "
-        "protocol and their own tuned hyperparameters. The two belief-observation ablations "
-        "were trained but not included in the full-test comparison for the provider reasons "
-        "described in the methods.",
+        "The full-test L1 ablations compare four observation variants with the matching main "
+        "algorithm on seeds 42–44 (hist for PPO, min for DQN, belief for both). Table 7 reports "
+        "the equal-weight paired differences; the ablation and the main policy share the "
+        "curriculum protocol and the selected hyperparameters of the main algorithm. Adding the "
+        "price history helps PPO, removing it hurts DQN badly, and adding the Bayesian "
+        "posterior helps PPO more than the history does. The belief observation does not "
+        "replace the history for DQN. The ablation uses the same hyperparameters as the main "
+        "algorithm, which were tuned for the main observation, so a difference may partly "
+        "reflect that.",
     )
-    _table_caption(doc, "Table 10. L1 observation ablations.")
+    _table_caption(doc, "Table 7. L1 observation ablations.")
     _table(doc, _ablation_rows(data), font_size=8.2)
     _figure(
         doc,
         FIGURES / "l1_ablations.png",
-        "Figure 5. L1 observation ablations (mean ± SD over seeds 42–44).",
+        "Figure 3. L1 observation ablations (mean ± SD over seeds 42–44).",
     )
 
     doc.add_heading("Bayesian filter validation", level=2)
@@ -958,28 +982,28 @@ def _results_section(doc: Document, data: dict[str, Any]) -> None:
     _p(
         doc,
         "The Bayesian selling threshold kappa was selected per level by a validation sweep "
-        "over 0.70–1.00 in steps of 0.05. Table 11 lists the selected values and Figure 6 "
+        "over 0.70–1.10 in steps of 0.05. Table 8 lists the selected values and Figure 4 "
         "shows the normalized validation curves; the final Bayesian references use the "
         "selected kappa for their level.",
     )
-    _table_caption(doc, "Table 11. Validation selection of the Bayesian kappa.")
+    _table_caption(doc, "Table 8. Validation selection of the Bayesian kappa.")
     _table(doc, _kappa_rows(data), font_size=8.2)
     _figure(
         doc,
         FIGURES / "bayesian_kappa.png",
-        "Figure 6. Validation sweep of the Bayesian B1 threshold kappa.",
+        "Figure 4. Validation sweep of the Bayesian B1 threshold kappa.",
     )
     calibration = data.get("calibration") or {}
     _p(
         doc,
-        "The calibration study used 20,000 simulated weeks and every price prefix. Figure 7 "
+        "The calibration study used 20,000 simulated weeks and every price prefix. Figure 5 "
         "shows the reliability diagrams. The maximum expected calibration error across the "
         f"thirteen prefix lengths was {_fmt(calibration.get('max_expected_calibration_error'), 4)}.",
     )
     _figure(
         doc,
         FIGURES / "bayesian_calibration.png",
-        "Figure 7. Bayesian filter calibration by price-prefix length (20,000 weeks, ten bins).",
+        "Figure 5. Bayesian filter calibration by price-prefix length (20,000 weeks, ten bins).",
     )
     abc = data.get("abc") or {}
     _p(
@@ -989,12 +1013,10 @@ def _results_section(doc: Document, data: dict[str, Any]) -> None:
         f"The largest absolute posterior difference was {_fmt(abc.get('max_abs_difference'), 4)} "
         f"and the largest z-score against the Monte Carlo standard error was {_fmt(abc.get('max_z'), 2)}.",
     )
-    _table_caption(doc, "Table 12. ABC rejection comparison on coarse simulations.")
-    _table(doc, _abc_rows(data), font_size=8.2)
     _figure(
         doc,
         FIGURES / "bayesian_abc.png",
-        "Figure 8. Exact filter posterior versus ABC rejection posterior for five observed prefixes.",
+        "Figure 6. Exact filter posterior versus ABC rejection posterior for five observed prefixes.",
     )
 
 
@@ -1064,13 +1086,13 @@ def _discussion_section(doc: Document, data: dict[str, Any]) -> None:
                 "The expected reference ordering random < best fixed < threshold <= Bayesian < "
                 f"hindsight held on {len(expected)} of four levels; it did not hold on "
                 + ", ".join(failed)
-                + ". The full values are in the ordering table above.",
+                + ". The values are in results/final/tables/ordering_check.json.",
             )
         else:
             _p(
                 doc,
                 "The expected reference ordering random < best fixed < threshold <= Bayesian < "
-                "hindsight held on all four levels.",
+                "hindsight held on all four levels (values in results/final/tables/ordering_check.json).",
             )
 
     gate2 = data.get("gate2") or {}
@@ -1191,26 +1213,60 @@ def _discussion_section(doc: Document, data: dict[str, Any]) -> None:
                 "across-seed mean.",
             )
 
+    version_rows = _version_rows(data)
+    if version_rows:
+        _p(
+            doc,
+            "Table 9 compares each agent's share of the Bayesian policy in version 2 and "
+            "version 3. The two versions were evaluated on different test weeks, so small "
+            "differences are not meaningful, particularly on L2 (12 weeks) where a few "
+            "episodes dominate the mean. The clearest improvement is Recurrent PPO on L1, "
+            "where all five seeds now buy. PPO gains a few points on L0 and L2 (4 weeks) and DQN "
+            "on L2; DQN and PPO are unchanged on L1; PPO and Recurrent PPO on L2 (12 weeks) are "
+            "lower. Configuration selection therefore did not improve every cell.",
+        )
+        _table_caption(
+            doc,
+            "Table 9. Mean as a share of the Bayesian policy, version 2 -> version 3.",
+        )
+        _table(doc, version_rows, font_size=8.2)
+
+    _p(
+        doc,
+        "Honest reading of the main findings. First, Recurrent PPO does not beat memoryless "
+        "PPO on L1: the paired difference is slightly negative and its interval excludes "
+        "zero (the L1 memory check above), so the LSTM did not pay for itself on the one-week "
+        "problem, although it is ahead of memoryless PPO on L0 and on both L2 horizons. "
+        "Second, every learned agent stays far below the Bayesian policy on the multi-week "
+        "levels, and over twelve weeks the best agent reaches only a small share of it; the "
+        "Bayesian mean there is dominated by rare large episodes (its median is far below "
+        "its mean), so the gap is partly a heavy-tail effect. Third, the ablations "
+        "suggest where the gap comes from on L1: supplying a Bayesian posterior to PPO "
+        "raises its profit by more than any other change tested, which points to inference "
+        "about the hidden pattern, rather than network capacity, as the missing ingredient. "
+        "This is an interpretation of three seeds, not a tested mechanism. Fourth, results differ strongly "
+        "between training seeds: PPO on L0 has one seed far below the others, and on L2 the "
+        "seed means differ by large factors, so rankings between algorithms on a single "
+        "level rest on five runs each.",
+    )
     _p(
         doc,
         "Limitations. The five seeds make a small sample; the reported scenario intervals are "
         "not training-seed confidence intervals. The simulator assumes the decoded generator, a "
-        "stationary transition matrix, and no inventory limits or fees. The Bayesian policy is a "
-        "heuristic, not a proven optimal solution, and hindsight is a privileged reference, not "
-        "a universal upper bound. L0 and L1 use a curriculum while L2 uses direct training, and "
-        "DQN uses the hist observation while PPO uses min. L2 observations use log-scaled "
-        "inventory and cash; this is a deliberate numerical-stability choice. Several L2 seeds "
-        "did not learn to purchase. The earlier pilot used the same test scenario seed for its "
-        "first 500 L1 weeks and 200 L2 episodes, so the corresponding prefix of the full test "
-        "was already exposed in the pilot; the final test still uses the full 10,000/2,000 "
-        "pools and fresh training seeds. The Optuna searches were time-limited, so the "
-        "completed trial counts in Table 1 are below the planned 50 for several studies; the "
-        "completed studies are still fully recorded and the selected configurations were "
-        "retrained at the final budgets. In the saved belief-observation ablations, the "
-        "provider returned the forecast maximum in price units while the observation block "
-        "expected a ratio, so that feature was clipped to its upper bound and became nearly "
-        "constant; those ablations therefore mainly test the four-pattern posterior feature and "
-        "were not included in the full-test comparison.",
+        "stationary transition matrix, and no inventory limits or fees, so L2 wealth compounds "
+        "far beyond what the game allows and L2 means are heavy-tailed (medians are lower and "
+        "are in the per-policy table). The Bayesian policy is a heuristic, not a proven "
+        "optimal solution, and hindsight is a privileged reference, not a universal upper "
+        "bound. DQN uses the hist observation while PPO uses min, tuned hyperparameters "
+        "differ, and L2 observations use log-scaled inventory and cash, so the algorithm "
+        "comparison is not a single controlled contrast. Tuning used one seed and short "
+        "trials; the selection step re-checks only the three best trials on three seeds, so "
+        "the choice is still noisy, and the selection seeds (47–49) differ from the final "
+        "seeds (42–46). Design decisions in versions 2 and 3, including the selection step, "
+        "were made after seeing earlier test results; the version 3 test weeks are new, but "
+        "the project as a whole is not a pre-registered experiment. The Bayesian filter "
+        "calibration and ABC studies were run before the filter was optimised; the optimised "
+        "filter reproduces the earlier posteriors to within 4e-16 on a 120-week check.",
     )
 
 
@@ -1218,23 +1274,26 @@ def _conclusion_section(doc: Document) -> None:
     doc.add_heading("Conclusion", level=1)
     _p(
         doc,
-        "The repository now contains a complete, reproducible turnip-market RL benchmark: a "
-        "validated simulator, Double DQN, memoryless PPO and Recurrent PPO, Optuna tuning on "
-        "every algorithm and level, five training seeds, full-size held-out test sets, paired "
-        "bootstrap inference, learning-efficiency curves, observation ablations, and the two "
-        "mandatory Bayesian-filter validation studies. The central finding is that RL agents "
-        "can learn profitable policies from public prices alone, but the rule-aware Bayesian "
-        "reference remains a strong and usually higher-mean baseline, while privileged hindsight "
-        "is not reachable without knowing the future.",
+        "The repository contains a reproducible turnip-market RL benchmark: a validated "
+        "simulator, Double DQN, memoryless PPO and Recurrent PPO, Optuna tuning with a "
+        "multi-seed configuration selection, five training seeds, full-size held-out tests "
+        "on weeks not used before, paired bootstrap inference, learning-efficiency curves, "
+        "observation ablations, and Bayesian-filter validation. RL agents learn profitable "
+        "policies from public prices alone: on one week Double DQN reaches about 91% of "
+        "the rule-aware Bayesian policy and clearly beats the threshold rule, and on L0 "
+        "all three agents reach at least 77%.",
     )
     _p(
         doc,
-        "The project also shows where classical simulation and modern RL complement each other: "
-        "the decoded generator fixes the environment and the Bayes filter provides a strong "
-        "reference and an interpretable information state, while the learned agents must "
-        "discover buying, waiting and selling from experience. The remaining gap between the "
-        "learned policies and the Bayesian baseline is the main practical and scientific "
-        "lesson of the project.",
+        "The main negative results are as informative as the positive ones. Recurrent PPO "
+        "does not beat PPO on one week; all agents stay far below the Bayesian policy "
+        "over four and twelve weeks; and training is unstable for some seeds. The "
+        "ablations point to the inference of the hidden pattern, not network capacity, as "
+        "the missing ingredient: giving PPO the Bayesian posterior helps more than "
+        "giving it the price history. The gap between learning from experience and "
+        "knowing the generator is the main lesson, and closing it, for example with "
+        "belief-state methods or longer training on the multi-week levels, is left as "
+        "future work.",
     )
 
 

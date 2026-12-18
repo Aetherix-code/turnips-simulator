@@ -27,7 +27,7 @@
       "sd_primary": 47474.19498481439,
       "sd_terminal_wealth": 47474.19498481439,
       "sd_trading_profit": 47474.19498481439,
-      "seconds": 1.2697675831150264,
+      "seconds": 1.1043576248921454,
       "step": 20000,
       "total_profit": 10463822.0,
       "total_spent": 24976905.0
@@ -56,7 +56,7 @@
       "sd_primary": 79502.4810718885,
       "sd_terminal_wealth": 79502.4810718885,
       "sd_trading_profit": 79502.4810718885,
-      "seconds": 1.3236624579876661,
+      "seconds": 1.0996561669744551,
       "step": 40000,
       "total_profit": 21498286.0,
       "total_spent": 37481325.0
@@ -85,7 +85,7 @@
       "sd_primary": 10120.46365194187,
       "sd_terminal_wealth": 10120.46365194187,
       "sd_trading_profit": 10120.46365194187,
-      "seconds": 1.303753042127937,
+      "seconds": 1.0988403749652207,
       "step": 60000,
       "total_profit": -1449264.0,
       "total_spent": 24976905.0
@@ -114,7 +114,7 @@
       "sd_primary": 92199.33187952971,
       "sd_terminal_wealth": 92199.33187952971,
       "sd_trading_profit": 92199.33187952971,
-      "seconds": 1.2852530421223491,
+      "seconds": 1.0952822919934988,
       "step": 80000,
       "total_profit": 25275940.0,
       "total_spent": 37481325.0
@@ -143,7 +143,7 @@
       "sd_primary": 12477.824990446068,
       "sd_terminal_wealth": 12477.824990446068,
       "sd_trading_profit": 12477.824990446068,
-      "seconds": 1.285937458043918,
+      "seconds": 1.1385469581000507,
       "step": 100000,
       "total_profit": -854986.0,
       "total_spent": 26278040.0
@@ -172,7 +172,7 @@
       "sd_primary": 10656.233904111634,
       "sd_terminal_wealth": 10656.233904111634,
       "sd_trading_profit": 10656.233904111634,
-      "seconds": 1.282319333171472,
+      "seconds": 1.129540374968201,
       "step": 100096,
       "total_profit": -918335.0,
       "total_spent": 24976905.0
@@ -201,7 +201,7 @@
       "sd_primary": 131061.27310260944,
       "sd_terminal_wealth": 131061.27310260944,
       "sd_trading_profit": 131061.27310260944,
-      "seconds": 1.2835236249957234,
+      "seconds": 1.1343875841703266,
       "step": 120000,
       "total_profit": 33641462.0,
       "total_spent": 49974736.0
@@ -230,7 +230,7 @@
       "sd_primary": 125146.16530855738,
       "sd_terminal_wealth": 125146.16530855739,
       "sd_trading_profit": 125146.16530855738,
-      "seconds": 1.272210958879441,
+      "seconds": 1.1051905839703977,
       "step": 140000,
       "total_profit": 36883105.0,
       "total_spent": 49974736.0
@@ -259,7 +259,7 @@
       "sd_primary": 122682.99830227361,
       "sd_terminal_wealth": 122682.99830227361,
       "sd_trading_profit": 122682.99830227361,
-      "seconds": 1.423256624955684,
+      "seconds": 1.116767541039735,
       "step": 160000,
       "total_profit": 31001599.0,
       "total_spent": 49974736.0
@@ -288,7 +288,7 @@
       "sd_primary": 101960.46905488952,
       "sd_terminal_wealth": 101960.46905488952,
       "sd_trading_profit": 101960.46905488952,
-      "seconds": 1.240695291897282,
+      "seconds": 1.1040639581624418,
       "step": 180000,
       "total_profit": 32229974.0,
       "total_spent": 49974736.0
@@ -317,7 +317,7 @@
       "sd_primary": 116650.38756926192,
       "sd_terminal_wealth": 116650.38756926192,
       "sd_trading_profit": 116650.38756926192,
-      "seconds": 1.3243312910199165,
+      "seconds": 1.149335459107533,
       "step": 200000,
       "total_profit": 34630326.0,
       "total_spent": 49974736.0
@@ -346,7 +346,7 @@
       "sd_primary": 135857.26948952556,
       "sd_terminal_wealth": 135857.26948952556,
       "sd_trading_profit": 135857.26948952556,
-      "seconds": 1.306491208029911,
+      "seconds": 1.1500714579597116,
       "step": 200192,
       "total_profit": 33240209.0,
       "total_spent": 49974736.0
@@ -402,6 +402,6 @@
   "output_dir": "/Users/dalit/Developer/turnips-simulator/results/train/final/L1/ppo/seed46",
   "protocol": "curriculum",
   "requested_steps": 200000,
-  "runtime_seconds": 136.26137429196388,
+  "runtime_seconds": 117.71578408405185,
   "seed": 46
 }

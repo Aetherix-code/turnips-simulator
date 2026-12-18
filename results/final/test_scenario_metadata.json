@@ -1,0 +1,62 @@
+{
+  "L0": {
+    "dataset": "test_L0_1w",
+    "n_episodes": 10000,
+    "n_policy_specs": 138,
+    "n_weeks": 1,
+    "pattern_counts": [
+      3494,
+      2423,
+      1485,
+      2598
+    ],
+    "pattern_sha256": "c4faace37ec870d3be0261557e246ad6cb095d056380b22463cf2652a41111bf",
+    "prices_sha256": "4d3a1ba789e78836c6b3ff952554aa934b4d621c22931fcad9d567d6dbf4617b",
+    "scenario_seed": 730101
+  },
+  "L1": {
+    "dataset": "test_L1_1w",
+    "n_episodes": 10000,
+    "n_policy_specs": 138,
+    "n_weeks": 1,
+    "pattern_counts": [
+      3494,
+      2423,
+      1485,
+      2598
+    ],
+    "pattern_sha256": "c4faace37ec870d3be0261557e246ad6cb095d056380b22463cf2652a41111bf",
+    "prices_sha256": "4d3a1ba789e78836c6b3ff952554aa934b4d621c22931fcad9d567d6dbf4617b",
+    "scenario_seed": 730101
+  },
+  "L2_12": {
+    "dataset": "test_L2_12w",
+    "n_episodes": 2000,
+    "n_policy_specs": 138,
+    "n_weeks": 12,
+    "pattern_counts": [
+      8312,
+      5967,
+      3566,
+      6155
+    ],
+    "pattern_sha256": "acdeba40b6b789be4d01e53028baf9312fcb5703289f7ea8debdb2871631b8b6",
+    "prices_sha256": "08fe6766e8429d25efa67f13560c25e9294824480b29e53687124325aea051ff",
+    "scenario_seed": 730112
+  },
+  "L2_4": {
+    "dataset": "test_L2_4w",
+    "n_episodes": 2000,
+    "n_policy_specs": 138,
+    "n_weeks": 4,
+    "pattern_counts": [
+      2726,
+      1972,
+      1210,
+      2092
+    ],
+    "pattern_sha256": "754de9e3cae5720be4c25d96125586f85aa8476b5c1a7f3ae094320ab8cfd226",
+    "prices_sha256": "8c4b5b4320f6fb7db116a4e4fdc6d7c3ed0817424b2754c814a35f5960e201d3",
+    "scenario_seed": 730104
+  }
+}

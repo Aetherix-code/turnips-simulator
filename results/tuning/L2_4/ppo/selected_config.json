@@ -1,0 +1,108 @@
+{
+  "candidates": [
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.2,
+        "ent_coef": 0.05,
+        "gae_lambda": 0.95,
+        "gamma": 1.0,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 0.5,
+        "n_epochs": 10,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.5
+      },
+      "mean_score": 454850.9706666667,
+      "seed_scores": [
+        338003.158,
+        457728.544,
+        568821.21
+      ],
+      "trial": 0,
+      "tuning_value": 513353.442
+    },
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.2034465337473347,
+        "ent_coef": 0.011916027470524936,
+        "gae_lambda": 0.960695814066748,
+        "gamma": 1.0,
+        "learning_rate": 0.00020264179993955106,
+        "max_grad_norm": 0.5,
+        "n_epochs": 12,
+        "n_steps": 128,
+        "net_arch": [
+          128,
+          128
+        ],
+        "vf_coef": 0.36723236861487774
+      },
+      "mean_score": 388406.538,
+      "seed_scores": [
+        413870.698,
+        278736.44,
+        472612.476
+      ],
+      "trial": 19,
+      "tuning_value": 509843.638
+    },
+    {
+      "effective": {
+        "algorithm": "ppo",
+        "batch_size": 64,
+        "clip_range": 0.19574963428071393,
+        "ent_coef": 0.016099093060604516,
+        "gae_lambda": 0.9759101740678154,
+        "gamma": 1.0,
+        "learning_rate": 0.0004196127196148486,
+        "max_grad_norm": 0.5,
+        "n_epochs": 5,
+        "n_steps": 128,
+        "net_arch": [
+          64,
+          64
+        ],
+        "vf_coef": 0.6791280864946228
+      },
+      "mean_score": 471706.03266666667,
+      "seed_scores": [
+        516828.15,
+        444815.75,
+        453474.198
+      ],
+      "trial": 18,
+      "tuning_value": 495479.026
+    }
+  ],
+  "effective": {
+    "algorithm": "ppo",
+    "batch_size": 64,
+    "clip_range": 0.19574963428071393,
+    "ent_coef": 0.016099093060604516,
+    "gae_lambda": 0.9759101740678154,
+    "gamma": 1.0,
+    "learning_rate": 0.0004196127196148486,
+    "max_grad_norm": 0.5,
+    "n_epochs": 5,
+    "n_steps": 128,
+    "net_arch": [
+      64,
+      64
+    ],
+    "vf_coef": 0.6791280864946228
+  },
+  "seeds": [
+    47,
+    48,
+    49
+  ],
+  "trial_number": 18
+}

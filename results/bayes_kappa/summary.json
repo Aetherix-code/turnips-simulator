@@ -1,0 +1,191 @@
+{
+  "grid": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1
+  ],
+  "levels": {
+    "L0": {
+      "best_kappa": 1.0,
+      "best_mean_primary": 100587.39,
+      "grid": [
+        {
+          "kappa": 0.7,
+          "mean_primary": 87047.59
+        },
+        {
+          "kappa": 0.75,
+          "mean_primary": 89617.145
+        },
+        {
+          "kappa": 0.8,
+          "mean_primary": 92980.57
+        },
+        {
+          "kappa": 0.85,
+          "mean_primary": 94515.7
+        },
+        {
+          "kappa": 0.9,
+          "mean_primary": 97963.75
+        },
+        {
+          "kappa": 0.95,
+          "mean_primary": 100406.45
+        },
+        {
+          "kappa": 1.0,
+          "mean_primary": 100587.39
+        },
+        {
+          "kappa": 1.05,
+          "mean_primary": 98319.39
+        },
+        {
+          "kappa": 1.1,
+          "mean_primary": 90807.995
+        }
+      ],
+      "n_episodes": 200,
+      "reference": "bayesian_known"
+    },
+    "L1": {
+      "best_kappa": 1.0,
+      "best_mean_primary": 96057.22,
+      "grid": [
+        {
+          "kappa": 0.7,
+          "mean_primary": 82994.385
+        },
+        {
+          "kappa": 0.75,
+          "mean_primary": 86199.88
+        },
+        {
+          "kappa": 0.8,
+          "mean_primary": 89008.875
+        },
+        {
+          "kappa": 0.85,
+          "mean_primary": 90863.96
+        },
+        {
+          "kappa": 0.9,
+          "mean_primary": 94104.39
+        },
+        {
+          "kappa": 0.95,
+          "mean_primary": 96014.465
+        },
+        {
+          "kappa": 1.0,
+          "mean_primary": 96057.22
+        },
+        {
+          "kappa": 1.05,
+          "mean_primary": 95111.755
+        },
+        {
+          "kappa": 1.1,
+          "mean_primary": 90817.725
+        }
+      ],
+      "n_episodes": 200,
+      "reference": "bayesian_b1"
+    },
+    "L2_12": {
+      "best_kappa": 1.0,
+      "best_mean_primary": 153354172.22,
+      "grid": [
+        {
+          "kappa": 0.7,
+          "mean_primary": 53271185.07
+        },
+        {
+          "kappa": 0.75,
+          "mean_primary": 73628840.96
+        },
+        {
+          "kappa": 0.8,
+          "mean_primary": 86752333.34
+        },
+        {
+          "kappa": 0.85,
+          "mean_primary": 99848460.14
+        },
+        {
+          "kappa": 0.9,
+          "mean_primary": 129343925.14
+        },
+        {
+          "kappa": 0.95,
+          "mean_primary": 153088624.2
+        },
+        {
+          "kappa": 1.0,
+          "mean_primary": 153354172.22
+        },
+        {
+          "kappa": 1.05,
+          "mean_primary": 143823011.11
+        },
+        {
+          "kappa": 1.1,
+          "mean_primary": 90479566.84
+        }
+      ],
+      "n_episodes": 100,
+      "reference": "bayesian_b"
+    },
+    "L2_4": {
+      "best_kappa": 1.0,
+      "best_mean_primary": 1351930.52,
+      "grid": [
+        {
+          "kappa": 0.7,
+          "mean_primary": 977098.16
+        },
+        {
+          "kappa": 0.75,
+          "mean_primary": 1059039.19
+        },
+        {
+          "kappa": 0.8,
+          "mean_primary": 1131617.62
+        },
+        {
+          "kappa": 0.85,
+          "mean_primary": 1183843.8
+        },
+        {
+          "kappa": 0.9,
+          "mean_primary": 1292959.68
+        },
+        {
+          "kappa": 0.95,
+          "mean_primary": 1338530.61
+        },
+        {
+          "kappa": 1.0,
+          "mean_primary": 1351930.52
+        },
+        {
+          "kappa": 1.05,
+          "mean_primary": 1295055.59
+        },
+        {
+          "kappa": 1.1,
+          "mean_primary": 1134495.29
+        }
+      ],
+      "n_episodes": 100,
+      "reference": "bayesian_b"
+    }
+  }
+}

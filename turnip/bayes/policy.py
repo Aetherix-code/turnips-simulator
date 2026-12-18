@@ -10,8 +10,9 @@ expected maximum of the strictly later slots. Saturday afternoon sells any
 remaining inventory without a forecast. An empty inventory waits.
 
 The forecast comes from :func:`turnip.bayes.prediction.forecast_remaining`.
-The policy never reads ``info["privileged"]``, a pattern id, or a price the
-environment has not yet offered.
+The policy never reads a price the environment has not yet offered. It reads the
+pattern id from ``info["privileged"]`` only with ``known_pattern=True``, the L0
+reference, where the level reveals that id to every agent.
 
 A zero posterior is left at zero mass. From that slot through the end of the
 week the policy does not sample futures and does not rebuild the distribution.
@@ -52,7 +53,7 @@ from turnip.bayes.filter import BayesianFilter
 from turnip.bayes.prediction import FutureForecast, forecast_remaining
 from turnip.bayes.purchase import PurchaseDecision, evaluate_sunday_purchases
 from turnip.policy import state_of
-from turnip.price_generator import N_SLOTS
+from turnip.price_generator import N_PATTERNS, N_SLOTS
 
 WAIT = 0
 FULL = 4
@@ -121,6 +122,7 @@ class BayesianPolicy:
         n_purchase_inner: int = 32,
         purchase_seed: int = 0,
         propagate_across_weeks: bool = True,
+        known_pattern: bool = False,
     ) -> None:
         if float(kappa) <= 0.0:
             raise ValueError(f"kappa must be positive, got {kappa}")
@@ -159,6 +161,7 @@ class BayesianPolicy:
         self.n_purchase_inner = int(n_purchase_inner)
         self.purchase_seed = int(purchase_seed)
         self.propagate_across_weeks = propagate_across_weeks
+        self.known_pattern = bool(known_pattern)
         self.name = f"bayesian_b1_{self.kappa:.2f}"
         self._filter: BayesianFilter | None = None
         self._rng: np.random.Generator | None = None
@@ -188,7 +191,14 @@ class BayesianPolicy:
 
         The previous episode's posterior is discarded. It is not propagated.
         """
-        self._start_week(int(state_of(info)["base"]))  # type: ignore[arg-type]
+        prior = None
+        if self.known_pattern:
+            # L0 only: the level reveals the pattern to every agent, so the
+            # reference gets the same information and nothing about prices.
+            if int(state_of(info)["n_weeks"]) != 1:  # type: ignore[arg-type]
+                raise ValueError("known_pattern is defined for one-week episodes only")
+            prior = np.eye(N_PATTERNS)[int(info["privileged"]["week_pattern"])]  # type: ignore[index]
+        self._start_week(int(state_of(info)["base"]), prior)  # type: ignore[arg-type]
 
     def act(self, obs: np.ndarray, info: Mapping[str, object]) -> int:
         """Choose a public action. Selling returns 0 or 4.
@@ -262,8 +272,8 @@ class BayesianPolicy:
         self.last_purchase = decision
         return decision.action
 
-    def _start_week(self, base: int) -> None:
-        self._filter = BayesianFilter(base, spacing=self.spacing)
+    def _start_week(self, base: int, pattern_prior: np.ndarray | None = None) -> None:
+        self._filter = BayesianFilter(base, pattern_prior, spacing=self.spacing)
         self._open_week_state()
         self.last_purchase = None
 

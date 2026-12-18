@@ -30,17 +30,15 @@
   },
   "level": "L1",
   "n_trials": 50,
-  "n_trials_completed": 29,
+  "n_trials_completed": 50,
   "n_trials_planned": 50,
-  "n_trials_total": 30,
   "n_validation_episodes": 500,
   "obs_mode": "min",
   "primary_key": "mean_weekly_trading_profit",
   "protocol": "curriculum",
-  "time_limited": true,
+  "time_limited": false,
   "training_seed": 42,
   "trial_number": 28,
   "trial_steps": 100000,
-  "value": 77278.686,
-  "warmstart": true
+  "value": 77278.686
 }

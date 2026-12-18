@@ -1,0 +1,38 @@
+{
+  "L0": {
+    "bayesian": 101849.1085,
+    "best_fixed": 9557.5324,
+    "best_fixed_slot_name": "l0_fixed_slot_05",
+    "expected_order_holds": true,
+    "hindsight": 102848.3914,
+    "random": -3765.0099,
+    "threshold": 55108.3121
+  },
+  "L1": {
+    "bayesian": 97320.0393,
+    "best_fixed": 9557.5324,
+    "best_fixed_slot_name": "l1_fixed_slot_05",
+    "expected_order_holds": true,
+    "hindsight": 102848.3914,
+    "random": -3765.0099,
+    "threshold": 55108.3121
+  },
+  "L2_12": {
+    "bayesian": 122307912.1125,
+    "best_fixed": 350319.1735,
+    "best_fixed_slot_name": "l2_12w_fixed_slot_05",
+    "expected_order_holds": true,
+    "hindsight": 201484674.549,
+    "random": 105452.515,
+    "threshold": 2566755.8725
+  },
+  "L2_4": {
+    "bayesian": 1240316.156,
+    "best_fixed": 164188.52,
+    "best_fixed_slot_name": "l2_4w_fixed_slot_04",
+    "expected_order_holds": true,
+    "hindsight": 1444957.801,
+    "random": 98236.9805,
+    "threshold": 384879.5735
+  }
+}

@@ -19,7 +19,7 @@ import yaml
 from turnip.evaluate import build_eval_set, evaluate_reference, score_frame
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO / "results" / "eval" / "bayes_kappa_20261216"
+ROOT = REPO / "results" / "bayes_kappa"
 CONFIG = REPO / "configs" / "bayes.yaml"
 
 
@@ -28,7 +28,7 @@ def _run_one(payload: dict[str, Any]) -> dict[str, Any]:
     kappa = float(payload["kappa"])
     n_episodes = int(payload["n_episodes"])
     eval_set = build_eval_set(level, "validation", n_episodes=n_episodes)
-    reference = "bayesian_b1" if level in {"L0", "L1"} else "bayesian_b"
+    reference = {"L0": "bayesian_known", "L1": "bayesian_b1"}.get(level, "bayesian_b")
     frame, _display, _stats = evaluate_reference(
         reference,
         level,
@@ -67,8 +67,8 @@ def main(argv: list[str] | None = None) -> int:
         str(key): int(value)
         for key, value in cfg.get("tuning_validation_episodes", {}).items()
     }
-    levels = ("L1", "L2_4", "L2_12")
-    prefix = {"L1": "l1", "L2_4": "l2_4w", "L2_12": "l2_12w"}
+    levels = ("L0", "L1", "L2_4", "L2_12")
+    prefix = {"L0": "l0", "L1": "l1", "L2_4": "l2_4w", "L2_12": "l2_12w"}
     tasks = [
         {
             "level": level,
@@ -111,7 +111,6 @@ def main(argv: list[str] | None = None) -> int:
                 for _, record in subset.iterrows()
             ],
         }
-    summary["levels"]["L0"] = dict(summary["levels"].get("L1", {}))
     _plot(frame, args.output_dir / "kappa_sweep.png")
     (args.output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -121,8 +120,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _plot(frame: pd.DataFrame, path: Path) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
-    for ax, level in zip(axes, ("L1", "L2_4", "L2_12"), strict=True):
+    fig, axes = plt.subplots(1, 4, figsize=(15, 3.8))
+    for ax, level in zip(axes, ("L0", "L1", "L2_4", "L2_12"), strict=True):
         subset = frame[frame["level"] == level].sort_values("kappa")
         if subset.empty:
             continue

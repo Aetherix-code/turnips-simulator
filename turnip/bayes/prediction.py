@@ -106,7 +106,10 @@ def _sample_bin(rng: np.random.Generator, edges: np.ndarray, mass: np.ndarray) -
     total = float(mass.sum())
     if total <= 0.0:
         raise ValueError("distribution has no probability mass")
-    index = int(rng.choice(mass.size, p=np.maximum(mass, 0.0) / total))
+    # The same draw as ``rng.choice(mass.size, p=...)`` without its input checks.
+    cdf = (np.maximum(mass, 0.0) / total).cumsum()
+    cdf /= cdf[-1]
+    index = int(cdf.searchsorted(rng.random(), side="right"))
     low = float(edges[index])
     high = float(edges[index + 1])
     return low + (high - low) * float(rng.random())

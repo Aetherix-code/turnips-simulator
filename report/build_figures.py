@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "results" / "eval" / "final_full_spec_20261216"
+FINAL = REPO / "results" / "final"
 TABLES = FINAL / "tables"
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -38,7 +38,7 @@ def _style() -> None:
 
 
 def _threshold_theta() -> float:
-    path = REPO / "results" / "eval" / "threshold_sweep_20261216" / "summary.json"
+    path = REPO / "results" / "threshold_sweep" / "summary.json"
     if path.exists():
         return float(json.loads(path.read_text(encoding="utf-8"))["best_theta"])
     return 2.0
@@ -76,7 +76,9 @@ def _test_primary() -> None:
             ("threshold", f"{prefix}_threshold_{_threshold_theta():.2f}", "#8172b3"),
             (
                 "Bayesian",
-                f"{prefix}_bayesian_b1" if level in {"L0", "L1"} else f"{prefix}_bayesian_b",
+                {"L0": f"{prefix}_bayesian_known", "L1": f"{prefix}_bayesian_b1"}.get(
+                    level, f"{prefix}_bayesian_b"
+                ),
                 "#ccb974",
             ),
             ("hindsight", f"{prefix}_hindsight", "#64b5cd"),
@@ -182,7 +184,9 @@ def _risk() -> None:
             ("threshold", f"{prefix}_threshold_{_threshold_theta():.2f}", "#8172b3"),
             (
                 "Bayesian",
-                f"{prefix}_bayesian_b1" if level in {"L0", "L1"} else f"{prefix}_bayesian_b",
+                {"L0": f"{prefix}_bayesian_known", "L1": f"{prefix}_bayesian_b1"}.get(
+                    level, f"{prefix}_bayesian_b"
+                ),
                 "#ccb974",
             ),
             ("hindsight", f"{prefix}_hindsight", "#64b5cd"),
@@ -251,8 +255,8 @@ def _copy_existing() -> None:
     mappings = {
         REPO / "results" / "bayes_validation" / "calibration_curves.png": OUT / "bayesian_calibration.png",
         REPO / "results" / "bayes_validation" / "abc_comparison.png": OUT / "bayesian_abc.png",
-        REPO / "results" / "eval" / "bayes_kappa_20261216" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
-        REPO / "results" / "eval" / "threshold_sweep_20261216" / "threshold_sweep.png": OUT / "threshold_sweep.png",
+        REPO / "results" / "bayes_kappa" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
+        REPO / "results" / "threshold_sweep" / "threshold_sweep.png": OUT / "threshold_sweep.png",
         FINAL / "figures" / "l1_ablations.png": OUT / "l1_ablations.png",
         FINAL / "figures" / "l1_paired_effects.png": OUT / "l1_paired_effects.png",
         FINAL / "figures" / "l2_4w_paired_effects.png": OUT / "l2_4w_paired_effects.png",

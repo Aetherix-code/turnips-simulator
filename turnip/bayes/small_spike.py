@@ -29,11 +29,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
 from turnip.bayes.decreasing import DEFAULT_GRID_SPACING
-from turnip.bayes.likelihood import _first_reaching, uniform_price_likelihood
+from turnip.bayes.likelihood import _first_reaching, price_fractions
 from turnip.price_generator import intceil
 
 PEAK_SCALE_LOW = 1.4
@@ -105,6 +106,21 @@ def _average_shoulder(low: float, high: float, bounds: tuple[float, float] | Non
     return average
 
 
+@lru_cache(maxsize=4096)
+def _shoulder_factors(price: int, base: int, edges_bytes: bytes) -> np.ndarray:
+    """Per-bin shoulder likelihoods. They depend only on the price, base and grid."""
+    edges = np.frombuffer(edges_bytes, dtype=np.float64)
+    bounds = _preimage(price + 1, base)
+    factors = np.array(
+        [
+            _average_shoulder(float(left), float(right), bounds)
+            for left, right in zip(edges[:-1], edges[1:], strict=True)
+        ]
+    )
+    factors.flags.writeable = False
+    return factors
+
+
 @dataclass
 class SmallSpikePeakDistribution:
     """Probability mass of the shared small-spike scale ``R``."""
@@ -134,14 +150,9 @@ class SmallSpikePeakDistribution:
         base = int(base)
         if base <= 0:
             raise ValueError(f"base must be positive, got {base}")
-        factors = np.zeros(self.mass.shape, dtype=np.float64)
-        bounds = _preimage(int(price) + 1, base) if shoulder else None
-        for index, (left, right) in enumerate(zip(self.edges[:-1], self.edges[1:], strict=True)):
-            if shoulder:
-                factors[index] = _average_shoulder(float(left), float(right), bounds)
-            else:
-                factors[index] = uniform_price_likelihood(int(price), base, float(left), float(right))
-        return factors
+        if not shoulder:
+            return price_fractions(int(price), base, self.edges[:-1], self.edges[1:])
+        return _shoulder_factors(int(price), base, self.edges.tobytes())
 
     def _evidence(self, factors: np.ndarray) -> float:
         if self.total_mass() <= 0.0:

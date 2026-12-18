@@ -52,6 +52,6 @@
   "output_dir": "/Users/dalit/Developer/turnips-simulator/results/train/ablations/ppo_hist/seed43",
   "protocol": "curriculum",
   "requested_steps": 200000,
-  "runtime_seconds": 120.53230404108763,
+  "runtime_seconds": 143.7340734580066,
   "seed": 43
 }

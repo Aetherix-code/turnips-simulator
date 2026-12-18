@@ -1,0 +1,41 @@
+{
+  "L0_ratio_to_bayesian": {
+    "dqn": {
+      "at_least_80_percent": true,
+      "bayesian_mean": 99180.1759,
+      "mean_primary": 85845.79351999999,
+      "ratio": 0.8655539551225981
+    },
+    "ppo": {
+      "at_least_80_percent": false,
+      "bayesian_mean": 99180.1759,
+      "mean_primary": 76809.93628,
+      "ratio": 0.7744484780652622
+    },
+    "ppo_recurrent": {
+      "at_least_80_percent": true,
+      "bayesian_mean": 99180.1759,
+      "mean_primary": 91868.06846,
+      "ratio": 0.9262745062342644
+    }
+  },
+  "L1_all_agents_stable": {
+    "purchase_seeds": {
+      "dqn": 5,
+      "ppo": 5,
+      "ppo_recurrent": 5
+    }
+  },
+  "L1_dqn_beats_threshold": {
+    "ci95_hi": 34905.9484665,
+    "ci95_lo": 32965.96960499999,
+    "mean_diff": 33986.9305,
+    "pass": true
+  },
+  "L1_recurrent_beats_memoryless_ppo": {
+    "ci95_hi": -1338.44602,
+    "ci95_lo": -2665.8041405000004,
+    "mean_diff": -1986.6462399999998,
+    "pass": false
+  }
+}

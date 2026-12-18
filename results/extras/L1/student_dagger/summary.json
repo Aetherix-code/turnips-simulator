@@ -1,0 +1,78 @@
+{
+  "cvar5": -42460.704,
+  "cvar5_terminal_wealth": 57539.296,
+  "cvar5_trading_profit": -42460.704,
+  "does_not_purchase": false,
+  "level": "L1",
+  "losing_episode_share": 0.1661,
+  "mean_primary": 93664.814,
+  "mean_purchase_fraction": 0.9995008630000001,
+  "mean_purchase_frequency": 1.0,
+  "mean_spoiled": 0.0,
+  "mean_terminal_wealth": 193664.814,
+  "mean_trading_profit": 93664.814,
+  "mean_weekly_trading_profit": 93664.814,
+  "median_primary": 40378.0,
+  "median_terminal_wealth": 140378.0,
+  "median_trading_profit": 40378.0,
+  "n_episodes": 10000,
+  "paired": {
+    "vs_bayesian": {
+      "ci95_hi": -789.1832525000001,
+      "ci95_lo": -1030.8851725,
+      "mean_diff": -907.9958,
+      "n_pairs": 10000,
+      "share_a_better": 0.0236
+    },
+    "vs_dqn_five_seed_average": {
+      "ci95_hi": 7519.5863305,
+      "ci95_lo": 6975.9444935,
+      "mean_diff": 7236.3628,
+      "n_pairs": 10000,
+      "share_a_better": 0.7535
+    }
+  },
+  "policy": "student_dagger",
+  "positive_mean_trading_profit": true,
+  "purchase_fraction": 0.9995008630000001,
+  "purchase_frequency": 1.0,
+  "roi": 0.9371158892135945,
+  "rounds": [
+    {
+      "examples": 19500,
+      "round": 0,
+      "student_share": 0.0,
+      "validation_primary": 97651.494
+    },
+    {
+      "examples": 29250,
+      "round": 1,
+      "student_share": 1.0,
+      "validation_primary": 99781.208
+    },
+    {
+      "examples": 39000,
+      "round": 2,
+      "student_share": 1.0,
+      "validation_primary": 100246.768
+    },
+    {
+      "examples": 48750,
+      "round": 3,
+      "student_share": 1.0,
+      "validation_primary": 100776.654
+    },
+    {
+      "examples": 58500,
+      "round": 4,
+      "student_share": 1.0,
+      "validation_primary": 101065.204
+    }
+  ],
+  "sd_primary": 133165.7960400812,
+  "sd_terminal_wealth": 133165.79604008122,
+  "sd_trading_profit": 133165.7960400812,
+  "seconds": 118.34570860862732,
+  "total_profit": 936648140.0,
+  "total_spent": 999500863.0
+}

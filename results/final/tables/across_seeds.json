@@ -1,0 +1,298 @@
+{
+  "L0": {
+    "dqn": {
+      "max": 86721.7495,
+      "mean": 85845.79351999999,
+      "mean_of_seed_medians": 35343.7,
+      "mean_trading_profit": 85845.79351999999,
+      "min": 84390.8803,
+      "sd": 903.1941424318975,
+      "seed_means": [
+        85797.4661,
+        84390.8803,
+        85859.5286,
+        86459.3431,
+        86721.7495
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo": {
+      "max": 91512.7334,
+      "mean": 76809.93628,
+      "mean_of_seed_medians": 35148.0,
+      "mean_trading_profit": 76809.93628,
+      "min": 21221.4528,
+      "sd": 31078.70201485497,
+      "seed_means": [
+        90323.379,
+        90325.5561,
+        21221.4528,
+        90666.5601,
+        91512.7334
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo_recurrent": {
+      "max": 96125.2011,
+      "mean": 91868.06846,
+      "mean_of_seed_medians": 39133.4,
+      "mean_trading_profit": 91868.06846,
+      "min": 84416.4755,
+      "sd": 4665.740135857462,
+      "seed_means": [
+        90359.6866,
+        94435.7417,
+        84416.4755,
+        94003.2374,
+        96125.2011
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    }
+  },
+  "L1": {
+    "dqn": {
+      "max": 88948.7138,
+      "mean": 86428.45120000001,
+      "mean_of_seed_medians": 37596.1,
+      "mean_trading_profit": 86428.45120000001,
+      "min": 81179.982,
+      "sd": 3052.184445899366,
+      "seed_means": [
+        86603.4675,
+        87511.2088,
+        87898.8839,
+        81179.982,
+        88948.7138
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo": {
+      "max": 68110.5618,
+      "mean": 61264.7326,
+      "mean_of_seed_medians": 30708.3,
+      "mean_trading_profit": 61264.7326,
+      "min": 49722.6137,
+      "sd": 7176.6554795584625,
+      "seed_means": [
+        68110.5618,
+        49722.6137,
+        63163.5554,
+        65697.7049,
+        59629.2272
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo_recurrent": {
+      "max": 65388.6723,
+      "mean": 59278.086359999994,
+      "mean_of_seed_medians": 31771.2,
+      "mean_trading_profit": 59278.086359999994,
+      "min": 50755.2858,
+      "sd": 6392.426671651356,
+      "seed_means": [
+        54871.0772,
+        65388.6723,
+        50755.2858,
+        65011.7517,
+        60363.6448
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    }
+  },
+  "L2_12": {
+    "dqn": {
+      "max": 12891908.1355,
+      "mean": 8601871.2727,
+      "mean_of_seed_medians": 4650870.4,
+      "mean_trading_profit": 8446871.2727,
+      "min": 4753442.878,
+      "sd": 3527849.542425878,
+      "seed_means": [
+        5141897.455,
+        12891908.1355,
+        4753442.878,
+        10254909.2075,
+        9967198.6875
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo": {
+      "max": 6374813.437,
+      "mean": 2401292.0503,
+      "mean_of_seed_medians": 1608192.0,
+      "mean_trading_profit": 2246292.0503,
+      "min": 193046.55,
+      "sd": 2517943.776969795,
+      "seed_means": [
+        6374813.437,
+        564346.796,
+        193046.55,
+        1625336.4475,
+        3248917.021
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo_recurrent": {
+      "max": 12526567.439,
+      "mean": 9758084.1078,
+      "mean_of_seed_medians": 4631340.9,
+      "mean_trading_profit": 9603084.1078,
+      "min": 7364378.2765,
+      "sd": 2344531.385069819,
+      "seed_means": [
+        9711107.202,
+        11660224.548,
+        7364378.2765,
+        12526567.439,
+        7528143.0735
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    }
+  },
+  "L2_4": {
+    "dqn": {
+      "max": 715836.485,
+      "mean": 662477.4691999999,
+      "mean_of_seed_medians": 491813.5,
+      "mean_trading_profit": 547477.4691999999,
+      "min": 606733.0755,
+      "sd": 50631.429280302786,
+      "seed_means": [
+        612575.075,
+        703492.3005,
+        606733.0755,
+        673750.41,
+        715836.485
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo": {
+      "max": 491931.6025,
+      "mean": 452900.33900000004,
+      "mean_of_seed_medians": 281846.2,
+      "mean_trading_profit": 337900.33900000004,
+      "min": 413508.274,
+      "sd": 30693.742090232492,
+      "seed_means": [
+        432439.797,
+        468689.2515,
+        457932.77,
+        491931.6025,
+        413508.274
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    },
+    "ppo_recurrent": {
+      "max": 715501.609,
+      "mean": 596675.1206,
+      "mean_of_seed_medians": 392397.2,
+      "mean_trading_profit": 481675.1206,
+      "min": 382794.944,
+      "sd": 143937.2599840144,
+      "seed_means": [
+        688231.2785,
+        512929.358,
+        683918.4135,
+        382794.944,
+        715501.609
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "seeds_that_purchase": 5,
+      "seeds_with_positive_mean_trading_profit": 5
+    }
+  }
+}

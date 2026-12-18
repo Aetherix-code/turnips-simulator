@@ -36,7 +36,7 @@ from turnip.metrics import aggregate_episodes, summarize_episodes
 from turnip.rollout import run_policy
 
 REPO = Path(__file__).resolve().parents[1]
-KAPPA_SUMMARY = REPO / "results" / "eval" / "bayes_kappa_20261216" / "summary.json"
+KAPPA_SUMMARY = REPO / "results" / "bayes_kappa" / "summary.json"
 
 # Keys are the report's level names. Values are (env level, weeks per episode).
 LEVELS: dict[str, tuple[str, int]] = {
@@ -194,6 +194,10 @@ def _parse_reference(
         return "fixed_slot", {"slot": 4}
     if reference.startswith("fixed_slot_"):
         return "fixed_slot", {"slot": int(reference.removeprefix("fixed_slot_"))}
+    if reference == "bayesian_known":
+        if level_key != "L0":
+            raise ValueError("bayesian_known needs the revealed pattern of level L0")
+        return "bayesian", {"propagate_across_weeks": False, "known_pattern": True}
     if reference in {"bayesian_b1", "bayesian_a", "bayesian_b"}:
         if level_key in {"L0", "L1"} and reference != "bayesian_b1":
             raise ValueError(f"{reference} is a multi-week reference; use bayesian_b1")
@@ -244,11 +248,8 @@ def make_reference_factory(
         stats = BayesianPolicyStats()
         propagate = bool(params["propagate_across_weeks"])
         selected_kappa = bayesian_kappa(level_key) if kappa is None else float(kappa)
-        display = (
-            "bayesian_b1"
-            if reference == "bayesian_b1"
-            else ("bayesian_b" if propagate else "bayesian_a")
-        )
+        known = bool(params.get("known_pattern", False))
+        display = reference
         return (
             lambda: BayesianPolicy(
                 kappa=selected_kappa,
@@ -256,6 +257,7 @@ def make_reference_factory(
                 seed=0,
                 purchase_sizing=False,
                 propagate_across_weeks=propagate,
+                known_pattern=known,
                 stats=stats,
             ),
             display,

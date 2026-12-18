@@ -5,18 +5,15 @@ other observation modes. It runs the Bayesian filter on the prices that are
 already known and returns two observable quantities:
 
 * the posterior over the four patterns;
-* the Monte Carlo expected maximum of the remaining selling prices.
+* the Monte Carlo expected maximum of the remaining selling prices, divided by
+  the base price.
 
 It never reads the true pattern, the privileged future prices, or the week's
 latent configuration. The expected maximum is drawn from the filter posterior
 only, exactly like the Bayesian B1 policy.
 
-Known limitation of the saved belief ablations: the first implementation
-returned the forecast maximum in price units, while ``observation`` expected a
-ratio and clipped the feature to its upper bound. The saved models therefore
-trained with a nearly constant expected-maximum feature and primarily test the
-four-pattern posterior. A corrected future run should divide the forecast by
-``base`` and retrain those ablations.
+The expected maximum is returned as a ratio to Sunday's base price, the unit
+of the ``expected_future_max`` observation block.
 """
 
 from __future__ import annotations
@@ -129,7 +126,7 @@ class BeliefObservationProvider:
             expected = (
                 0.0
                 if forecast.expected_maximum is None
-                else float(forecast.expected_maximum)
+                else float(forecast.expected_maximum) / base
             )
         result = (belief, expected)
         self._last_key = key

@@ -1,0 +1,61 @@
+{
+  "actual_steps": 200000,
+  "algorithm": "dqn",
+  "belief_settings": {
+    "n_trajectories": 32,
+    "seed": 0
+  },
+  "final_validation": {
+    "cvar5": -33236.0,
+    "cvar5_terminal_wealth": 66764.0,
+    "cvar5_trading_profit": -33236.0,
+    "does_not_purchase": false,
+    "losing_episode_share": 0.12,
+    "mean_primary": 75593.29,
+    "mean_purchase_fraction": 0.9995056999999999,
+    "mean_purchase_frequency": 1.0,
+    "mean_spoiled": 0.0,
+    "mean_terminal_wealth": 175593.29,
+    "mean_trading_profit": 75593.29,
+    "mean_weekly_trading_profit": 75593.29,
+    "median_primary": 40546.0,
+    "median_terminal_wealth": 140546.0,
+    "median_trading_profit": 40546.0,
+    "n_episodes": 100,
+    "positive_mean_trading_profit": true,
+    "purchase_fraction": 0.9995056999999999,
+    "purchase_frequency": 1.0,
+    "roi": 0.7563067424227796,
+    "sd_primary": 87935.43750719455,
+    "sd_terminal_wealth": 87935.43750719454,
+    "sd_trading_profit": 87935.43750719455,
+    "total_profit": 7559329.0,
+    "total_spent": 9995057.0
+  },
+  "hyperparams": {
+    "algorithm": "dqn",
+    "batch_size": 64,
+    "buffer_size": 519934,
+    "exploration_final_eps": 0.06314182272589744,
+    "exploration_fraction": 0.48058321092971307,
+    "exploration_initial_eps": 1.0,
+    "gamma": 0.99,
+    "gradient_steps": 1,
+    "learning_rate": 0.0008827795101525411,
+    "learning_starts": 1000,
+    "net_arch": [
+      128,
+      128
+    ],
+    "target_update_interval": 327,
+    "train_freq": 4
+  },
+  "level": "L1",
+  "model_path": "/Users/dalit/Developer/turnips-simulator/results/train/ablations/dqn_belief/seed44/model.zip",
+  "obs_mode": "belief",
+  "output_dir": "/Users/dalit/Developer/turnips-simulator/results/train/ablations/dqn_belief/seed44",
+  "protocol": "curriculum",
+  "requested_steps": 200000,
+  "runtime_seconds": 2018.136659791926,
+  "seed": 44
+}
