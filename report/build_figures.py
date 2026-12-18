@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "archive" / "v1" / "final_eval"
+FINAL = REPO / "results" / "final"
 TABLES = FINAL / "tables"
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -76,7 +76,9 @@ def _test_primary() -> None:
             ("threshold", f"{prefix}_threshold_{_threshold_theta():.2f}", "#8172b3"),
             (
                 "Bayesian",
-                f"{prefix}_bayesian_b1" if level in {"L0", "L1"} else f"{prefix}_bayesian_b",
+                {"L0": f"{prefix}_bayesian_known", "L1": f"{prefix}_bayesian_b1"}.get(
+                    level, f"{prefix}_bayesian_b"
+                ),
                 "#ccb974",
             ),
             ("hindsight", f"{prefix}_hindsight", "#64b5cd"),
@@ -125,8 +127,7 @@ def _curves() -> None:
             for seed in (42, 43, 44, 45, 46):
                 path = (
                     REPO
-                    / "archive"
-                    / "v1"
+                    / "results"
                     / "train"
                     / "final"
                     / level
@@ -183,7 +184,9 @@ def _risk() -> None:
             ("threshold", f"{prefix}_threshold_{_threshold_theta():.2f}", "#8172b3"),
             (
                 "Bayesian",
-                f"{prefix}_bayesian_b1" if level in {"L0", "L1"} else f"{prefix}_bayesian_b",
+                {"L0": f"{prefix}_bayesian_known", "L1": f"{prefix}_bayesian_b1"}.get(
+                    level, f"{prefix}_bayesian_b"
+                ),
                 "#ccb974",
             ),
             ("hindsight", f"{prefix}_hindsight", "#64b5cd"),
@@ -243,7 +246,7 @@ def _tuning() -> None:
     fig.savefig(OUT / "tuning_best_values.pdf")
     plt.close(fig)
     # Copy a representative importance plot.
-    importance = REPO / "archive" / "v1" / "tuning" / "L1" / "ppo" / "parameter_importance.png"
+    importance = REPO / "results" / "tuning" / "L1" / "ppo" / "parameter_importance.png"
     if importance.exists():
         shutil.copy2(importance, OUT / "tuning_importance_L1_ppo.png")
 
@@ -252,7 +255,7 @@ def _copy_existing() -> None:
     mappings = {
         REPO / "results" / "bayes_validation" / "calibration_curves.png": OUT / "bayesian_calibration.png",
         REPO / "results" / "bayes_validation" / "abc_comparison.png": OUT / "bayesian_abc.png",
-        REPO / "archive" / "v1" / "bayes_kappa" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
+        REPO / "results" / "bayes_kappa" / "kappa_sweep.png": OUT / "bayesian_kappa.png",
         REPO / "results" / "threshold_sweep" / "threshold_sweep.png": OUT / "threshold_sweep.png",
         FINAL / "figures" / "l1_ablations.png": OUT / "l1_ablations.png",
         FINAL / "figures" / "l1_paired_effects.png": OUT / "l1_paired_effects.png",

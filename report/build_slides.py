@@ -12,8 +12,9 @@ from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
 
 REPO = Path(__file__).resolve().parents[1]
-FINAL = REPO / "archive" / "v1" / "final_eval"
+FINAL = REPO / "results" / "final"
 FIGURES = Path(__file__).resolve().parent / "figures"
+V2_TABLES = REPO / "archive" / "v2" / "final" / "tables"
 OUT = Path(__file__).resolve().parent / "slides.pptx"
 
 LEVELS = ("L0", "L1", "L2_4", "L2_12")
@@ -49,6 +50,9 @@ def _load_data() -> dict[str, Any]:
         "threshold": _load_json(
             REPO / "results" / "threshold_sweep" / "summary.json"
         ),
+        "v2_across": _load_json(V2_TABLES / "across_seeds.json"),
+        "v2_ordering": _load_json(V2_TABLES / "ordering_check.json"),
+        "gate2": _load_json(tables / "gate2_checks.json"),
     }
 
 
@@ -64,7 +68,8 @@ def _fmt(value: Any, digits: int = 1) -> str:
 
 def _bayes_mean(level: str, data: dict[str, Any]) -> float:
     per_policy = data["per_policy"]
-    name = f"{PREFIX[level]}_{'bayesian_b1' if level in {'L0', 'L1'} else 'bayesian_b'}"
+    suffix = {"L0": "bayesian_known", "L1": "bayesian_b1"}.get(level, "bayesian_b")
+    name = f"{PREFIX[level]}_{suffix}"
     rows = per_policy[
         (per_policy["level"] == level) & (per_policy["name"] == name)
     ]
@@ -228,10 +233,13 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
         total = int(learning["n_seeds"].sum())
         final = int(learning["seeds_reaching_95pct_final"].sum())
         bayes = int(learning["seeds_reaching_95pct_bayesian"].sum())
+        reached_levels = sorted(
+            set(learning.loc[learning["seeds_reaching_95pct_bayesian"] > 0, "level"])
+        )
         learning_bullets = [
             f"{final}/{total} seed-level curves reached 95% of their own final value.",
             f"{bayes}/{total} reached 95% of the Bayesian validation value "
-            "(the successful cases are all on L0).",
+            f"(only on {', '.join(reached_levels)}).",
         ]
     else:
         learning_bullets = ["Learning curves are saved in the result tables."]
@@ -249,8 +257,8 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
             f"[{_fmt(row['ci95_lo'])}, {_fmt(row['ci95_hi'])}]."
         )
     ablation_bullets.append(
-        "Belief ablations were trained but excluded from the full test "
-        "(provider cost and expected-maximum units issue)."
+        "The Bayesian posterior helps PPO more than the price history does, "
+        "but does not replace the history for DQN."
     )
     memory_rows = paired[paired["kind"] == "memory_equal_weight"]
     memory_text = ", ".join(
@@ -266,17 +274,42 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
                 f"{level} {algorithm.replace('_', ' ')} "
                 f"{values['seeds_that_purchase']}/5"
             )
-    purchase_bullet = "Purchase seeds: " + "; ".join(purchase_parts) + "."
-    tuning = data.get("tuning")
-    max_completed = (
-        int(tuning["n_trials_completed"].max())
-        if tuning is not None and not tuning.empty and tuning["n_trials_completed"].notna().any()
-        else 0
+    all_buy = all(
+        values["seeds_that_purchase"] == 5
+        for level in LEVELS
+        for values in across.get(level, {}).values()
+    )
+    purchase_bullet = (
+        "Every seed of every agent buys, but results differ a lot between seeds "
+        "(e.g. L0 PPO has one seed far below the other four)."
+        if all_buy
+        else "Purchase seeds: " + "; ".join(purchase_parts) + "."
     )
     tuning_bullet = (
-        f"Optuna studies completed at most {max_completed}/50 trials each "
-        "(time-limited)."
+        "Tuning: 50 trials per study, then the top 3 trials retrained on 3 more seeds; "
+        "training is still unstable for some seeds."
     )
+    memory_levels = {
+        row["level"]: row for _, row in memory_rows.iterrows()
+    }
+    l1_memory = memory_levels.get("L1")
+    recurrent_bullet = (
+        "Recurrent PPO does NOT beat memoryless PPO on L1 "
+        f"({_fmt(l1_memory['mean_diff'], 0)} [{_fmt(l1_memory['ci95_lo'], 0)}, "
+        f"{_fmt(l1_memory['ci95_hi'], 0)}]); it is ahead on L0 and both L2 horizons."
+        if l1_memory is not None
+        else "Recurrent PPO vs PPO: see the paired table."
+    )
+    old_across = data.get("v2_across") or {}
+    old_ordering = data.get("v2_ordering") or {}
+    version_bullet = "Version 2 comparison unavailable."
+    if old_across and old_ordering:
+        old = old_across["L1"]["ppo_recurrent"]["mean"] / old_ordering["L1"]["bayesian"]
+        new = across["L1"]["ppo_recurrent"]["mean"] / _bayes_mean("L1", data)
+        version_bullet = (
+            f"Recurrent PPO on L1: {100 * old:.0f}% -> {100 * new:.0f}% of the Bayesian "
+            "policy (version 2 -> 3, different test weeks); other cells move by a few points."
+        )
     l2_12_best, l2_12_mean = _best_rl("L2_12", data)
     l2_12_bayes = _bayes_mean("L2_12", data)
     l2_best_bullet = (
@@ -327,9 +360,9 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
         slide,
         [
             "Double DQN: online network picks the next action, target network evaluates it.",
-            "Memoryless PPO and Recurrent PPO (separate actor/critic LSTMs).",
+            "Memoryless PPO and Recurrent PPO (LSTM size and critic-LSTM switch tuned).",
             "References: random, fixed sale slots, threshold rule, Bayesian heuristic, privileged hindsight.",
-            "L0/L1 use a selling-only curriculum; L2 uses direct training.",
+            "All levels use a two-stage curriculum: selling-only, then unrestricted.",
         ],
         font_size=20,
     )
@@ -346,7 +379,7 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
             "Calibration: 20,000 simulated weeks, every price prefix.",
             f"Max calibration error: {_fmt(calibration.get('max_expected_calibration_error'), 4)}.",
             "Reliability diagrams compare predicted and empirical pattern frequencies in ten bins.",
-            "B1 kappa selected per level on validation from 0.70 to 1.00.",
+            "B1 kappa selected per level on validation from 0.70 to 1.10 (1.0 on every level).",
         ],
         left=0.55,
         top=1.15,
@@ -379,20 +412,18 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
     tuning = data.get("tuning")
     completed_text = ""
     if tuning is not None and not tuning.empty:
-        completed = tuning["n_trials_completed"].dropna()
-        if len(completed):
-            completed_text = (
-                f"Time-limited studies completed {int(completed.min())}–{int(completed.max())} "
-                "of the planned 50 trials each."
-            )
+        completed_text = (
+            f"All 12 studies completed {int(tuning['n_trials_completed'].min())} trials "
+            "(single seed, shortened budget)."
+        )
     _bullets(
         slide,
         [
-            "12 studies: 3 algorithms × 4 levels; planned 50 TPE trials each.",
-            "One enqueued warm-start from the previous frozen configuration.",
+            "12 studies: 3 algorithms × 4 levels; 50 TPE trials each.",
+            "One warm-start trial from a fixed manual configuration.",
             "Trial budgets: 100k steps (DQN/PPO), 20k (Recurrent PPO L0/L1), 50k (Recurrent PPO L2).",
-            "Best effective configuration retrained from scratch on seeds 42–46.",
             completed_text,
+            "Next: pick the final configuration by selection, not by the best single trial.",
         ],
         left=0.55,
         top=1.15,
@@ -403,12 +434,27 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
     _image(slide, FIGURES / "tuning_best_values.png", left=5.6, top=1.15, width=7.2)
 
     slide = _new_slide(prs)
+    _title(slide, "Configuration selection and protocol history")
+    _bullets(
+        slide,
+        [
+            "One-seed, short tuning trials are a noisy guide: top 3 trials per study retrained at full budget on seeds 47–49 (108 runs), scored on validation.",
+            "The selected trial differs from the study's best trial in 8 of 12 studies.",
+            "Version 1 -> 2: curriculum on all levels, 50 trials per study, belief feature fixed, known-pattern Bayesian on L0.",
+            "Version 2 -> 3: multi-seed selection and new test weeks. These changes were prompted by version 2 test results.",
+            version_bullet,
+            "Selection uses validation only and the version 3 test weeks are new, but the project is not a pre-registered experiment.",
+        ],
+        font_size=17,
+    )
+
+    slide = _new_slide(prs)
     _title(slide, "Evaluation protocol")
     _bullets(
         slide,
         [
             "Five training seeds per algorithm and level; no seed removed.",
-            "Full held-out test: 10,000 L1 weeks and 2,000 episodes for each L2 horizon.",
+            "Full held-out test on new weeks (split 7301, unused before): 10,000 L1 weeks and 2,000 episodes per L2 horizon.",
             "Same episodes for all agents (common random numbers).",
             "Paired bootstrap: 2,000 resamples, seed 9001; scenario uncertainty for fixed policies.",
             "Metrics: mean, SD, losing share, CVaR 5%, purchase frequency, ROI, ratios to Bayesian and hindsight.",
@@ -481,8 +527,8 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
     _bullets(
         slide,
         [
-            "RL gains are real but the rule-aware Bayesian baseline remains a strong reference.",
-            "Recurrent PPO helps on L1 but does not help on L0 or either L2 horizon.",
+            "RL beats the threshold rule almost everywhere, but all agents stay far below the Bayesian policy on L2.",
+            recurrent_bullet,
             purchase_bullet,
             tuning_bullet,
             "Five seeds and scenario-level intervals; the simulator is a stationary model and L2 observations use log-scaled resources.",
@@ -498,7 +544,8 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
             "A validated simulator and a complete, reproducible RL benchmark.",
             "Double DQN, PPO and Recurrent PPO compared with rule-aware and privileged references.",
             l2_best_bullet,
-            "Optuna tuning, five seeds, full-size tests, paired inference, ablations and Bayesian validation are saved.",
+            "Optuna tuning with multi-seed selection, five seeds, new full-size tests, paired inference, ablations and Bayesian validation.",
+            "Ablations: the Bayesian posterior helps PPO most, which points to inference about the hidden pattern as the missing piece.",
             "The gap between learning and knowing the rules is the central finding.",
         ],
         font_size=18,
@@ -511,7 +558,7 @@ def _static_slides(prs: Presentation, data: dict[str, Any]) -> None:
         [
             "Treeki, TurnipPrices::calculate() gist; Ninji reverse engineering; mcpower pattern documentation.",
             "Sutton & Barto, Reinforcement Learning: An Introduction.",
-            "Repository artifacts: results/eval/final_full_spec_20261216, results/tuning, report/report.pdf.",
+            "Repository artifacts: results/final (tables, figures, manifest), results/tuning, results/selection, results/train (models), tag v3-results.",
             "All tables, figures and configuration manifests are saved in the repository.",
         ],
         font_size=18,

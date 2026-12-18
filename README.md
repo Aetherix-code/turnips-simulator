@@ -4,7 +4,7 @@ A reinforcement-learning project on the *Animal Crossing: New Horizons* turnip m
 
 The agent decides how many turnips to buy on Sunday and when to sell them across twelve selling slots, Monday morning through Saturday afternoon. The week's price pattern is hidden, and unsold turnips spoil after Saturday afternoon. Learned policies are compared with a threshold rule, a Bayesian filter that knows the price rules, and a privileged hindsight policy that sees future prices.
 
-The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 3) are in `results/final/`. Versions 1 and 2 and earlier pilots are kept under `archive/`. **The report and slides in `report/` describe version 1 and do not match the current results.**
+The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 3) are in `results/final/`. Versions 1 and 2 and earlier pilots are kept under `archive/`. The report and slides in `report/` are built from the version 3 results (`python report/build_figures.py`, `build_report.py`, `build_slides.py`); the PDF exports are not stored, so export them from the DOCX and PPTX.
 
 Reading the saved results does not require training or tuning. The commands below are for reproducing the final run or starting new experiments. The final and ablation model checkpoints are in git under `results/train/`.
 
@@ -251,7 +251,7 @@ Bayesian calibration and ABC are not part of the pipeline:
 - **Training:** `results/train/`, including the final and ablation `model.zip` files.
 - **Validation artifacts:** `results/bayes_kappa/`, `results/threshold_sweep/`, `results/bayes_validation/`.
 - **Archive:** `archive/v1/` (first full run), `archive/v2/` (second run; its model files are not in git) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
-- **Report and slides:** `report/` describes version 1. The builders read from `archive/v1/`.
+- **Report and slides:** `report/` (DOCX and PPTX built from `results/final/`).
 
 ## Known limitations
 
@@ -278,7 +278,7 @@ turnips-simulator/
 │   ├── final/            # current held-out test, tables, figures
 │   ├── tuning/  selection/  train/  bayes_kappa/  threshold_sweep/  bayes_validation/
 ├── archive/              # versions 1 and 2, pilots
-├── report/               # version 1 report and slides
+├── report/               # version 3 report and slides, and their builders
 └── Documents/            # implementation spec
 ```
 
