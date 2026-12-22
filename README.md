@@ -4,7 +4,7 @@ A reinforcement-learning project on the *Animal Crossing: New Horizons* turnip m
 
 The agent decides how many turnips to buy on Sunday and when to sell them across twelve selling slots, Monday morning through Saturday afternoon. The week's price pattern is hidden, and unsold turnips spoil after Saturday afternoon. Learned policies are compared with a threshold rule, a Bayesian filter that knows the price rules, and a privileged hindsight policy that sees future prices.
 
-The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 3) are in `results/final/`. Versions 1 and 2 and earlier pilots are kept under `archive/`. The report and slides in `report/` are built from the version 3 results (`python report/build_figures.py`, `build_report.py`, `build_slides.py`); the PDF exports are not stored, so export them from the DOCX and PPTX.
+The implementation plan is `Documents/TURNIP_RL_IMPLEMENTATION_SPEC_EN.md`. The current results (version 3) are in `results/final/`. Versions 1 and 2 and earlier pilots are kept under `archive/`. The final report is `report/final_report.docx`.
 
 Reading the saved results does not require training or tuning. The commands below are for reproducing the final run or starting new experiments. The final and ablation model checkpoints are in git under `results/train/`.
 
@@ -217,7 +217,7 @@ How the course topics appear in this project. "Not used" means a deliberate omis
 
 ## Installation and checks
 
-Requires Python ≥ 3.10; this checkout's `.venv` uses Python 3.12.16. The pinned package versions are in `pyproject.toml` (numpy 2.5.5, gymnasium 1.4.0, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2, pyyaml 6.0.4, torch 2.15.0, stable-baselines3 2.9.2, sb3-contrib 2.9.2, optuna 5.1.0, tensorboard 2.22.0, pytest 9.2.0, ruff 0.17.6, python-docx 1.2.0, python-pptx 1.0.2).
+Requires Python ≥ 3.10; this checkout's `.venv` uses Python 3.12.16. The pinned package versions are in `pyproject.toml` (numpy 2.5.5, gymnasium 1.4.0, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2, pyyaml 6.0.4, torch 2.15.0, stable-baselines3 2.9.2, sb3-contrib 2.9.2, optuna 5.1.0, tensorboard 2.22.0, pytest 9.2.0, ruff 0.17.6).
 
 On macOS/Linux:
 
@@ -226,7 +226,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev,agents]"
 ```
 
-The `agents` extra adds torch, Stable-Baselines3, sb3-contrib, Optuna, and TensorBoard and is required for the full test suite and for training; `.[dev]` alone covers the simulator, tests that do not need the RL stack, and the report builders. `make install` and `make install-agents` wrap these commands (`.[dev]` and `.[dev,agents]`). The Makefile defaults to `.venv/bin/python`; override it with `make PY=/path/to/python ...`.
+The `agents` extra adds torch, Stable-Baselines3, sb3-contrib, Optuna, and TensorBoard and is required for the full test suite and for training; `.[dev]` alone covers the simulator and the tests that do not need the RL stack. `make install` and `make install-agents` wrap these commands (`.[dev]` and `.[dev,agents]`). The Makefile defaults to `.venv/bin/python`; override it with `make PY=/path/to/python ...`.
 
 Common checks (none of these run the full training, tuning, or final evaluation):
 
@@ -294,7 +294,7 @@ Bayesian calibration and ABC are not part of the pipeline:
 - **Extras:** `results/extras/<level>/<policy>/` and `results/extras/summary.csv`. `results/extras/behaviour_L1.json` (selling times and profit by pattern on L1) is written by `python scripts/behaviour_analysis.py`.
 - **Validation artifacts:** `results/bayes_kappa/`, `results/threshold_sweep/`, `results/bayes_validation/`.
 - **Archive:** `archive/v1/` (first full run), `archive/v2/` (second run; its model files are not in git) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
-- **Report and slides:** `report/` (DOCX and PPTX built from `results/final/`).
+- **Report:** `report/final_report.docx`.
 
 ## Known limitations
 
@@ -321,7 +321,7 @@ turnips-simulator/
 │   ├── final/            # current held-out test, tables, figures
 │   ├── tuning/  selection/  train/  bayes_kappa/  threshold_sweep/  bayes_validation/
 ├── archive/              # versions 1 and 2, pilots
-├── report/               # version 3 report and slides, and their builders
+├── report/               # the final report
 └── Documents/            # implementation spec
 ```
 
