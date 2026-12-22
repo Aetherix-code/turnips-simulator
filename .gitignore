@@ -26,3 +26,6 @@ tensorboard/
 
 # Final and ablation checkpoints are small and kept, so a clone can evaluate.
 !results/train/**/model.zip
+
+# The report is submitted separately
+report/
