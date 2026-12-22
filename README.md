@@ -191,7 +191,7 @@ Studies are in `results/tuning/<level>/<algorithm>/`.
 
 ### Configuration selection
 
-A tuning trial uses one seed and, for most algorithms, a shorter budget than final training. `scripts/select_configs.py` therefore retrains the three best distinct trials of each study with the final budget and curriculum on seeds 47, 48 and 49 (108 runs), and scores them on validation (2,000 weeks on L0/L1, 500 episodes on L2). The configuration with the highest mean over the three seeds is written to `selected_config.json` and used for final training; it differs from the study's best trial in 8 of the 12 cases. The test split is not read. Runs are saved in `results/selection/`.
+A tuning trial uses one seed and, for most algorithms, a shorter budget than final training. `scripts/select_configs.py` therefore retrains the three best distinct trials of each study with the final budget and curriculum on seeds 47, 48 and 49 (108 runs), and scores them on validation (2,000 weeks on L0/L1, 500 episodes on L2). The configuration with the highest mean over the three seeds is written to `selected_config.json` and used for final training; it differs from the study's best trial in 7 of the 12 cases. The test split is not read. Runs are saved in `results/selection/`.
 
 ## Bayesian kappa, calibration, and ABC
 
@@ -291,7 +291,7 @@ Bayesian calibration and ABC are not part of the pipeline:
 - **Tuning:** `results/tuning/<level>/<algorithm>/`.
 - **Selection:** `results/selection/` and each study's `selected_config.json`.
 - **Training:** `results/train/`, including the final and ablation `model.zip` files.
-- **Extras:** `results/extras/<level>/<policy>/` and `results/extras/summary.csv`.
+- **Extras:** `results/extras/<level>/<policy>/` and `results/extras/summary.csv`. `results/extras/behaviour_L1.json` (selling times and profit by pattern on L1) is written by `python scripts/behaviour_analysis.py`.
 - **Validation artifacts:** `results/bayes_kappa/`, `results/threshold_sweep/`, `results/bayes_validation/`.
 - **Archive:** `archive/v1/` (first full run), `archive/v2/` (second run; its model files are not in git) and `archive/pilots/` (earlier experiments). Saved files there may still contain their old paths.
 - **Report and slides:** `report/` (DOCX and PPTX built from `results/final/`).
